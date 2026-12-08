@@ -1,24 +1,167 @@
-<div class="bt-container" style="padding-top: 4rem; padding-bottom: 4rem;">
-  {%- if section.settings.title != blank -%}
-    <h2>{{ section.settings.title }}</h2>
-  {%- endif -%}
+<div class="bt-featured-products" id="bt-section-{{ section.id }}">
+  <div class="bt-container">
+    {%- if section.settings.title != blank -%}
+      <div class="bt-section-header">
+        <h2 class="bt-section-title">{{ section.settings.title }}</h2>
+        {%- if section.settings.show_view_all and section.settings.collection != blank -%}
+          <a href="{{ section.settings.collection.url }}" class="bt-section-link">
+            {{ section.settings.view_all_label | default: 'View all' }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
 
-  <div class="bt-grid">
-    {%- for product in section.settings.collection.products limit: section.settings.limit -%}
-      {% render 'bt-product-card', card_product: product %}
-    {%- endfor -%}
+    {%- if section.settings.collection != blank and section.settings.collection.products_count > 0 -%}
+      <div
+        class="bt-grid"
+        style="--bt-cols-desktop: {{ section.settings.columns_desktop }}; --bt-cols-mobile: {{ section.settings.columns_mobile }};"
+      >
+        {%- for product in section.settings.collection.products limit: section.settings.limit -%}
+          {% render 'bt-product-card',
+            card_product: product,
+            card_style: section.settings.card_style,
+            show_type: section.settings.show_type
+          %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div
+        class="bt-grid"
+        style="--bt-cols-desktop: {{ section.settings.columns_desktop }}; --bt-cols-mobile: {{ section.settings.columns_mobile }};"
+      >
+        {%- for i in (1..4) -%}
+          <div class="bt-card bt-card--standard">
+            <div class="bt-card__media">
+              <div class="bt-card__link">
+                {{ 'product-' | append: i | placeholder_svg_tag: 'bt-card__img bt-card__img--placeholder' }}
+              </div>
+            </div>
+            <div class="bt-card__info">
+              <p class="bt-card__type">Category</p>
+              <h3 class="bt-card__title">Sample product {{ i }}</h3>
+              <div class="bt-card__price">
+                <span class="bt-price">{{ 1999 | money }}</span>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
   </div>
 </div>
+
+{% style %}
+  #bt-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{% endstyle %}
 
 {% schema %}
 {
   "name": "BT Featured products",
   "tag": "section",
+  "class": "bt-featured-products-section",
   "settings": [
-    { "type": "text", "id": "title", "label": "Heading", "default": "Featured products" },
-    { "type": "collection", "id": "collection", "label": "Collection" },
-    { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 16, "step": 4, "default": 8 }
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 4,
+      "max": 16,
+      "step": 4,
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Product card style",
+      "options": [
+        { "value": "default", "label": "Use theme setting" },
+        { "value": "standard", "label": "Standard" },
+        { "value": "bordered", "label": "Bordered" },
+        { "value": "shadow", "label": "Shadow" },
+        { "value": "minimal", "label": "Minimal" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_type",
+      "label": "Show product type",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View all' link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "'View all' link label",
+      "default": "View all"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
   ],
-  "presets": [{ "name": "BT Featured products" }]
+  "presets": [
+    {
+      "name": "BT Featured products"
+    }
+  ]
 }
 {% endschema %}

@@ -1472,7 +1472,7 @@
     "settings": [
       {
         "type": "header",
-        "content": "Sale badge"
+        "content": "Badges"
       },
       {
         "type": "color",
@@ -1487,8 +1487,32 @@
         "default": "#ffffff"
       },
       {
+        "type": "color",
+        "id": "bt_new_badge_bg",
+        "label": "New badge background",
+        "default": "#1f7a4c"
+      },
+      {
+        "type": "color",
+        "id": "bt_new_badge_text",
+        "label": "New badge text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "bt_soldout_badge_bg",
+        "label": "Sold out badge background",
+        "default": "#333333"
+      },
+      {
+        "type": "color",
+        "id": "bt_soldout_badge_text",
+        "label": "Sold out badge text",
+        "default": "#ffffff"
+      },
+      {
         "type": "header",
-        "content": "Layout"
+        "content": "Layout & Product Cards"
       },
       {
         "type": "range",
@@ -1499,6 +1523,28 @@
         "step": 50,
         "unit": "px",
         "default": 1200
+      },
+      {
+        "type": "select",
+        "id": "bt_card_style",
+        "label": "Product card style",
+        "options": [
+          { "value": "standard", "label": "Standard" },
+          { "value": "bordered", "label": "Bordered" },
+          { "value": "shadow", "label": "Shadow" },
+          { "value": "minimal", "label": "Minimal" }
+        ],
+        "default": "standard"
+      },
+      {
+        "type": "range",
+        "id": "bt_card_radius",
+        "label": "Product card corner radius",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 4
       },
       {
         "type": "header",
