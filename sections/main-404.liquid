@@ -1,23 +1,22 @@
-<style type="text/css">
-  .template-404 .title + * {
-    margin-top: 1rem;
-  }
+<div class="bt-404 bt-container bt-container--narrow center">
+  <p class="bt-404__code">{{ 'templates.404.subtext' | t }}</p>
+  <h1 class="bt-404__title">{{ 'templates.404.title' | t }}</h1>
 
-  @media screen and (min-width: 750px) {
-    .template-404 .title + * {
-      margin-top: 2rem;
-    }
-  }
-</style>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="bt-404__search">
+    <label class="visually-hidden" for="Bt404Search">{{ 'general.search.search' | t }}</label>
+    <input
+      id="Bt404Search"
+      type="search"
+      name="q"
+      placeholder="{{ 'general.search.search' | t }}"
+      class="bt-footer__input"
+    >
+    <button type="submit" class="bt-btn bt-drawer__btn-primary">
+      {{ 'general.search.search' | t }}
+    </button>
+  </form>
 
-<div class="template-404 page-width page-margin center">
-  <p>
-    {{ 'templates.404.subtext' | t }}
-  </p>
-  <h1 class="title">
-    {{ 'templates.404.title' | t }}
-  </h1>
-  <a href="{{ routes.all_products_collection_url }}" class="button">
+  <a href="{{ routes.all_products_collection_url }}" class="bt-btn">
     {{ 'general.continue_shopping' | t }}
   </a>
 </div>

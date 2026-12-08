@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "main": {
+      "type": "bt-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Orders typically ship within 1–2 business days. Delivery times depend on your selected shipping method at checkout.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Unused items in original packaging can be returned within 30 days of delivery. Contact customer support to start a return.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order ships, you will receive a confirmation email with a tracking link.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which payment methods are accepted?",
+            "answer": "<p>We accept major credit cards and all express checkout options enabled at checkout.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "intro": "<p>Find quick answers to common questions about ordering, shipping, and returns.</p>",
+        "padding_top": 48,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

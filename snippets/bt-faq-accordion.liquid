@@ -1,0 +1,67 @@
+{%- comment -%}
+  Shared FAQ accordion markup used by sections/bt-faq.liquid and main-page.liquid fallback.
+{%- endcomment -%}
+
+<div class="bt-faq">
+  <div class="bt-faq__header">
+    <h1 class="bt-section-title">{{ heading_text | default: page.title | default: 'Frequently Asked Questions' | escape }}</h1>
+    {%- if intro_text != blank -%}
+      <div class="bt-faq__intro rte">{{ intro_text }}</div>
+    {%- elsif page.content != blank -%}
+      <div class="bt-faq__intro rte">{{ page.content }}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="bt-faq__list">
+    {%- if blocks != blank and blocks.size > 0 -%}
+      {%- for block in blocks -%}
+        <details class="bt-faq__item" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary class="bt-faq__question">
+            <span>{{ block.settings.question | escape }}</span>
+            <span class="bt-faq__icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="bt-faq__answer rte">
+            {{ block.settings.answer }}
+          </div>
+        </details>
+      {%- endfor -%}
+    {%- else -%}
+      <details class="bt-faq__item" open>
+        <summary class="bt-faq__question">
+          <span>How long does shipping take?</span>
+          <span class="bt-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="bt-faq__answer rte">
+          <p>Orders typically ship within 1–2 business days. Delivery times depend on your selected shipping method at checkout.</p>
+        </div>
+      </details>
+      <details class="bt-faq__item">
+        <summary class="bt-faq__question">
+          <span>What is your return policy?</span>
+          <span class="bt-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="bt-faq__answer rte">
+          <p>Unused items in original packaging can be returned within 30 days of delivery. Contact customer support to start a return.</p>
+        </div>
+      </details>
+      <details class="bt-faq__item">
+        <summary class="bt-faq__question">
+          <span>How can I track my order?</span>
+          <span class="bt-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="bt-faq__answer rte">
+          <p>Once your order ships, you will receive a confirmation email with a tracking link.</p>
+        </div>
+      </details>
+      <details class="bt-faq__item">
+        <summary class="bt-faq__question">
+          <span>Which payment methods are accepted?</span>
+          <span class="bt-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="bt-faq__answer rte">
+          <p>We accept major credit cards and all express checkout options enabled at checkout.</p>
+        </div>
+      </details>
+    {%- endif -%}
+  </div>
+</div>
