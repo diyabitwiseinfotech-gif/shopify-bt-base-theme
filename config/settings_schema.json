@@ -1562,6 +1562,22 @@
       },
       {
         "type": "header",
+        "content": "Typography"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_heading_font",
+        "label": "Heading font",
+        "default": "assistant_n6"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_body_font",
+        "label": "Body font",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "header",
         "content": "Mini Cart & Free Shipping"
       },
       {

@@ -1,5 +1,29 @@
+{%- liquid
+  assign bt_body_font_bold = settings.bt_body_font | font_modify: 'weight', 'bold'
+  assign bt_body_font_italic = settings.bt_body_font | font_modify: 'style', 'italic'
+-%}
+
 {%- style -%}
+  {{ settings.bt_body_font | font_face: font_display: 'swap' }}
+  {{ bt_body_font_bold | font_face: font_display: 'swap' }}
+  {{ bt_body_font_italic | font_face: font_display: 'swap' }}
+  {{ settings.bt_heading_font | font_face: font_display: 'swap' }}
+
   :root {
+    --bt-font-heading: {{ settings.bt_heading_font.family }}, {{ settings.bt_heading_font.fallback_families }};
+    --bt-font-heading-weight: {{ settings.bt_heading_font.weight }};
+    --bt-font-heading-style: {{ settings.bt_heading_font.style }};
+    --bt-font-body: {{ settings.bt_body_font.family }}, {{ settings.bt_body_font.fallback_families }};
+    --bt-font-body-weight: {{ settings.bt_body_font.weight }};
+    --bt-font-body-style: {{ settings.bt_body_font.style }};
+
+    --font-heading-family: var(--bt-font-heading);
+    --font-heading-weight: var(--bt-font-heading-weight);
+    --font-heading-style: var(--bt-font-heading-style);
+    --font-body-family: var(--bt-font-body);
+    --font-body-weight: var(--bt-font-body-weight);
+    --font-body-style: var(--bt-font-body-style);
+
     --bt-sale-badge-bg: {{ settings.bt_sale_badge_bg }};
     --bt-sale-badge-text: {{ settings.bt_sale_badge_text }};
     --bt-new-badge-bg: {{ settings.bt_new_badge_bg }};

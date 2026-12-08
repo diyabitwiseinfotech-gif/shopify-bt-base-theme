@@ -32,3 +32,23 @@ All custom files, CSS selectors, CSS custom properties, and schema setting IDs u
 - **Responsive**: Mobile-first CSS tested at `375px`, `768px`, and `1200px`.
 - **Validation**: Run `shopify theme check` after each change and resolve all errors in `bt-*` files before committing.
 - **Safe CLI usage**: Never run `shopify theme push` or `shopify theme publish` unless explicitly requested; use `shopify theme dev` for local preview.
+
+## Style Presets (`Minimal`, `Bold`, `Warm`)
+
+[config/settings_data.json](config/settings_data.json) includes three ready-to-use base presets in addition to `Dawn`:
+
+| Preset | Palette & Mood | Fonts | Card Style & Radii | Best For |
+| --- | --- | --- | --- | --- |
+| `Minimal` | Crisp monochrome (`#FFFFFF` / `#111111`) | Work Sans | `minimal`, `0px` buttons/cards | Fashion, homeware, luxury |
+| `Bold` | High-contrast slate & electric blue (`#2563EB`) | Montserrat + Rubik | `shadow`, `8px` buttons/cards | Electronics, gaming, activewear |
+| `Warm` | Cream & espresso terracotta (`#FAF7F2` / `#8C4A27`) | Playfair Display + Karla | `bordered`, `24px` pill buttons, `10px` cards | Coffee, beauty, artisan goods |
+
+### How to Apply a Preset
+
+1. **Before customizing in the Theme Editor:** Open `config/settings_data.json` and change the top-level `"current"` value to `"Minimal"`, `"Bold"`, or `"Warm"`:
+   ```json
+   "current": "Warm",
+   ```
+2. **If `"current"` is already an object** (after saving changes in the Theme Editor): either replace `"current": { ... }` with `"current": "Bold"` (note: this resets store-level `theme settings` to the preset defaults while preserving section templates) or copy the color/font/radius keys from `"presets": { "<Name>": { ... } }` into `"current"`.
+3. **Fine-tune in Theme Editor:** Go to **Theme settings → Base Theme Design** to adjust `Heading font`, `Body font`, `Product card style`, badge colors, `Container width`, and `Button corner radius`.
+
