@@ -9,76 +9,438 @@
  */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "bt_hero_slider": {
+      "type": "bt-hero-slider",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "slide_1": {
+          "type": "slide",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "small_heading": "Featured Collection",
+            "large_heading": "Curated Everyday Essentials",
+            "text": "Discover thoughtfully selected products designed for modern living.",
+            "button_label": "Shop all",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left",
+            "overlay_opacity": 35
           }
         },
-        "button": {
-          "type": "buttons",
+        "slide_2": {
+          "type": "slide",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "small_heading": "Limited Time Offers",
+            "large_heading": "Explore Hot Deals",
+            "text": "Save on top picks selected for quality, durability, and value.",
+            "button_label": "View deals",
+            "button_link": "shopify://collections/hot-deals",
+            "text_alignment": "center",
+            "overlay_opacity": 35
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Just Landed",
+            "large_heading": "Fresh New Arrivals",
+            "text": "Be the first to explore our newest seasonal releases.",
+            "button_label": "Browse new",
+            "button_link": "shopify://collections/new-arrivals",
+            "text_alignment": "right",
+            "overlay_opacity": 35
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "slide_1",
+        "slide_2",
+        "slide_3"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "full_width": true,
+        "slide_height": "medium",
+        "mobile_height": "compact",
+        "effect": "slide",
+        "transition_speed": 600,
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "accessibility_label": "Featured banners"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "bt_banner_grid": {
+      "type": "bt-banner-grid",
+      "blocks": {
+        "banner_1": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Collection Highlight",
+            "heading": "Featured Edit",
+            "link_label": "Shop now",
+            "link": "shopify://collections/all",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 30
+          }
+        },
+        "banner_2": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Just Arrived",
+            "heading": "New Releases",
+            "link_label": "Explore",
+            "link": "shopify://collections/new-arrivals",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 30
+          }
+        },
+        "banner_3": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Special Savings",
+            "heading": "Hot Deals",
+            "link_label": "View all",
+            "link": "shopify://collections/hot-deals",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "banner_1",
+        "banner_2",
+        "banner_3"
+      ],
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "layout": "equal",
+        "hover_zoom": true,
         "full_width": false,
+        "gap": 20,
+        "corner_radius": 6,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "bt_product_carousel_deals": {
+      "type": "bt-product-carousel",
+      "settings": {
+        "heading": "Hot Deals",
+        "subheading": "Special offers and limited-time savings",
+        "collection": "hot-deals",
+        "products_to_show": 8,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "space_between": 20,
+        "show_arrows": true,
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_speed": 4,
+        "card_style": "default",
+        "show_type": true,
         "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
+        "view_all_label": "View all",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_tabbed_new_arrivals": {
+      "type": "bt-tabbed-products",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "new-arrivals"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "automobiles"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "beauty"
+          }
+        },
+        "tab_4": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "games"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3",
+        "tab_4"
+      ],
+      "settings": {
+        "heading": "New Arrivals",
+        "subheading": "",
+        "products_to_show": 8,
+        "enable_carousel": false,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "card_style": "default",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "View all",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_category_carousel": {
+      "type": "bt-category-carousel",
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "collection": "automobiles",
+            "title": ""
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "collection": "beauty",
+            "title": ""
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "collection": "games",
+            "title": ""
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "collection": "new-arrivals",
+            "title": ""
+          }
+        },
+        "cat_5": {
+          "type": "category",
+          "settings": {
+            "collection": "hot-deals",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4",
+        "cat_5"
+      ],
+      "settings": {
+        "heading": "Shop by Category",
+        "subheading": "",
+        "image_shape": "circle",
+        "show_count": true,
+        "items_desktop": 5,
+        "items_tablet": 4,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "autoplay": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_tabbed_collections": {
+      "type": "bt-tabbed-products",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "automobiles"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "beauty"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "games"
+          }
+        },
+        "tab_4": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "hot-deals"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3",
+        "tab_4"
+      ],
+      "settings": {
+        "heading": "Explore Collections",
+        "subheading": "",
+        "products_to_show": 8,
+        "enable_carousel": true,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "card_style": "default",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "View all",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_promo_banner": {
+      "type": "bt-promo-banner",
+      "settings": {
+        "full_width": true,
+        "min_height": 400,
+        "eyebrow": "Limited Time Offer",
+        "heading": "Seasonal Savings Event",
+        "text": "Enjoy special savings on selected items while stocks last.",
+        "button_label": "Shop deals",
+        "button_link": "shopify://collections/hot-deals",
+        "text_alignment": "center",
+        "enable_countdown": true,
+        "countdown_end": "2027-12-31 23:59",
+        "countdown_expired_text": "Offer ended",
+        "text_color": "#ffffff",
+        "overlay_color": "#1a1a1a",
+        "overlay_opacity": 45,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "bt_featured_products": {
+      "type": "bt-featured-products",
+      "settings": {
+        "title": "Featured Products",
+        "collection": "all",
+        "limit": 8,
+        "card_style": "default",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "View all",
+        "columns_desktop": 4,
         "columns_mobile": "2",
-        "padding_top": 44,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_blog_posts": {
+      "type": "bt-blog-posts",
+      "settings": {
+        "heading": "Latest from the Blog",
+        "subheading": "",
+        "blog": "news",
+        "posts_to_show": 3,
+        "columns_desktop": 3,
+        "show_tag": true,
+        "show_date": true,
+        "show_author": true,
+        "show_excerpt": true,
+        "show_read_more": true,
+        "read_more_label": "Read more",
+        "show_view_all": true,
+        "view_all_label": "View all",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_brand_logos": {
+      "type": "bt-brand-logos",
+      "blocks": {
+        "logo_1": {
+          "type": "logo",
+          "settings": {
+            "alt": "Brand 1"
+          }
+        },
+        "logo_2": {
+          "type": "logo",
+          "settings": {
+            "alt": "Brand 2"
+          }
+        },
+        "logo_3": {
+          "type": "logo",
+          "settings": {
+            "alt": "Brand 3"
+          }
+        },
+        "logo_4": {
+          "type": "logo",
+          "settings": {
+            "alt": "Brand 4"
+          }
+        },
+        "logo_5": {
+          "type": "logo",
+          "settings": {
+            "alt": "Brand 5"
+          }
+        }
+      },
+      "block_order": [
+        "logo_1",
+        "logo_2",
+        "logo_3",
+        "logo_4",
+        "logo_5"
+      ],
+      "settings": {
+        "heading": "Featured Brands",
+        "grayscale": true,
+        "show_border": true,
+        "logo_max_height": 56,
+        "items_desktop": 5,
+        "items_tablet": 4,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "autoplay": true,
+        "autoplay_speed": 3,
+        "padding_top": 36,
         "padding_bottom": 36
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "bt_hero_slider",
+    "bt_banner_grid",
+    "bt_product_carousel_deals",
+    "bt_tabbed_new_arrivals",
+    "bt_category_carousel",
+    "bt_tabbed_collections",
+    "bt_promo_banner",
+    "bt_featured_products",
+    "bt_blog_posts",
+    "bt_brand_logos"
   ]
 }
