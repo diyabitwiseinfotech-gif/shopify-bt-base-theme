@@ -1600,6 +1600,65 @@
         "id": "bt_free_shipping_unlocked_text",
         "label": "Unlocked text",
         "default": "You have unlocked free shipping!"
+      },
+      {
+        "type": "header",
+        "content": "Newsletter Popup"
+      },
+      {
+        "type": "checkbox",
+        "id": "bt_newsletter_popup_enable",
+        "label": "Enable newsletter popup",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "bt_newsletter_popup_delay",
+        "label": "Popup delay",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "unit": "s",
+        "default": 5
+      },
+      {
+        "type": "range",
+        "id": "bt_newsletter_popup_days",
+        "label": "Dismiss expiry (days)",
+        "min": 1,
+        "max": 90,
+        "step": 1,
+        "unit": "d",
+        "default": 14
+      },
+      {
+        "type": "image_picker",
+        "id": "bt_newsletter_popup_image",
+        "label": "Popup image"
+      },
+      {
+        "type": "text",
+        "id": "bt_newsletter_popup_heading",
+        "label": "Heading",
+        "default": "Join our newsletter"
+      },
+      {
+        "type": "textarea",
+        "id": "bt_newsletter_popup_text",
+        "label": "Description",
+        "default": "Sign up to receive product updates, new arrivals, and special offers."
+      },
+      {
+        "type": "text",
+        "id": "bt_newsletter_popup_button",
+        "label": "Button label",
+        "default": "Subscribe"
+      },
+      {
+        "type": "text",
+        "id": "bt_newsletter_popup_dismiss_label",
+        "label": "'Don't show again' label",
+        "default": "Don't show this again"
       }
     ]
   }

@@ -342,6 +342,9 @@
     {%- endif -%}
 
     {%- render 'bt-compare-modal' -%}
+    {%- if settings.bt_newsletter_popup_enable -%}
+      {%- render 'bt-newsletter-popup' -%}
+    {%- endif -%}
 
     {% sections 'header-group' %}
 
@@ -413,6 +416,9 @@
 
     <script src="{{ 'bt-wishlist.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'bt-compare.js' | asset_url }}" defer="defer"></script>
+    {%- if settings.bt_newsletter_popup_enable -%}
+      <script src="{{ 'bt-newsletter-popup.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
 
     {%- if settings.bt_enable_cart_drawer -%}
       <script src="{{ 'bt-cart.js' | asset_url }}" defer="defer"></script>

@@ -1,0 +1,105 @@
+{%- form 'customer', id: 'BtNewsletterPopupForm', class: 'bt-nl-popup__form-wrapper' -%}
+  <bt-newsletter-popup
+    class="bt-nl-popup"
+    hidden
+    data-delay="{{ settings.bt_newsletter_popup_delay | default: 5 }}"
+    data-expire-days="{{ settings.bt_newsletter_popup_days | default: 14 }}"
+    data-posted="{{ form.posted_successfully? }}"
+    data-has-errors="{% if form.errors %}true{% else %}false{% endif %}"
+  >
+    <div class="bt-nl-popup__overlay" data-bt-nl-close></div>
+
+    <div
+      class="bt-nl-popup__dialog{% if settings.bt_newsletter_popup_image == blank %} bt-nl-popup__dialog--no-image{% endif %} color-{{ settings.cart_color_scheme | default: 'scheme-1' }} gradient"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="BtNlPopupTitle"
+      tabindex="-1"
+    >
+      <button
+        type="button"
+        class="bt-popup__close bt-nl-popup__close"
+        data-bt-nl-close
+        aria-label="Close newsletter popup"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="bt-nl-popup__grid{% if settings.bt_newsletter_popup_image == blank %} bt-nl-popup__grid--no-image{% endif %}">
+        {%- if settings.bt_newsletter_popup_image != blank -%}
+          <div class="bt-nl-popup__media">
+            {%- assign nl_alt = settings.bt_newsletter_popup_image.alt | default: settings.bt_newsletter_popup_heading | escape -%}
+            {{
+              settings.bt_newsletter_popup_image
+              | image_url: width: 800
+              | image_tag:
+                loading: 'lazy',
+                widths: '360, 560, 800',
+                sizes: '(min-width: 750px) 340px, 100vw',
+                alt: nl_alt,
+                class: 'bt-nl-popup__img'
+            }}
+          </div>
+        {%- endif -%}
+
+        <div class="bt-nl-popup__content">
+          {%- if settings.bt_newsletter_popup_heading != blank -%}
+            <h2 class="bt-nl-popup__heading" id="BtNlPopupTitle">
+              {{ settings.bt_newsletter_popup_heading | escape }}
+            </h2>
+          {%- endif -%}
+
+          {%- if settings.bt_newsletter_popup_text != blank -%}
+            <p class="bt-nl-popup__text">{{ settings.bt_newsletter_popup_text | escape }}</p>
+          {%- endif -%}
+
+          <input type="hidden" name="contact[tags]" value="newsletter">
+
+          {%- if form.posted_successfully? -%}
+            <p class="bt-footer__form-msg bt-footer__form-msg--success" role="status">
+              {{ 'newsletter.success' | t }}
+            </p>
+          {%- else -%}
+            <div class="bt-nl-popup__fields">
+              <label class="visually-hidden" for="BtNlPopupEmail">
+                {{ 'newsletter.label' | t }}
+              </label>
+              <input
+                id="BtNlPopupEmail"
+                type="email"
+                name="contact[email]"
+                class="bt-footer__input bt-nl-popup__input"
+                value="{{ form.email }}"
+                autocorrect="off"
+                autocapitalize="off"
+                autocomplete="email"
+                placeholder="{{ 'newsletter.label' | t }}"
+                required
+                {% if form.errors %}
+                  aria-invalid="true"
+                  aria-describedby="BtNlPopupError"
+                {% endif %}
+              >
+              <button type="submit" name="commit" class="bt-btn bt-drawer__btn-primary bt-nl-popup__submit">
+                {{ settings.bt_newsletter_popup_button | default: 'Subscribe' | escape }}
+              </button>
+            </div>
+
+            {%- if form.errors -%}
+              <p class="bt-footer__form-msg bt-footer__form-msg--error" id="BtNlPopupError" role="alert">
+                {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
+          {%- endif -%}
+
+          <label class="bt-nl-popup__dismiss">
+            <input type="checkbox" data-bt-nl-dismiss>
+            <span>{{ settings.bt_newsletter_popup_dismiss_label | default: "Don't show this again" | escape }}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </bt-newsletter-popup>
+{%- endform -%}
