@@ -8,7 +8,7 @@
  * ------------------------------------------------------------
  */
 {
-  "current": "Minimal",
+  "current": "Dawn",
   "presets": {
     "Dawn": {
       "logo_width": 90,
@@ -267,9 +267,9 @@
       "body_scale": 100,
       "bt_heading_font": "montserrat_n7",
       "bt_body_font": "rubik_n4",
-      "bt_sale_badge_bg": "#EF4444",
+      "bt_sale_badge_bg": "#DC2626",
       "bt_sale_badge_text": "#FFFFFF",
-      "bt_new_badge_bg": "#10B981",
+      "bt_new_badge_bg": "#047857",
       "bt_new_badge_text": "#FFFFFF",
       "bt_soldout_badge_bg": "#1E293B",
       "bt_soldout_badge_text": "#FFFFFF",

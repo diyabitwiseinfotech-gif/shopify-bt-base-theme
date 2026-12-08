@@ -360,13 +360,13 @@
           info.appendChild(typeP);
         }
 
-        const titleH3 = document.createElement('h3');
-        titleH3.className = 'bt-card__title';
+        const titleHeading = document.createElement('h2');
+        titleHeading.className = 'bt-card__title';
         const titleA = document.createElement('a');
         titleA.href = product.url;
         titleA.textContent = product.title;
-        titleH3.appendChild(titleA);
-        info.appendChild(titleH3);
+        titleHeading.appendChild(titleA);
+        info.appendChild(titleHeading);
 
         const priceDiv = document.createElement('div');
         priceDiv.className = 'bt-card__price';

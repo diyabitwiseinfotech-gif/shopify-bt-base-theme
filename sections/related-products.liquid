@@ -2,8 +2,6 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'section-related-products.css' | asset_url | stylesheet_tag }}
 {%- if section.settings.bt_use_carousel -%}
-  {{ 'bt-swiper-bundle.min.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'bt-swiper-bundle.min.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'bt-slider.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
@@ -57,6 +55,9 @@
         {%- endcapture -%}
         <bt-swiper
           class="bt-carousel__slider"
+          data-lazy="true"
+          data-swiper-css="{{ 'bt-swiper-bundle.min.css' | asset_url }}"
+          data-swiper-js="{{ 'bt-swiper-bundle.min.js' | asset_url }}"
           data-swiper-config="{{ bt_related_swiper | strip_newlines | escape }}"
         >
           <div class="swiper" role="region" aria-roledescription="carousel" aria-label="{{ section.settings.heading | default: 'Related products' | escape }}">

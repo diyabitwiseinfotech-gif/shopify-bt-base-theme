@@ -1,5 +1,12 @@
+{%- liquid
+  assign bt_lang_code = request.locale.iso_code | split: '-' | first | downcase
+  assign bt_is_rtl = false
+  if settings.bt_enable_rtl or bt_lang_code == 'ar' or bt_lang_code == 'he' or bt_lang_code == 'iw' or bt_lang_code == 'fa' or bt_lang_code == 'ur' or bt_lang_code == 'ps' or bt_lang_code == 'sd' or bt_lang_code == 'ug' or bt_lang_code == 'yi' or bt_lang_code == 'ckb' or bt_lang_code == 'dv'
+    assign bt_is_rtl = true
+  endif
+-%}
 <!doctype html>
-<html class="js" lang="{{ request.locale.iso_code }}">
+<html class="js" lang="{{ request.locale.iso_code }}" dir="{% if bt_is_rtl %}rtl{% else %}ltr{% endif %}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">

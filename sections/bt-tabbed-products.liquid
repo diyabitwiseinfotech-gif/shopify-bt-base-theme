@@ -1,6 +1,4 @@
 {%- if section.settings.enable_carousel -%}
-  {{ 'bt-swiper-bundle.min.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'bt-swiper-bundle.min.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'bt-slider.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 <script src="{{ 'bt-tabs.js' | asset_url }}" defer="defer"></script>
@@ -77,6 +75,9 @@
           {%- if section.settings.enable_carousel -%}
             <bt-swiper
               class="bt-carousel__slider"
+              data-lazy="true"
+              data-swiper-css="{{ 'bt-swiper-bundle.min.css' | asset_url }}"
+              data-swiper-js="{{ 'bt-swiper-bundle.min.js' | asset_url }}"
               data-swiper-config="{{ swiper_config | strip_newlines | escape }}"
             >
               <div class="swiper" role="region" aria-roledescription="carousel" aria-label="{{ block.settings.title | default: tab_collection.title | default: 'Products' | escape }}">

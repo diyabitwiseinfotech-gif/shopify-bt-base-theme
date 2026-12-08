@@ -1525,6 +1525,12 @@
         "default": 1200
       },
       {
+        "type": "checkbox",
+        "id": "bt_enable_rtl",
+        "label": "Enable RTL layout (or auto-detect RTL languages)",
+        "default": false
+      },
+      {
         "type": "select",
         "id": "bt_card_style",
         "label": "Product card style",
