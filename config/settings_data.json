@@ -199,6 +199,8 @@
       "bt_button_style": "filled",
       "bt_button_radius": 0,
       "bt_header_layout": "logo-left-menu-center",
+      "bt_footer_layout": "4-columns",
+      "bt_footer_tone": "light",
       "bt_enable_cart_drawer": true,
       "bt_enable_atc_popup": true,
       "bt_free_shipping_enable": true,

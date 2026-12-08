@@ -22,31 +22,47 @@
       {{ blog.title | escape }}
     </h1>
 
-    <div class="blog-articles {% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %}">
-      {%- for article in blog.articles -%}
-        <div
-          class="blog-articles__article article{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-          {% if settings.animations_reveal_on_scroll %}
-            data-cascade
-            style="--animation-order: {{ forloop.index }};"
-          {% endif %}
-        >
-          {%- render 'article-card',
-            article: article,
-            media_height: section.settings.image_height,
-            media_aspect_ratio: article.image.aspect_ratio,
-            show_image: section.settings.show_image,
-            show_date: section.settings.show_date,
-            show_author: section.settings.show_author,
-            show_excerpt: true
-          -%}
+    <div class="{% if section.settings.bt_show_sidebar %}bt-blog-layout bt-blog-layout--sidebar-{{ section.settings.bt_sidebar_position | default: 'right' }}{% endif %}">
+      <div class="bt-blog-layout__main">
+        <div class="blog-articles {% if section.settings.layout == 'collage' %}blog-articles--collage{% elsif section.settings.layout == 'list' %}bt-blog-articles--list{% endif %}">
+          {%- for article in blog.articles -%}
+            <div
+              class="blog-articles__article article{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+                style="--animation-order: {{ forloop.index }};"
+              {% endif %}
+            >
+              {%- render 'article-card',
+                article: article,
+                media_height: section.settings.image_height,
+                media_aspect_ratio: article.image.aspect_ratio,
+                show_image: section.settings.show_image,
+                show_date: section.settings.show_date,
+                show_author: section.settings.show_author,
+                show_excerpt: true
+              -%}
+            </div>
+          {%- endfor -%}
         </div>
-      {%- endfor -%}
-    </div>
 
-    {%- if paginate.pages > 1 -%}
-      {%- render 'pagination', paginate: paginate -%}
-    {%- endif -%}
+        {%- if paginate.pages > 1 -%}
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.bt_show_sidebar -%}
+        {%- render 'bt-blog-sidebar',
+          sidebar_blog: blog,
+          show_recent_posts: section.settings.bt_show_recent_posts,
+          show_tags: section.settings.bt_show_tags,
+          promo_heading: section.settings.bt_sidebar_promo_heading,
+          promo_text: section.settings.bt_sidebar_promo_text,
+          promo_cta: section.settings.bt_sidebar_promo_cta,
+          promo_link: section.settings.bt_sidebar_promo_link
+        -%}
+      {%- endif -%}
+    </div>
   </div>
 {%- endpaginate -%}
 
@@ -67,6 +83,10 @@
         {
           "value": "collage",
           "label": "t:sections.main-blog.settings.layout.options__2.label"
+        },
+        {
+          "value": "list",
+          "label": "List"
         }
       ],
       "default": "collage",
@@ -113,6 +133,58 @@
       "id": "show_author",
       "default": false,
       "label": "t:sections.main-blog.settings.show_author.label"
+    },
+    {
+      "type": "header",
+      "content": "Base Theme Sidebar"
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_show_sidebar",
+      "label": "Show sidebar",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "bt_sidebar_position",
+      "label": "Sidebar position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_show_recent_posts",
+      "label": "Show recent articles",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_show_tags",
+      "label": "Show topic tags",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bt_sidebar_promo_heading",
+      "label": "Sidebar promo heading"
+    },
+    {
+      "type": "textarea",
+      "id": "bt_sidebar_promo_text",
+      "label": "Sidebar promo text"
+    },
+    {
+      "type": "text",
+      "id": "bt_sidebar_promo_cta",
+      "label": "Sidebar promo button label"
+    },
+    {
+      "type": "url",
+      "id": "bt_sidebar_promo_link",
+      "label": "Sidebar promo link"
     },
     {
       "type": "header",

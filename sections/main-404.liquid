@@ -1,22 +1,76 @@
 <div class="bt-404 bt-container bt-container--narrow center">
   <p class="bt-404__code">{{ 'templates.404.subtext' | t }}</p>
-  <h1 class="bt-404__title">{{ 'templates.404.title' | t }}</h1>
+  <h1 class="bt-404__title">
+    {%- if section.settings.bt_heading != blank -%}
+      {{ section.settings.bt_heading | escape }}
+    {%- else -%}
+      {{ 'templates.404.title' | t }}
+    {%- endif -%}
+  </h1>
+  {%- if section.settings.bt_subheading != blank -%}
+    <p class="bt-section-subtitle">{{ section.settings.bt_subheading | escape }}</p>
+  {%- endif -%}
 
-  <form action="{{ routes.search_url }}" method="get" role="search" class="bt-404__search">
-    <label class="visually-hidden" for="Bt404Search">{{ 'general.search.search' | t }}</label>
-    <input
-      id="Bt404Search"
-      type="search"
-      name="q"
-      placeholder="{{ 'general.search.search' | t }}"
-      class="bt-footer__input"
-    >
-    <button type="submit" class="bt-btn bt-drawer__btn-primary">
-      {{ 'general.search.search' | t }}
-    </button>
-  </form>
+  {%- if section.settings.bt_show_search -%}
+    <form action="{{ routes.search_url }}" method="get" role="search" class="bt-404__search">
+      <label class="visually-hidden" for="Bt404Search">{{ 'general.search.search' | t }}</label>
+      <input
+        id="Bt404Search"
+        type="search"
+        name="q"
+        placeholder="{{ 'general.search.search' | t }}"
+        class="bt-footer__input"
+      >
+      <button type="submit" class="bt-btn bt-drawer__btn-primary">
+        {{ 'general.search.search' | t }}
+      </button>
+    </form>
+  {%- endif -%}
 
-  <a href="{{ routes.all_products_collection_url }}" class="bt-btn">
-    {{ 'general.continue_shopping' | t }}
+  <a
+    href="{{ section.settings.bt_cta_link | default: routes.all_products_collection_url }}"
+    class="bt-btn"
+  >
+    {%- if section.settings.bt_cta_label != blank -%}
+      {{ section.settings.bt_cta_label | escape }}
+    {%- else -%}
+      {{ 'general.continue_shopping' | t }}
+    {%- endif -%}
   </a>
 </div>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "bt_heading",
+      "label": "Custom heading (optional)"
+    },
+    {
+      "type": "text",
+      "id": "bt_subheading",
+      "label": "Subheading (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_show_search",
+      "label": "Show search bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bt_cta_label",
+      "label": "Custom button label (optional)"
+    },
+    {
+      "type": "url",
+      "id": "bt_cta_link",
+      "label": "Custom button link (optional)"
+    }
+  ]
+}
+{% endschema %}

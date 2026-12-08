@@ -296,14 +296,14 @@
       "type": "bt-faq",
       "blocks": {
         "q_1": {
-          "type": "faq",
+          "type": "faq_item",
           "settings": {
             "question": "How do I verify part compatibility?",
             "answer": "<p>Use the Vehicle Finder at the top of the page or check product fitment notes before ordering.</p>"
           }
         },
         "q_2": {
-          "type": "faq",
+          "type": "faq_item",
           "settings": {
             "question": "What warranty covers aftermarket parts?",
             "answer": "<p>Every stocked component carries our 12-month workmanship and fitment guarantee.</p>"
@@ -316,7 +316,7 @@
       ],
       "settings": {
         "heading": "Fitment & Support FAQ",
-        "subheading": "Quick answers before you install",
+        "intro": "<p>Quick answers before you install</p>",
         "use_custom_spacing": false,
         "padding_top": 40,
         "padding_bottom": 48

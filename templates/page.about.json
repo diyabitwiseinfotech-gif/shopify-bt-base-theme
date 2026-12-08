@@ -1,0 +1,132 @@
+{
+  "sections": {
+    "bt_promo_banner": {
+      "type": "bt-promo-banner",
+      "settings": {
+        "full_width": true,
+        "min_height": 340,
+        "eyebrow": "Our Story",
+        "heading": "Built Around Everyday Quality",
+        "text": "Learn how our team designs, sources, and stands behind every release.",
+        "button_label": "Explore catalog",
+        "button_link": "shopify://collections/all",
+        "text_alignment": "center",
+        "enable_countdown": false,
+        "countdown_end": "2027-12-31 23:59",
+        "countdown_expired_text": "Offer ended",
+        "text_color": "#ffffff",
+        "overlay_color": "#111111",
+        "overlay_opacity": 45,
+        "use_custom_spacing": false,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "bt_benefits": {
+      "type": "bt-benefits",
+      "blocks": {
+        "b_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "award",
+            "title": "Curated Craftsmanship",
+            "text": "Each item is vetted for long-term performance and finish."
+          }
+        },
+        "b_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Transparent Standards",
+            "text": "Honest specifications and clear warranties on every order."
+          }
+        },
+        "b_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Reliable Fulfillment",
+            "text": "Fast dispatch and responsive support whenever you reach out."
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3"
+      ],
+      "settings": {
+        "heading": "What Guides Us",
+        "subheading": "Principles behind our catalog",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "layout_style": "cards",
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_testimonials": {
+      "type": "bt-testimonials",
+      "blocks": {
+        "t_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Exceptional build quality and super helpful support from start to finish.",
+            "author": "Samira L.",
+            "author_meta": "Verified customer"
+          }
+        },
+        "t_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Clean ordering experience and everything arrived earlier than expected.",
+            "author": "David N.",
+            "author_meta": "Verified customer"
+          }
+        },
+        "t_3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Consistent quality across multiple orders. Always my first stop.",
+            "author": "Hannah P.",
+            "author_meta": "Verified customer"
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3"
+      ],
+      "settings": {
+        "heading": "Customer Stories",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "show_stars": true,
+        "surface_style": "default",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "bt_promo_banner",
+    "main",
+    "bt_benefits",
+    "bt_testimonials"
+  ]
+}

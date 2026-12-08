@@ -1654,6 +1654,33 @@
       },
       {
         "type": "header",
+        "content": "Footer"
+      },
+      {
+        "type": "select",
+        "id": "bt_footer_layout",
+        "label": "Footer layout",
+        "options": [
+          { "value": "4-columns", "label": "4-column classic" },
+          { "value": "3-columns", "label": "3-column compact" },
+          { "value": "centered", "label": "Centered stacked" }
+        ],
+        "default": "4-columns"
+      },
+      {
+        "type": "select",
+        "id": "bt_footer_tone",
+        "label": "Footer tone",
+        "options": [
+          { "value": "light", "label": "Light surface" },
+          { "value": "dark", "label": "Dark surface" },
+          { "value": "accent", "label": "Accent surface" },
+          { "value": "theme", "label": "Use section color scheme" }
+        ],
+        "default": "light"
+      },
+      {
+        "type": "header",
         "content": "Typography"
       },
       {

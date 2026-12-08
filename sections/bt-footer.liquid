@@ -13,10 +13,26 @@
   if settings.social_facebook_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_tiktok_link != blank or settings.social_twitter_link != blank or settings.social_pinterest_link != blank or settings.social_snapchat_link != blank or settings.social_tumblr_link != blank or settings.social_vimeo_link != blank
     assign has_social_icons = true
   endif
+  assign footer_layout = section.settings.bt_footer_layout | default: 'theme'
+  if footer_layout == 'theme'
+    assign footer_layout = settings.bt_footer_layout | default: '4-columns'
+  endif
+
+  assign footer_tone = section.settings.bt_footer_tone | default: 'theme'
+  if footer_tone == 'theme'
+    assign footer_tone = settings.bt_footer_tone | default: 'light'
+  endif
+
+  assign resolved_scheme = section.settings.color_scheme
+  if footer_tone == 'dark'
+    assign resolved_scheme = 'scheme-4'
+  elsif footer_tone == 'light'
+    assign resolved_scheme = 'scheme-2'
+  endif
 -%}
 
 <footer
-  class="bt-footer color-{{ section.settings.color_scheme }} gradient"
+  class="bt-footer bt-footer--layout-{{ footer_layout }} bt-footer--tone-{{ footer_tone }} color-{{ resolved_scheme }} gradient"
   id="bt-section-{{ section.id }}"
 >
   <div class="bt-container">
@@ -239,6 +255,30 @@
   },
   "max_blocks": 4,
   "settings": [
+    {
+      "type": "select",
+      "id": "bt_footer_layout",
+      "label": "Footer layout override",
+      "options": [
+        { "value": "theme", "label": "Use theme setting" },
+        { "value": "4-columns", "label": "4-column classic" },
+        { "value": "3-columns", "label": "3-column compact" },
+        { "value": "centered", "label": "Centered stacked" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "bt_footer_tone",
+      "label": "Footer tone override",
+      "options": [
+        { "value": "theme", "label": "Use theme setting" },
+        { "value": "light", "label": "Light surface" },
+        { "value": "dark", "label": "Dark surface" },
+        { "value": "accent", "label": "Accent surface" }
+      ],
+      "default": "theme"
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",

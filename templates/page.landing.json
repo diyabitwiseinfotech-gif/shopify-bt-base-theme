@@ -1,0 +1,156 @@
+{
+  "sections": {
+    "bt_hero_slider": {
+      "type": "bt-hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Featured Campaign",
+            "large_heading": "Seasonal Launch Highlights",
+            "text": "Discover handpicked favorites curated for limited-time value.",
+            "button_label": "Shop campaign",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "slide_1"
+      ],
+      "settings": {
+        "hero_style": "split",
+        "full_width": false,
+        "slide_height": "small",
+        "mobile_height": "compact",
+        "effect": "slide",
+        "transition_speed": 500,
+        "autoplay": false,
+        "autoplay_speed": 5,
+        "loop": false,
+        "show_arrows": false,
+        "show_dots": false,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "accessibility_label": "Campaign highlight"
+      }
+    },
+    "bt_benefits": {
+      "type": "bt-benefits",
+      "blocks": {
+        "b_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkles",
+            "title": "Curated Selection",
+            "text": "Only tested standouts make the campaign collection."
+          }
+        },
+        "b_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast Dispatch",
+            "text": "Ships quickly with real-time order tracking."
+          }
+        },
+        "b_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Easy Returns",
+            "text": "30-day peace-of-mind coverage on eligible orders."
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "layout_style": "minimal-strip",
+        "surface_style": "default",
+        "use_custom_spacing": false,
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "bt_featured_products": {
+      "type": "bt-featured-products",
+      "settings": {
+        "title": "Campaign Favorites",
+        "collection": "all",
+        "limit": 4,
+        "card_style": "default",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "View all products",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_testimonials": {
+      "type": "bt-testimonials",
+      "blocks": {
+        "t_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Delivered on every promise—fast checkout and great quality right out of the box.",
+            "author": "Taylor W.",
+            "author_meta": "Verified buyer"
+          }
+        },
+        "t_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Picked up a bundle during the seasonal campaign and loved every piece.",
+            "author": "Chris H.",
+            "author_meta": "Verified buyer"
+          }
+        },
+        "t_3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Responsive service and accurate product descriptions made choosing easy.",
+            "author": "Morgan D.",
+            "author_meta": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3"
+      ],
+      "settings": {
+        "heading": "What Shoppers Say",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "show_stars": true,
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "bt_hero_slider",
+    "bt_benefits",
+    "bt_featured_products",
+    "bt_testimonials"
+  ]
+}

@@ -1,0 +1,78 @@
+{%- liquid
+  assign target_blog = sidebar_blog | default: blog
+  assign show_recent = show_recent_posts | default: true
+  assign show_tag_list = show_tags | default: true
+-%}
+
+<aside class="bt-blog-sidebar" aria-label="Blog sidebar">
+  {%- if show_recent and target_blog != blank and target_blog.articles_count > 0 -%}
+    <div class="bt-blog-sidebar__widget">
+      <h2 class="bt-blog-sidebar__heading">Recent Articles</h2>
+      <ul class="bt-blog-sidebar__list list-unstyled" role="list">
+        {%- for item in target_blog.articles limit: 4 -%}
+          <li class="bt-blog-sidebar__post">
+            <a href="{{ item.url }}" class="bt-blog-sidebar__post-link">
+              {%- if item.image != blank -%}
+                {%- assign post_alt = item.title | default: '' -%}
+                {{
+                  item.image
+                  | image_url: width: 160
+                  | image_tag: loading: 'lazy', widths: '80, 160', alt: post_alt, class: 'bt-blog-sidebar__thumb'
+                }}
+              {%- endif -%}
+              <span class="bt-blog-sidebar__post-meta">
+                <span class="bt-blog-sidebar__post-title">{{ item.title | escape }}</span>
+                <span class="bt-blog-sidebar__post-date">{{ item.published_at | time_tag: format: 'date' }}</span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+
+  {%- if show_tag_list and target_blog != blank and target_blog.all_tags.size > 0 -%}
+    <div class="bt-blog-sidebar__widget">
+      <h2 class="bt-blog-sidebar__heading">Topics</h2>
+      <div class="bt-blog-sidebar__tags">
+        <a
+          href="{{ target_blog.url }}"
+          class="bt-blog-sidebar__tag{% if current_tags == blank %} is-active{% endif %}"
+        >
+          All
+        </a>
+        {%- for tag in target_blog.all_tags -%}
+          {%- assign tag_active = false -%}
+          {%- if current_tags contains tag -%}
+            {%- assign tag_active = true -%}
+          {%- endif -%}
+          <a
+            href="{{ target_blog.url }}/tagged/{{ tag | handle }}"
+            class="bt-blog-sidebar__tag{% if tag_active %} is-active{% endif %}"
+          >
+            {{ tag | escape }}
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if promo_heading != blank or promo_text != blank -%}
+    <div class="bt-blog-sidebar__widget bt-blog-sidebar__promo">
+      {%- if promo_heading != blank -%}
+        <h2 class="bt-blog-sidebar__heading">{{ promo_heading | escape }}</h2>
+      {%- endif -%}
+      {%- if promo_text != blank -%}
+        <p class="bt-blog-sidebar__promo-text">{{ promo_text | escape }}</p>
+      {%- endif -%}
+      {%- if promo_cta != blank -%}
+        <a
+          href="{{ promo_link | default: routes.all_products_collection_url }}"
+          class="bt-btn bt-btn--small"
+        >
+          {{ promo_cta | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</aside>

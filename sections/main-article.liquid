@@ -1,6 +1,46 @@
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
 
-<article class="article-template">
+<article class="article-template{% if section.settings.bt_show_sidebar %} bt-article--has-sidebar{% endif %}">
+  {%- if section.settings.bt_show_sidebar -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'featured_image' and article.image -%}
+        <div
+          class="article-template__hero-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          <div
+            class="article-template__hero-{{ block.settings.image_height }} media"
+            {% if block.settings.image_height == 'adapt' and article.image %}
+              style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"
+            {% endif %}
+          >
+            <img
+              srcset="
+                {% if article.image.width >= 350 %}{{ article.image | image_url: width: 350 }} 350w,{% endif %}
+                {% if article.image.width >= 750 %}{{ article.image | image_url: width: 750 }} 750w,{% endif %}
+                {% if article.image.width >= 1100 %}{{ article.image | image_url: width: 1100 }} 1100w,{% endif %}
+                {% if article.image.width >= 1500 %}{{ article.image | image_url: width: 1500 }} 1500w,{% endif %}
+                {% if article.image.width >= 2200 %}{{ article.image | image_url: width: 2200 }} 2200w,{% endif %}
+                {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3000 }} 3000w,{% endif %}
+                {{ article.image | image_url }} {{ article.image.width }}w
+              "
+              sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw"
+              src="{{ article.image | image_url: width: 1100 }}"
+              loading="eager"
+              fetchpriority="high"
+              width="{{ article.image.width }}"
+              height="{{ article.image.height }}"
+              alt="{{ article.image.alt | escape }}"
+            >
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div class="page-width bt-blog-layout bt-blog-layout--sidebar-{{ section.settings.bt_sidebar_position | default: 'right' }} bt-article-sidebar-wrap">
+      <div class="bt-blog-layout__main">
+  {%- endif -%}
+
   {%- for block in section.blocks -%}
     {%- case block.type -%}
       {%- when '@app' -%}
@@ -8,38 +48,40 @@
           {% render block %}
         </div>
       {%- when 'featured_image' -%}
-        {%- if article.image -%}
-          <div
-            class="article-template__hero-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
-            {{ block.shopify_attributes }}
-          >
+        {%- unless section.settings.bt_show_sidebar -%}
+          {%- if article.image -%}
             <div
-              class="article-template__hero-{{ block.settings.image_height }} media"
-              {% if block.settings.image_height == 'adapt' and article.image %}
-                style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"
-              {% endif %}
+              class="article-template__hero-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+              {{ block.shopify_attributes }}
             >
-              <img
-                srcset="
-                  {% if article.image.width >= 350 %}{{ article.image | image_url: width: 350 }} 350w,{% endif %}
-                  {% if article.image.width >= 750 %}{{ article.image | image_url: width: 750 }} 750w,{% endif %}
-                  {% if article.image.width >= 1100 %}{{ article.image | image_url: width: 1100 }} 1100w,{% endif %}
-                  {% if article.image.width >= 1500 %}{{ article.image | image_url: width: 1500 }} 1500w,{% endif %}
-                  {% if article.image.width >= 2200 %}{{ article.image | image_url: width: 2200 }} 2200w,{% endif %}
-                  {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3000 }} 3000w,{% endif %}
-                  {{ article.image | image_url }} {{ article.image.width }}w
-                "
-                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw"
-                src="{{ article.image | image_url: width: 1100 }}"
-                loading="eager"
-                fetchpriority="high"
-                width="{{ article.image.width }}"
-                height="{{ article.image.height }}"
-                alt="{{ article.image.alt | escape }}"
+              <div
+                class="article-template__hero-{{ block.settings.image_height }} media"
+                {% if block.settings.image_height == 'adapt' and article.image %}
+                  style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"
+                {% endif %}
               >
+                <img
+                  srcset="
+                    {% if article.image.width >= 350 %}{{ article.image | image_url: width: 350 }} 350w,{% endif %}
+                    {% if article.image.width >= 750 %}{{ article.image | image_url: width: 750 }} 750w,{% endif %}
+                    {% if article.image.width >= 1100 %}{{ article.image | image_url: width: 1100 }} 1100w,{% endif %}
+                    {% if article.image.width >= 1500 %}{{ article.image | image_url: width: 1500 }} 1500w,{% endif %}
+                    {% if article.image.width >= 2200 %}{{ article.image | image_url: width: 2200 }} 2200w,{% endif %}
+                    {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3000 }} 3000w,{% endif %}
+                    {{ article.image | image_url }} {{ article.image.width }}w
+                  "
+                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw"
+                  src="{{ article.image | image_url: width: 1100 }}"
+                  loading="eager"
+                  fetchpriority="high"
+                  width="{{ article.image.width }}"
+                  height="{{ article.image.height }}"
+                  alt="{{ article.image.alt | escape }}"
+                >
+              </div>
             </div>
-          </div>
-        {%- endif -%}
+          {%- endif -%}
+        {%- endunless -%}
 
       {%- when 'title' -%}
         <header
@@ -81,6 +123,20 @@
         </div>
     {%- endcase -%}
   {%- endfor -%}
+
+  {%- if section.settings.bt_show_sidebar -%}
+      </div>
+      {%- render 'bt-blog-sidebar',
+        sidebar_blog: blog,
+        show_recent_posts: section.settings.bt_show_recent_posts,
+        show_tags: section.settings.bt_show_tags,
+        promo_heading: section.settings.bt_sidebar_promo_heading,
+        promo_text: section.settings.bt_sidebar_promo_text,
+        promo_cta: section.settings.bt_sidebar_promo_cta,
+        promo_link: section.settings.bt_sidebar_promo_link
+      -%}
+    </div>
+  {%- endif -%}
 
   <div class="article-template__back element-margin-top center{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     <a href="{{ blog.url }}" class="article-template__link link animate-arrow">
@@ -297,6 +353,60 @@
   "name": "t:sections.main-article.name",
   "tag": "section",
   "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Base Theme Sidebar"
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_show_sidebar",
+      "label": "Show sidebar",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "bt_sidebar_position",
+      "label": "Sidebar position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_show_recent_posts",
+      "label": "Show recent articles",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_show_tags",
+      "label": "Show topic tags",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bt_sidebar_promo_heading",
+      "label": "Sidebar promo heading"
+    },
+    {
+      "type": "textarea",
+      "id": "bt_sidebar_promo_text",
+      "label": "Sidebar promo text"
+    },
+    {
+      "type": "text",
+      "id": "bt_sidebar_promo_cta",
+      "label": "Sidebar promo button label"
+    },
+    {
+      "type": "url",
+      "id": "bt_sidebar_promo_link",
+      "label": "Sidebar promo link"
+    }
+  ],
   "blocks": [
     {
       "type": "@app"

@@ -30,7 +30,7 @@
         "show_rating": false,
         "quick_add": "none",
         "enable_filtering": true,
-        "filter_type": "vertical",
+        "filter_type": "horizontal",
         "bt_sidebar_position": "left",
         "bt_show_view_toggle": true,
         "bt_default_view": "grid",
