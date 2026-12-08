@@ -1,0 +1,80 @@
+{%- comment -%}
+  Usage: {% render 'bt-product-card', card_product: product %}
+{%- endcomment -%}
+
+{%- liquid
+  assign on_sale = false
+  if card_product.compare_at_price > card_product.price and card_product.available
+    assign on_sale = true
+    assign discount = card_product.compare_at_price | minus: card_product.price | times: 100.0 | divided_by: card_product.compare_at_price | round
+  endif
+  assign hover_media = card_product.media[1]
+-%}
+
+<div class="bt-card">
+  <div class="bt-card__media">
+    <a href="{{ card_product.url }}" class="bt-card__link" aria-label="{{ card_product.title | escape }}">
+      {%- if card_product.featured_media -%}
+        {{
+          card_product.featured_media.preview_image
+          | image_url: width: 600
+          | image_tag:
+            loading: 'lazy',
+            widths: '300, 450, 600',
+            sizes: '(min-width: 990px) 25vw, 50vw',
+            class: 'bt-card__img',
+            alt: card_product.featured_media.alt
+          | default: card_product.title
+        }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'bt-card__img' }}
+      {%- endif -%}
+
+      {%- if hover_media -%}
+        {{
+          hover_media.preview_image
+          | image_url: width: 600
+          | image_tag: loading: 'lazy', class: 'bt-card__img bt-card__img--hover', alt: ''
+        }}
+      {%- endif -%}
+    </a>
+
+    {%- if card_product.available == false -%}
+      <span class="bt-badge bt-badge--soldout">Sold out</span>
+    {%- elsif on_sale -%}
+      <span class="bt-badge bt-badge--sale">-{{ discount }}%</span>
+    {%- endif -%}
+
+    <div class="bt-card__actions">
+      {%- if card_product.available -%}
+        {%- if card_product.has_only_default_variant -%}
+          <form action="{{ routes.cart_add_url }}" method="post">
+            <input type="hidden" name="id" value="{{ card_product.selected_or_first_available_variant.id }}">
+            <button type="submit" class="bt-btn bt-btn--small">Add to cart</button>
+          </form>
+        {%- else -%}
+          <a href="{{ card_product.url }}" class="bt-btn bt-btn--small">Select options</a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="bt-card__info">
+    {%- if card_product.type != blank -%}
+      <p class="bt-card__type">{{ card_product.type }}</p>
+    {%- endif -%}
+
+    <h3 class="bt-card__title">
+      <a href="{{ card_product.url }}">{{ card_product.title }}</a>
+    </h3>
+
+    <div class="bt-card__price">
+      {%- if on_sale -%}
+        <span class="bt-price bt-price--sale">{{ card_product.price | money }}</span>
+        <s class="bt-price bt-price--compare">{{ card_product.compare_at_price | money }}</s>
+      {%- else -%}
+        <span class="bt-price">{{ card_product.price | money }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

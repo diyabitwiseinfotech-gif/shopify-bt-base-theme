@@ -1,0 +1,9 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Status
+car-vacuum,Car Vacuum Cleaner,<p>Powerful portable car vacuum.</p>,Demo,Automobiles,"car, new",TRUE,Title,Default Title,AUTO-001,shopify,25,deny,49.00,,TRUE,TRUE,active
+dash-camera,HD Dash Camera,<p>1080p dash camera with night vision.</p>,Demo,Automobiles,car,TRUE,Title,Default Title,AUTO-002,shopify,15,deny,79.00,99.00,TRUE,TRUE,active
+tyre-inflator,Digital Tyre Inflator,<p>Fast and accurate tyre inflator.</p>,Demo,Automobiles,car,TRUE,Title,Default Title,AUTO-003,shopify,0,deny,39.00,,TRUE,TRUE,active
+phone-holder,Magnetic Phone Holder,<p>Strong magnetic holder for the dashboard.</p>,Demo,Automobiles,car,TRUE,Title,Default Title,AUTO-004,shopify,40,deny,19.00,29.00,TRUE,TRUE,active
+face-serum,Vitamin C Face Serum,<p>Brightening serum for daily use.</p>,Demo,Beauty,"beauty, new",TRUE,Title,Default Title,BEAU-001,shopify,30,deny,29.00,39.00,TRUE,TRUE,active
+hair-oil,Argan Hair Oil,<p>Nourishing hair oil.</p>,Demo,Beauty,beauty,TRUE,Title,Default Title,BEAU-002,shopify,20,deny,21.00,,TRUE,TRUE,active
+lip-balm,Moisturizing Lip Balm,<p>Soft and smooth lips all day.</p>,Demo,Beauty,beauty,TRUE,Title,Default Title,BEAU-003,shopify,50,deny,9.00,,TRUE,TRUE,active
+night-cream,Night Repair Cream,<p>Overnight repair cream.</p>,Demo,Beauty,beauty,TRUE,Title,Default Title,BEAU-004,shopify,12,deny,55.00,75.00,TRUE,TRUE,active

@@ -1,0 +1,76 @@
+<div class="bt-topbar">
+  <div class="bt-container bt-topbar__inner">
+    <div class="bt-topbar__left">
+      {%- if section.settings.welcome_text != blank -%}
+        <span>{{ section.settings.welcome_text }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="bt-topbar__right">
+      {%- if section.settings.phone != blank -%}
+        <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">
+          {{ section.settings.phone_label }}
+          {{ section.settings.phone }}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.wishlist_url != blank -%}
+        <a href="{{ section.settings.wishlist_url }}">Wishlist</a>
+      {%- endif -%}
+
+      {%- if shop.customer_accounts_enabled -%}
+        {%- if customer -%}
+          <a href="{{ routes.account_url }}">My account</a>
+        {%- else -%}
+          <a href="{{ routes.account_login_url }}">Login</a>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if section.settings.show_currency and localization.available_countries.size > 1 -%}
+        {%- form 'localization', id: 'BtTopbarLocalization', class: 'bt-topbar__currency' -%}
+          <label class="visually-hidden" for="BtCurrencySelect">Currency</label>
+          <select id="BtCurrencySelect" name="country_code" onchange="this.form.submit()">
+            {%- for country in localization.available_countries -%}
+              <option
+                value="{{ country.iso_code }}"
+                {% if country.iso_code == localization.country.iso_code %}
+                  selected
+                {% endif %}
+              >
+                {{ country.name }} ({{ country.currency.iso_code }}
+                {{ country.currency.symbol }})
+              </option>
+            {%- endfor -%}
+          </select>
+          <noscript><button type="submit">Update</button></noscript>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BT Top bar",
+  "tag": "section",
+  "class": "bt-topbar-section",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "text", "id": "welcome_text", "label": "Welcome text", "default": "Welcome to our store!" },
+    { "type": "text", "id": "phone_label", "label": "Phone label", "default": "Customer Support" },
+    { "type": "text", "id": "phone", "label": "Phone number", "default": "(08) 1234 5678" },
+    { "type": "url", "id": "wishlist_url", "label": "Wishlist page link" },
+    { "type": "checkbox", "id": "show_currency", "label": "Show currency selector", "default": true },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#f5f5f5" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#333333" }
+  ]
+}
+{% endschema %}
+
+{% style %}
+  #shopify-section-{{ section.id }} .bt-topbar {
+    background: {{ section.settings.bg }};
+    color: {{ section.settings.text }};
+  }
+{% endstyle %}
