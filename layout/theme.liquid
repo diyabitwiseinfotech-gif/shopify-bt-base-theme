@@ -332,7 +332,12 @@
       {{ 'accessibility.skip_to_text' | t }}
     </a>
 
-    {%- if settings.cart_type == 'drawer' -%}
+    {%- if settings.bt_enable_cart_drawer -%}
+      {%- render 'bt-cart-drawer' -%}
+      {%- if settings.bt_enable_atc_popup -%}
+        {%- render 'bt-atc-popup' -%}
+      {%- endif -%}
+    {%- elsif settings.cart_type == 'drawer' -%}
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 
@@ -404,7 +409,9 @@
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
-    {%- if settings.cart_type == 'drawer' -%}
+    {%- if settings.bt_enable_cart_drawer -%}
+      <script src="{{ 'bt-cart.js' | asset_url }}" defer="defer"></script>
+    {%- elsif settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
   </body>

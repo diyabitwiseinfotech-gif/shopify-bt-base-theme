@@ -1559,6 +1559,47 @@
         "step": 1,
         "unit": "px",
         "default": 4
+      },
+      {
+        "type": "header",
+        "content": "Mini Cart & Free Shipping"
+      },
+      {
+        "type": "checkbox",
+        "id": "bt_enable_cart_drawer",
+        "label": "Enable mini cart drawer",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "bt_enable_atc_popup",
+        "label": "Show 'Added to cart' popup",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "bt_free_shipping_enable",
+        "label": "Show free-shipping progress bar",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "bt_free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "default": 100,
+        "info": "Amount in store's default currency (e.g. 100)"
+      },
+      {
+        "type": "text",
+        "id": "bt_free_shipping_text",
+        "label": "Progress text",
+        "default": "Spend [amount] more for free shipping"
+      },
+      {
+        "type": "text",
+        "id": "bt_free_shipping_unlocked_text",
+        "label": "Unlocked text",
+        "default": "You have unlocked free shipping!"
       }
     ]
   }

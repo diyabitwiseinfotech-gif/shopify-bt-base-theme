@@ -134,7 +134,7 @@
     <div class="bt-card__actions">
       {%- if card_product.available -%}
         {%- if card_product.has_only_default_variant -%}
-          <form action="{{ routes.cart_add_url }}" method="post">
+          <form action="{{ routes.cart_add_url }}" method="post" data-bt-atc-form>
             <input type="hidden" name="id" value="{{ display_variant.id }}">
             <button type="submit" class="bt-btn bt-btn--small bt-card__atc" data-bt-add-to-cart>Add to cart</button>
           </form>

@@ -1,0 +1,169 @@
+{%- liquid
+  assign threshold_amount = settings.bt_free_shipping_threshold | default: 100 | plus: 0
+  assign threshold_cents = threshold_amount | times: 100
+  assign remaining_cents = threshold_cents | minus: cart.total_price
+  if remaining_cents < 0
+    assign remaining_cents = 0
+  endif
+  assign progress_pct = 100
+  if threshold_cents > 0
+    assign progress_pct = cart.total_price | times: 100 | divided_by: threshold_cents
+    if progress_pct > 100
+      assign progress_pct = 100
+    endif
+  endif
+  assign formatted_remaining = remaining_cents | money
+  assign progress_msg = settings.bt_free_shipping_text | default: 'Spend [amount] more for free shipping' | replace: '[amount]', formatted_remaining
+-%}
+
+<bt-cart-drawer
+  class="bt-drawer"
+  hidden
+  data-money-format="{{ shop.money_format | escape }}"
+  data-free-shipping-enabled="{{ settings.bt_free_shipping_enable }}"
+  data-free-shipping-threshold="{{ threshold_amount }}"
+  data-free-shipping-text="{{ settings.bt_free_shipping_text | default: 'Spend [amount] more for free shipping' | escape }}"
+  data-free-shipping-unlocked="{{ settings.bt_free_shipping_unlocked_text | default: 'You have unlocked free shipping!' | escape }}"
+  data-show-atc-popup="{{ settings.bt_enable_atc_popup }}"
+>
+  <div class="bt-drawer__overlay" data-bt-cart-close></div>
+
+  <div
+    class="bt-drawer__panel color-{{ settings.cart_color_scheme | default: 'scheme-1' }} gradient"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="BtCartDrawerTitle"
+    tabindex="-1"
+  >
+    <div class="bt-drawer__header">
+      <h2 class="bt-drawer__title" id="BtCartDrawerTitle">
+        Shopping Cart (<span data-bt-drawer-count>{{ cart.item_count }}</span>)
+      </h2>
+      <button
+        type="button"
+        class="bt-drawer__close"
+        data-bt-cart-close
+        aria-label="Close cart"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    {%- if settings.bt_free_shipping_enable and threshold_amount > 0 -%}
+      <div class="bt-shipping-bar" data-bt-shipping-wrap>
+        <p class="bt-shipping-bar__text" data-bt-shipping-text>
+          {%- if remaining_cents == 0 -%}
+            {{ settings.bt_free_shipping_unlocked_text | default: 'You have unlocked free shipping!' | escape }}
+          {%- else -%}
+            {{ progress_msg }}
+          {%- endif -%}
+        </p>
+        <div class="bt-shipping-bar__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_pct }}" data-bt-shipping-progressbar>
+          <div class="bt-shipping-bar__fill" data-bt-shipping-fill style="width: {{ progress_pct }}%;"></div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="bt-drawer__error" role="alert" data-bt-cart-error hidden></div>
+
+    <div class="bt-drawer__body" data-bt-cart-items>
+      {%- if cart.item_count == 0 -%}
+        <div class="bt-drawer__empty">
+          <p>Your cart is currently empty.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="bt-btn bt-btn--small">Continue shopping</a>
+        </div>
+      {%- else -%}
+        <ul class="bt-cart-items list-unstyled" role="list">
+          {%- for item in cart.items -%}
+            <li class="bt-cart-item" data-key="{{ item.key }}">
+              <a href="{{ item.url }}" class="bt-cart-item__media">
+                {%- if item.image -%}
+                  {%- assign item_alt = item.title | escape -%}
+                  {{
+                    item.image
+                    | image_url: width: 180
+                    | image_tag:
+                      loading: 'lazy',
+                      width: 80,
+                      height: 96,
+                      alt: item_alt,
+                      class: 'bt-cart-item__img'
+                  }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'bt-cart-item__img' }}
+                {%- endif -%}
+              </a>
+
+              <div class="bt-cart-item__details">
+                <a href="{{ item.url }}" class="bt-cart-item__title">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="bt-cart-item__variant">{{ item.variant.title | escape }}</p>
+                {%- endunless -%}
+                <p class="bt-cart-item__price">{{ item.final_line_price | money }}</p>
+
+                <div class="bt-cart-item__controls">
+                  <div class="bt-qty">
+                    <button
+                      type="button"
+                      class="bt-qty__btn"
+                      data-bt-qty-change
+                      data-key="{{ item.key }}"
+                      data-qty="{{ item.quantity | minus: 1 }}"
+                      aria-label="Decrease quantity of {{ item.product.title | escape }}"
+                    >
+                      &minus;
+                    </button>
+                    <input
+                      type="number"
+                      class="bt-qty__input"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      data-bt-qty-input
+                      data-key="{{ item.key }}"
+                      aria-label="Quantity for {{ item.product.title | escape }}"
+                    >
+                    <button
+                      type="button"
+                      class="bt-qty__btn"
+                      data-bt-qty-change
+                      data-key="{{ item.key }}"
+                      data-qty="{{ item.quantity | plus: 1 }}"
+                      aria-label="Increase quantity of {{ item.product.title | escape }}"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="bt-cart-item__remove"
+                    data-bt-qty-change
+                    data-key="{{ item.key }}"
+                    data-qty="0"
+                    aria-label="Remove {{ item.product.title | escape }}"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="bt-drawer__footer" data-bt-cart-footer{% if cart.item_count == 0 %} hidden{% endif %}>
+      <div class="bt-drawer__subtotal">
+        <span>Subtotal</span>
+        <strong data-bt-cart-subtotal>{{ cart.total_price | money }}</strong>
+      </div>
+      <p class="bt-drawer__note">Taxes and shipping calculated at checkout.</p>
+      <div class="bt-drawer__actions">
+        <a href="{{ routes.cart_url }}" class="bt-btn bt-drawer__btn-secondary">View cart</a>
+        <a href="/checkout" class="bt-btn bt-drawer__btn-primary">Checkout</a>
+      </div>
+    </div>
+  </div>
+</bt-cart-drawer>

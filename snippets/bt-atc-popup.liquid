@@ -1,0 +1,57 @@
+<bt-atc-popup class="bt-popup" hidden>
+  <div class="bt-popup__overlay" data-bt-atc-close></div>
+  <div
+    class="bt-popup__dialog color-{{ settings.cart_color_scheme | default: 'scheme-1' }} gradient"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="BtAtcPopupTitle"
+    tabindex="-1"
+  >
+    <button
+      type="button"
+      class="bt-popup__close"
+      data-bt-atc-close
+      aria-label="Close popup"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <div class="bt-popup__status">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M8 12l2.5 2.5L16 9"/>
+      </svg>
+      <h2 class="bt-popup__heading" id="BtAtcPopupTitle">Added to cart successfully</h2>
+    </div>
+
+    <div class="bt-popup__product">
+      <img
+        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+        alt=""
+        width="72"
+        height="86"
+        class="bt-popup__img"
+        data-bt-atc-img
+      >
+      <div class="bt-popup__info">
+        <a href="{{ routes.cart_url }}" class="bt-popup__title" data-bt-atc-title></a>
+        <p class="bt-popup__variant" data-bt-atc-variant hidden></p>
+        <p class="bt-popup__meta">
+          <span data-bt-atc-price></span>
+          <span data-bt-atc-qty></span>
+        </p>
+      </div>
+    </div>
+
+    <div class="bt-popup__actions">
+      <a href="{{ routes.cart_url }}" class="bt-btn bt-drawer__btn-secondary">View cart</a>
+      <a href="/checkout" class="bt-btn bt-drawer__btn-primary">Checkout</a>
+    </div>
+
+    <button type="button" class="bt-popup__drawer-link" data-bt-open-drawer>
+      Open mini cart drawer
+    </button>
+  </div>
+</bt-atc-popup>

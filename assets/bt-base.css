@@ -1613,6 +1613,428 @@ bt-countdown {
     top: 50%;
 }
 
+/* Mini Cart Drawer & Free Shipping Bar */
+body.bt-drawer-open {
+    overflow: hidden;
+}
+
+.bt-drawer[hidden],
+.bt-popup[hidden] {
+    display: none;
+}
+
+.bt-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.bt-drawer__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.bt-drawer.is-open .bt-drawer__overlay {
+    opacity: 1;
+}
+
+.bt-drawer__panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 42rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.16);
+    transform: translateX(100%);
+    transition: transform 0.28s ease;
+}
+
+.bt-drawer.is-open .bt-drawer__panel {
+    transform: translateX(0);
+}
+
+.bt-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 2rem;
+    border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+}
+
+.bt-drawer__title {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.bt-drawer__close,
+.bt-popup__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.bt-drawer__close svg,
+.bt-popup__close svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.bt-drawer__close:focus-visible,
+.bt-popup__close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.bt-shipping-bar {
+    padding: 1.2rem 2rem;
+    background: rgba(var(--color-foreground), 0.04);
+    border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
+}
+
+.bt-shipping-bar__text {
+    margin: 0 0 0.8rem;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.bt-shipping-bar__track {
+    width: 100%;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: rgba(var(--color-foreground), 0.12);
+    overflow: hidden;
+}
+
+.bt-shipping-bar__fill {
+    height: 100%;
+    border-radius: 999px;
+    background: rgb(var(--color-button));
+    transition: width 0.3s ease;
+}
+
+.bt-drawer__error {
+    padding: 1rem 2rem;
+    background: var(--bt-sale-badge-bg);
+    color: var(--bt-sale-badge-text);
+    font-size: 1.3rem;
+}
+
+.bt-drawer__body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 1.6rem 2rem;
+}
+
+.bt-drawer.is-loading .bt-drawer__body {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.bt-drawer__empty {
+    padding: 4rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.bt-cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.bt-cart-item {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1.4rem;
+    padding-bottom: 1.6rem;
+    border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
+}
+
+.bt-cart-item__media {
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--bt-card-radius, 4px);
+    background: rgba(var(--color-foreground), 0.04);
+}
+
+.bt-cart-item__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bt-cart-item__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.bt-cart-item__title {
+    color: inherit;
+    font-size: 1.4rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.bt-cart-item__title:hover {
+    text-decoration: underline;
+}
+
+.bt-cart-item__variant {
+    margin: 0;
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
+
+.bt-cart-item__price {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.bt-cart-item__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.6rem;
+}
+
+.bt-qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(var(--color-foreground), 0.2);
+    border-radius: var(--bt-button-radius);
+}
+
+.bt-qty__btn {
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.bt-qty__input {
+    width: 3.6rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.3rem;
+    text-align: center;
+    appearance: textfield;
+}
+
+.bt-qty__input::-webkit-outer-spin-button,
+.bt-qty__input::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.bt-cart-item__remove {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.2rem;
+    opacity: 0.7;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.bt-cart-item__remove:hover {
+    opacity: 1;
+}
+
+.bt-drawer__footer {
+    padding: 1.6rem 2rem 2rem;
+    border-top: 1px solid rgba(var(--color-foreground), 0.1);
+}
+
+.bt-drawer__subtotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+}
+
+.bt-drawer__note {
+    margin: 0 0 1.4rem;
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
+
+.bt-drawer__actions,
+.bt-popup__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.bt-drawer__btn-primary {
+    background: rgb(var(--color-button));
+    border-color: rgb(var(--color-button));
+    color: rgb(var(--color-button-text));
+    text-align: center;
+}
+
+.bt-drawer__btn-primary:hover {
+    opacity: 0.9;
+}
+
+.bt-drawer__btn-secondary {
+    text-align: center;
+}
+
+/* Added to Cart Popup */
+.bt-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 1010;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.bt-popup__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.bt-popup__dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 44rem;
+    padding: 2.4rem;
+    border-radius: var(--bt-card-radius, 6px);
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+}
+
+.bt-popup__close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+}
+
+.bt-popup__status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    padding-right: 3rem;
+    color: var(--bt-new-badge-bg);
+}
+
+.bt-popup__status svg {
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-shrink: 0;
+}
+
+.bt-popup__heading {
+    margin: 0;
+    color: rgb(var(--color-foreground));
+    font-size: 1.7rem;
+}
+
+.bt-popup__product {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1.2rem;
+    margin-bottom: 1.8rem;
+    border: 1px solid rgba(var(--color-foreground), 0.1);
+    border-radius: var(--bt-card-radius, 4px);
+}
+
+.bt-popup__img {
+    width: 6.8rem;
+    height: 8.2rem;
+    object-fit: cover;
+    border-radius: var(--bt-card-radius, 4px);
+    flex-shrink: 0;
+}
+
+.bt-popup__info {
+    min-width: 0;
+}
+
+.bt-popup__title {
+    display: block;
+    color: inherit;
+    font-weight: 600;
+    font-size: 1.4rem;
+    text-decoration: none;
+}
+
+.bt-popup__title:hover {
+    text-decoration: underline;
+}
+
+.bt-popup__variant {
+    margin: 0.2rem 0 0;
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
+
+.bt-popup__meta {
+    display: flex;
+    gap: 1rem;
+    margin: 0.5rem 0 0;
+    font-size: 1.3rem;
+}
+
+.bt-popup__drawer-link {
+    display: block;
+    width: 100%;
+    margin-top: 1.2rem;
+    padding: 0.4rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.3rem;
+    text-decoration: underline;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.bt-popup__drawer-link:hover {
+    opacity: 1;
+}
+
+
 
 
 
