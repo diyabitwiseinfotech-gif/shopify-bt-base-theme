@@ -1472,6 +1472,34 @@
     "settings": [
       {
         "type": "header",
+        "content": "Colors & Accent"
+      },
+      {
+        "type": "color",
+        "id": "bt_accent_color",
+        "label": "Accent color",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "bt_accent_text_color",
+        "label": "Accent button text color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "bt_secondary_color",
+        "label": "Secondary surface color",
+        "default": "#f5f5f5"
+      },
+      {
+        "type": "color",
+        "id": "bt_border_color",
+        "label": "Border color",
+        "default": "#e5e5e5"
+      },
+      {
+        "type": "header",
         "content": "Badges"
       },
       {
@@ -1525,6 +1553,38 @@
         "default": 1200
       },
       {
+        "type": "range",
+        "id": "bt_section_spacing",
+        "label": "Section vertical spacing",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "default": 48
+      },
+      {
+        "type": "range",
+        "id": "bt_border_radius",
+        "label": "Global border radius",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "select",
+        "id": "bt_card_shadow",
+        "label": "Card shadow",
+        "options": [
+          { "value": "none", "label": "None" },
+          { "value": "sm", "label": "Subtle" },
+          { "value": "md", "label": "Medium" },
+          { "value": "lg", "label": "Strong" }
+        ],
+        "default": "none"
+      },
+      {
         "type": "checkbox",
         "id": "bt_enable_rtl",
         "label": "Enable RTL layout (or auto-detect RTL languages)",
@@ -1557,6 +1617,17 @@
         "content": "Buttons"
       },
       {
+        "type": "select",
+        "id": "bt_button_style",
+        "label": "Button style",
+        "options": [
+          { "value": "filled", "label": "Filled" },
+          { "value": "outline", "label": "Outline" },
+          { "value": "underline", "label": "Underline" }
+        ],
+        "default": "filled"
+      },
+      {
         "type": "range",
         "id": "bt_button_radius",
         "label": "Button corner radius",
@@ -1564,7 +1635,7 @@
         "max": 50,
         "step": 1,
         "unit": "px",
-        "default": 4
+        "default": 0
       },
       {
         "type": "header",
@@ -1581,6 +1652,38 @@
         "id": "bt_body_font",
         "label": "Body font",
         "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "bt_base_font_size",
+        "label": "Base font size",
+        "min": 13,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "default": 15
+      },
+      {
+        "type": "select",
+        "id": "bt_heading_weight",
+        "label": "Heading font weight",
+        "options": [
+          { "value": "400", "label": "Regular (400)" },
+          { "value": "500", "label": "Medium (500)" },
+          { "value": "600", "label": "Semi-bold (600)" },
+          { "value": "700", "label": "Bold (700)" }
+        ],
+        "default": "600"
+      },
+      {
+        "type": "range",
+        "id": "bt_heading_letter_spacing",
+        "label": "Heading letter-spacing",
+        "min": -2,
+        "max": 6,
+        "step": 1,
+        "unit": "px",
+        "default": 0
       },
       {
         "type": "header",

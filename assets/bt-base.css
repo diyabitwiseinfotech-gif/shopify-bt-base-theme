@@ -1,3 +1,17 @@
+/* Global Base & Dawn Token Overrides */
+body {
+    font-family: var(--bt-font-body, var(--font-body-family));
+    font-size: var(--bt-base-font-size, 15px);
+    letter-spacing: normal;
+}
+
+h1, h2, h3, h4, h5,
+.h0, .h1, .h2, .h3, .h4, .h5 {
+    font-family: var(--bt-font-heading, var(--font-heading-family));
+    font-weight: var(--bt-font-heading-weight, 600);
+    letter-spacing: var(--bt-heading-letter-spacing, 0px);
+}
+
 /* Container */
 .bt-container {
     max-width: var(--bt-container-width);
@@ -37,22 +51,58 @@
     justify-content: center;
     gap: 0.6rem;
     padding: 1rem 2.4rem;
-    border: 1px solid currentColor;
+    border: 1px solid var(--bt-accent-color, currentColor);
     border-radius: var(--bt-button-radius);
     background: transparent;
     color: inherit;
     font-family: inherit;
     font-size: 1.4rem;
+    font-weight: 500;
     line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+[data-bt-button-style='filled'] .bt-btn {
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    border-color: var(--bt-accent-color, rgb(var(--color-button)));
+    color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+[data-bt-button-style='filled'] .bt-btn:hover {
+    opacity: 0.86;
+}
+
+[data-bt-button-style='outline'] .bt-btn {
+    background: transparent;
+    border-color: var(--bt-accent-color, currentColor);
+    color: var(--bt-accent-color, currentColor);
+}
+
+[data-bt-button-style='outline'] .bt-btn:hover {
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    border-color: var(--bt-accent-color, rgb(var(--color-button)));
+    color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+[data-bt-button-style='underline'] .bt-btn {
+    background: transparent;
+    border-color: transparent;
+    border-bottom: 2px solid var(--bt-accent-color, currentColor);
+    border-radius: 0;
+    padding-inline: 0.2rem;
+    color: inherit;
+}
+
+[data-bt-button-style='underline'] .bt-btn:hover {
+    opacity: 0.72;
 }
 
 .bt-btn:hover {
-    background: rgb(var(--color-button));
-    border-color: rgb(var(--color-button));
-    color: rgb(var(--color-button-text));
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    border-color: var(--bt-accent-color, rgb(var(--color-button)));
+    color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
 }
 
 .bt-btn:focus-visible {
@@ -108,14 +158,15 @@
     display: flex;
     flex-direction: column;
     border-radius: var(--bt-card-radius, 4px);
-    transition: box-shadow 0.25s ease, transform 0.25s ease;
+    box-shadow: var(--bt-card-shadow, none);
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
 .bt-card__media {
     position: relative;
     overflow: hidden;
     border-radius: var(--bt-card-radius, 4px);
-    background: rgba(var(--color-foreground), 0.04);
+    background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
 }
 
 .bt-card__link {
@@ -344,7 +395,7 @@
 
 /* Card Style Variants */
 .bt-card--bordered {
-    border: 1px solid rgba(var(--color-foreground), 0.12);
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
     background: rgb(var(--color-background));
     overflow: hidden;
 }
@@ -440,7 +491,7 @@
 
 /* Header & Mega Menu Polish */
 .bt-topbar {
-    border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
+    border-bottom: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.08));
 }
 
 .bt-header__wishlist {
@@ -494,7 +545,7 @@
 
 /* Footer */
 .bt-footer {
-    border-top: 1px solid rgba(var(--color-foreground), 0.1);
+    border-top: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
     font-size: 1.4rem;
 }
 
@@ -967,16 +1018,21 @@ bt-swiper .swiper-slide *::after {
     opacity: 0.92;
 }
 
-.bt-hero__btn {
-    border-color: currentColor;
+.bt-hero__btn,
+[data-bt-button-style] .bt-hero__btn {
+    border: 1px solid currentColor;
+    border-radius: var(--bt-button-radius);
+    padding: 1rem 2.4rem;
     color: inherit;
     background: transparent;
 }
 
-.bt-hero__btn:hover {
+.bt-hero__btn:hover,
+[data-bt-button-style] .bt-hero__btn:hover {
     background: var(--bt-hero-text, #ffffff);
     border-color: var(--bt-hero-text, #ffffff);
     color: var(--bt-hero-overlay, #000000);
+    opacity: 1;
 }
 
 .bt-hero__slider .bt-slider-dots {
@@ -1377,15 +1433,21 @@ bt-swiper .swiper-slide *::after {
     opacity: 0.92;
 }
 
-.bt-promo__btn {
+.bt-promo__btn,
+[data-bt-button-style] .bt-promo__btn {
+    border: 1px solid currentColor;
+    border-radius: var(--bt-button-radius);
+    padding: 1rem 2.4rem;
     color: inherit;
-    border-color: currentColor;
+    background: transparent;
 }
 
-.bt-promo__btn:hover {
+.bt-promo__btn:hover,
+[data-bt-button-style] .bt-promo__btn:hover {
     background: var(--bt-promo-text, #ffffff);
     border-color: var(--bt-promo-text, #ffffff);
     color: var(--bt-promo-overlay, #1a1a1a);
+    opacity: 1;
 }
 
 bt-countdown {
@@ -1677,7 +1739,7 @@ body.bt-drawer-open {
     align-items: center;
     justify-content: space-between;
     padding: 1.6rem 2rem;
-    border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+    border-bottom: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
 }
 
 .bt-drawer__title {
@@ -1884,7 +1946,7 @@ body.bt-drawer-open {
 
 .bt-drawer__footer {
     padding: 1.6rem 2rem 2rem;
-    border-top: 1px solid rgba(var(--color-foreground), 0.1);
+    border-top: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
 }
 
 .bt-drawer__subtotal {
@@ -1994,8 +2056,8 @@ body.bt-drawer-open {
     gap: 1.4rem;
     padding: 1.2rem;
     margin-bottom: 1.8rem;
-    border: 1px solid rgba(var(--color-foreground), 0.1);
-    border-radius: var(--bt-card-radius, 4px);
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+    border-radius: var(--bt-border-radius, 4px);
 }
 
 .bt-popup__img {
@@ -2239,7 +2301,7 @@ body.bt-drawer-open {
 .bt-compare-table th,
 .bt-compare-table td {
     padding: 1.2rem 1.4rem;
-    border: 1px solid rgba(var(--color-foreground), 0.12);
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
     vertical-align: top;
     text-align: start;
 }
@@ -2472,7 +2534,7 @@ body.bt-drawer-open {
     gap: 1rem;
     margin-bottom: 2rem;
     padding-bottom: 1.2rem;
-    border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+    border-bottom: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
 }
 
 .bt-collection-toolbar__group {
@@ -2634,8 +2696,8 @@ body.bt-drawer-open {
 .bt-product-countdown {
     margin: 1.2rem 0;
     padding: 1.2rem 1.4rem;
-    border: 1px solid rgba(var(--color-foreground), 0.14);
-    border-radius: var(--bt-card-radius, 6px);
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+    border-radius: var(--bt-border-radius, 6px);
 }
 
 .bt-product-countdown__heading {
@@ -2705,7 +2767,7 @@ body.bt-drawer-open {
 .bt-product-tabs {
     margin-top: 4rem;
     padding-top: 3rem;
-    border-top: 1px solid rgba(var(--color-foreground), 0.1);
+    border-top: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
 }
 
 .bt-product-tabs__nav {
@@ -2900,8 +2962,8 @@ body.bt-drawer-open {
 }
 
 .bt-faq__item {
-    border: 1px solid rgba(var(--color-foreground), 0.14);
-    border-radius: var(--bt-card-radius, 6px);
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+    border-radius: var(--bt-border-radius, 6px);
     background: rgb(var(--color-background));
     overflow: hidden;
 }
@@ -2974,6 +3036,48 @@ body.bt-drawer-open {
 .bt-footer__empty-hint,
 .bt-section-subtitle {
     opacity: 0.78;
+}
+
+/* Dawn Global Typography, Button Style & Border Token Overrides */
+.text-body {
+    font-family: var(--bt-font-body, var(--font-body-family));
+    font-size: var(--bt-base-font-size, 15px);
+    letter-spacing: normal;
+}
+
+html[data-bt-button-style='outline'] .button:not(.button--tertiary) {
+    background: transparent;
+    color: var(--bt-accent-color, rgb(var(--color-foreground)));
+    border: 1px solid var(--bt-accent-color, currentColor);
+}
+
+html[data-bt-button-style='outline'] .button:not(.button--tertiary)::after {
+    box-shadow: none;
+}
+
+html[data-bt-button-style='outline'] .button:not(.button--tertiary):not([disabled]):hover {
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+html[data-bt-button-style='underline'] .button:not(.button--tertiary) {
+    background: transparent;
+    color: inherit;
+    min-width: 0;
+    min-height: auto;
+    padding: 0.6rem 0.2rem;
+    border: 0;
+    border-bottom: 2px solid var(--bt-accent-color, currentColor);
+    border-radius: 0;
+}
+
+html[data-bt-button-style='underline'] .button:not(.button--tertiary)::after {
+    box-shadow: none;
+    display: none;
+}
+
+html[data-bt-button-style='underline'] .button:not(.button--tertiary):not([disabled]):hover {
+    opacity: 0.72;
 }
 
 

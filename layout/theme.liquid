@@ -6,7 +6,12 @@
   endif
 -%}
 <!doctype html>
-<html class="js" lang="{{ request.locale.iso_code }}" dir="{% if bt_is_rtl %}rtl{% else %}ltr{% endif %}">
+<html
+  class="js"
+  lang="{{ request.locale.iso_code }}"
+  dir="{% if bt_is_rtl %}rtl{% else %}ltr{% endif %}"
+  data-bt-button-style="{{ settings.bt_button_style | default: 'filled' }}"
+>
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">

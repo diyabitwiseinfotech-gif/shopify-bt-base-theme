@@ -1,6 +1,19 @@
 {%- liquid
   assign bt_body_font_bold = settings.bt_body_font | font_modify: 'weight', 'bold'
   assign bt_body_font_italic = settings.bt_body_font | font_modify: 'style', 'italic'
+
+  assign bt_shadow_css = 'none'
+  case settings.bt_card_shadow
+    when 'sm'
+      assign bt_shadow_css = '0 2px 8px rgba(0, 0, 0, 0.06)'
+    when 'md'
+      assign bt_shadow_css = '0 6px 20px rgba(0, 0, 0, 0.1)'
+    when 'lg'
+      assign bt_shadow_css = '0 12px 32px rgba(0, 0, 0, 0.14)'
+  endcase
+
+  assign bt_spacing = settings.bt_section_spacing | default: 48
+  assign bt_spacing_mobile = bt_spacing | times: 0.7 | round | at_least: 16
 -%}
 
 {%- style -%}
@@ -11,18 +24,22 @@
 
   :root {
     --bt-font-heading: {{ settings.bt_heading_font.family }}, {{ settings.bt_heading_font.fallback_families }};
-    --bt-font-heading-weight: {{ settings.bt_heading_font.weight }};
+    --bt-font-heading-weight: {{ settings.bt_heading_weight | default: settings.bt_heading_font.weight }};
     --bt-font-heading-style: {{ settings.bt_heading_font.style }};
+    --bt-heading-letter-spacing: {{ settings.bt_heading_letter_spacing | default: 0 }}px;
     --bt-font-body: {{ settings.bt_body_font.family }}, {{ settings.bt_body_font.fallback_families }};
     --bt-font-body-weight: {{ settings.bt_body_font.weight }};
     --bt-font-body-style: {{ settings.bt_body_font.style }};
+    --bt-base-font-size: {{ settings.bt_base_font_size | default: 15 }}px;
 
-    --font-heading-family: var(--bt-font-heading);
-    --font-heading-weight: var(--bt-font-heading-weight);
-    --font-heading-style: var(--bt-font-heading-style);
-    --font-body-family: var(--bt-font-body);
-    --font-body-weight: var(--bt-font-body-weight);
-    --font-body-style: var(--bt-font-body-style);
+    --bt-accent-color: {{ settings.bt_accent_color | default: '#111111' }};
+    --bt-accent-rgb: {{ settings.bt_accent_color.red }}, {{ settings.bt_accent_color.green }}, {{ settings.bt_accent_color.blue }};
+    --bt-accent-text-color: {{ settings.bt_accent_text_color | default: '#ffffff' }};
+    --bt-accent-text-rgb: {{ settings.bt_accent_text_color.red }}, {{ settings.bt_accent_text_color.green }}, {{ settings.bt_accent_text_color.blue }};
+    --bt-secondary-color: {{ settings.bt_secondary_color | default: '#f5f5f5' }};
+    --bt-secondary-rgb: {{ settings.bt_secondary_color.red }}, {{ settings.bt_secondary_color.green }}, {{ settings.bt_secondary_color.blue }};
+    --bt-border-color: {{ settings.bt_border_color | default: '#e5e5e5' }};
+    --bt-border-rgb: {{ settings.bt_border_color.red }}, {{ settings.bt_border_color.green }}, {{ settings.bt_border_color.blue }};
 
     --bt-sale-badge-bg: {{ settings.bt_sale_badge_bg }};
     --bt-sale-badge-text: {{ settings.bt_sale_badge_text }};
@@ -30,8 +47,37 @@
     --bt-new-badge-text: {{ settings.bt_new_badge_text }};
     --bt-soldout-badge-bg: {{ settings.bt_soldout_badge_bg }};
     --bt-soldout-badge-text: {{ settings.bt_soldout_badge_text }};
-    --bt-container-width: {{ settings.bt_container_width }}px;
-    --bt-card-radius: {{ settings.bt_card_radius }}px;
-    --bt-button-radius: {{ settings.bt_button_radius }}px;
+
+    --bt-container-width: {{ settings.bt_container_width | default: 1200 }}px;
+    --bt-section-spacing: {{ bt_spacing }}px;
+    --bt-section-spacing-mobile: {{ bt_spacing_mobile }}px;
+    --bt-border-radius: {{ settings.bt_border_radius | default: 4 }}px;
+    --bt-card-radius: {{ settings.bt_card_radius | default: 4 }}px;
+    --bt-card-shadow: {{ bt_shadow_css }};
+    --bt-button-radius: {{ settings.bt_button_radius | default: 0 }}px;
+
+    /* Dawn overrides */
+    --font-heading-family: var(--bt-font-heading);
+    --font-heading-weight: var(--bt-font-heading-weight);
+    --font-heading-style: var(--bt-font-heading-style);
+    --font-body-family: var(--bt-font-body);
+    --font-body-weight: var(--bt-font-body-weight);
+    --font-body-style: var(--bt-font-body-style);
+    --page-width: var(--bt-container-width);
+    --spacing-sections-desktop: var(--bt-section-spacing);
+    --spacing-sections-mobile: var(--bt-section-spacing-mobile);
+    --buttons-radius: var(--bt-button-radius);
+    --buttons-radius-outset: var(--bt-button-radius);
+    --inputs-radius: var(--bt-border-radius);
+    --product-card-corner-radius: var(--bt-card-radius);
+    --collection-card-corner-radius: var(--bt-card-radius);
+    --blog-card-corner-radius: var(--bt-card-radius);
+    --popup-corner-radius: var(--bt-border-radius);
+  }
+
+  :root,
+  .color-scheme-1 {
+    --color-button: var(--bt-accent-rgb);
+    --color-button-text: var(--bt-accent-text-rgb);
   }
 {%- endstyle -%}

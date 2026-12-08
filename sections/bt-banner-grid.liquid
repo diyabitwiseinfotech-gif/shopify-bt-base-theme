@@ -66,11 +66,24 @@
 
 {% style %}
   #bt-section-{{ section.id }} {
-    padding-top: {{ section.settings.padding_top }}px;
-    padding-bottom: {{ section.settings.padding_bottom }}px;
+    {%- if section.settings.use_custom_spacing -%}
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    {%- else -%}
+      padding-top: var(--bt-section-spacing-mobile);
+      padding-bottom: var(--bt-section-spacing-mobile);
+    {%- endif -%}
     --bt-banner-text: {{ section.settings.text_color }};
     --bt-banner-overlay: {{ section.settings.overlay_color }};
   }
+  {%- unless section.settings.use_custom_spacing -%}
+    @media screen and (min-width: 750px) {
+      #bt-section-{{ section.id }} {
+        padding-top: var(--bt-section-spacing);
+        padding-bottom: var(--bt-section-spacing);
+      }
+    }
+  {%- endunless -%}
 {% endstyle %}
 
 {% schema %}
@@ -141,6 +154,12 @@
     {
       "type": "header",
       "content": "Section spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_spacing",
+      "label": "Override global section spacing",
+      "default": false
     },
     {
       "type": "range",
