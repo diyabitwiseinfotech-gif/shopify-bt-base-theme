@@ -52,7 +52,30 @@
     </span>
   {%- endcapture -%}
 
-  {% assign escaped_value = value | escape %}
+  {%- liquid
+    assign option_name_lower = option.name | downcase | strip
+    assign is_color_option = false
+    if option_name_lower == 'color' or option_name_lower == 'colour'
+      assign is_color_option = true
+    endif
+
+    assign value_lower = value | downcase | strip
+    assign fallback_color = value_lower | replace: ' ', ''
+    case value_lower
+      when 'rose'
+        assign fallback_color = '#e07a8f'
+      when 'clear'
+        assign fallback_color = 'transparent'
+      when 'champagne'
+        assign fallback_color = '#f7e7ce'
+      when 'charcoal'
+        assign fallback_color = '#36454f'
+      when 'cream'
+        assign fallback_color = '#fffdd0'
+    endcase
+
+    assign escaped_value = value | escape
+  -%}
 
   {%- if picker_type == 'swatch' -%}
     {%- capture help_text -%}
@@ -88,7 +111,14 @@
       {% endif %}
       {{ input_dataset }}
     >
-    <label for="{{ input_id }}">
+    <label for="{{ input_id }}"{% if is_color_option %} class="bt-swatch-pill"{% endif %}>
+      {%- if is_color_option -%}
+        <span
+          class="bt-swatch-dot{% if value_lower == 'clear' %} bt-swatch-dot--clear{% endif %}"
+          style="background-color: {{ fallback_color }};"
+          aria-hidden="true"
+        ></span>
+      {%- endif -%}
       {{ value -}}
       {{ label_unavailable }}
     </label>

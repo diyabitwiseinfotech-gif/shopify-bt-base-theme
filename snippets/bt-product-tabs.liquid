@@ -1,0 +1,72 @@
+<div class="bt-product-tabs">
+  <bt-tabs class="bt-tabs">
+    <div class="bt-tabs__nav bt-product-tabs__nav" role="tablist" aria-label="Product details">
+      <button
+        type="button"
+        role="tab"
+        id="BtProdTab-desc-{{ section.id }}"
+        aria-controls="BtProdPanel-desc-{{ section.id }}"
+        aria-selected="true"
+        tabindex="0"
+        class="bt-tabs__tab is-active"
+      >
+        {{ section.settings.bt_tab_description_label | default: 'Description' | escape }}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="BtProdTab-ship-{{ section.id }}"
+        aria-controls="BtProdPanel-ship-{{ section.id }}"
+        aria-selected="false"
+        tabindex="-1"
+        class="bt-tabs__tab"
+      >
+        {{ section.settings.bt_tab_shipping_label | default: 'Shipping & Returns' | escape }}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="BtProdTab-rev-{{ section.id }}"
+        aria-controls="BtProdPanel-rev-{{ section.id }}"
+        aria-selected="false"
+        tabindex="-1"
+        class="bt-tabs__tab"
+      >
+        {{ section.settings.bt_tab_reviews_label | default: 'Reviews' | escape }}
+      </button>
+    </div>
+
+    <div
+      role="tabpanel"
+      id="BtProdPanel-desc-{{ section.id }}"
+      aria-labelledby="BtProdTab-desc-{{ section.id }}"
+      class="bt-tabs__panel bt-product-tabs__panel rte is-active"
+    >
+      {%- if product.description != blank -%}
+        {{ product.description }}
+      {%- else -%}
+        <p>No additional description available for this product.</p>
+      {%- endif -%}
+    </div>
+
+    <div
+      role="tabpanel"
+      id="BtProdPanel-ship-{{ section.id }}"
+      aria-labelledby="BtProdTab-ship-{{ section.id }}"
+      class="bt-tabs__panel bt-product-tabs__panel rte"
+      hidden
+    >
+      {{ section.settings.bt_tab_shipping_content }}
+    </div>
+
+    <div
+      role="tabpanel"
+      id="BtProdPanel-rev-{{ section.id }}"
+      aria-labelledby="BtProdTab-rev-{{ section.id }}"
+      class="bt-tabs__panel bt-product-tabs__panel rte"
+      hidden
+    >
+      {{ section.settings.bt_tab_reviews_content }}
+    </div>
+  </bt-tabs>
+</div>

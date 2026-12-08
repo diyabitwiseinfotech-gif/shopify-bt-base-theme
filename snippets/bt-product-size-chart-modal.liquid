@@ -1,0 +1,31 @@
+<bt-size-chart-modal id="BtSizeChartModal-{{ block.id }}" class="bt-size-chart-modal" hidden>
+  <div class="bt-popup__overlay" data-bt-size-chart-close></div>
+  <div
+    class="bt-popup__dialog color-{{ section.settings.color_scheme }} gradient"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="BtSizeChartTitle-{{ block.id }}"
+    tabindex="-1"
+  >
+    <button
+      type="button"
+      class="bt-popup__close"
+      data-bt-size-chart-close
+      aria-label="Close size chart"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <h2 class="bt-size-chart-modal__title" id="BtSizeChartTitle-{{ block.id }}">
+      {{ block.settings.heading | default: 'Size Guide' | escape }}
+    </h2>
+    <div class="bt-size-chart-modal__body rte">
+      {%- if block.settings.page != blank -%}
+        {{ block.settings.page.content }}
+      {%- else -%}
+        {{ block.settings.content }}
+      {%- endif -%}
+    </div>
+  </div>
+</bt-size-chart-modal>

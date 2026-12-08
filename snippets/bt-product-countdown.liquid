@@ -1,0 +1,40 @@
+{%- liquid
+  assign show_timer = true
+  if block.settings.only_on_sale
+    assign active_variant = product.selected_or_first_available_variant
+    unless active_variant.compare_at_price > active_variant.price
+      assign show_timer = false
+    endunless
+  endif
+-%}
+
+{%- if show_timer and block.settings.end_date != blank -%}
+  <div class="bt-product-countdown" {{ block.shopify_attributes }}>
+    {%- if block.settings.heading != blank -%}
+      <p class="bt-product-countdown__heading">{{ block.settings.heading | escape }}</p>
+    {%- endif -%}
+    <bt-countdown class="bt-countdown" data-end-date="{{ block.settings.end_date | escape }}">
+      <div class="bt-countdown__grid" data-bt-countdown-grid role="timer" aria-label="Product offer countdown">
+        <div class="bt-countdown__unit">
+          <span class="bt-countdown__num" data-bt-days>00</span>
+          <span class="bt-countdown__label">Days</span>
+        </div>
+        <div class="bt-countdown__unit">
+          <span class="bt-countdown__num" data-bt-hours>00</span>
+          <span class="bt-countdown__label">Hrs</span>
+        </div>
+        <div class="bt-countdown__unit">
+          <span class="bt-countdown__num" data-bt-minutes>00</span>
+          <span class="bt-countdown__label">Min</span>
+        </div>
+        <div class="bt-countdown__unit">
+          <span class="bt-countdown__num" data-bt-seconds>00</span>
+          <span class="bt-countdown__label">Sec</span>
+        </div>
+      </div>
+      <p class="bt-countdown__expired" data-bt-countdown-expired hidden>
+        {{ block.settings.expired_text | default: 'Offer ended' | escape }}
+      </p>
+    </bt-countdown>
+  </div>
+{%- endif -%}

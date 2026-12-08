@@ -1,0 +1,53 @@
+{%- liquid
+  assign sticky_external_url = product.metafields.custom.external_url.value
+  assign sticky_preorder = false
+  if product.metafields.custom.is_preorder.value == true
+    assign sticky_preorder = true
+  endif
+  assign sticky_preorder_label = product.metafields.custom.preorder_text.value | default: 'Pre-order'
+-%}
+
+<bt-sticky-atc class="bt-sticky-atc color-{{ section.settings.color_scheme }} gradient" data-section-id="{{ section.id }}" hidden>
+  <div class="bt-sticky-atc__inner">
+    {%- if product.featured_media -%}
+      {{
+        product.featured_media.preview_image
+        | image_url: width: 120
+        | image_tag: loading: 'lazy', width: 48, height: 48, alt: '', class: 'bt-sticky-atc__img'
+      }}
+    {%- endif -%}
+    <div class="bt-sticky-atc__meta">
+      <p class="bt-sticky-atc__title">{{ product.title | escape }}</p>
+      <div class="bt-sticky-atc__price" data-bt-sticky-price>
+        {{ product.selected_or_first_available_variant.price | money }}
+      </div>
+    </div>
+    {%- if sticky_external_url != blank -%}
+      <a
+        href="{{ sticky_external_url | escape }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bt-btn bt-btn--small bt-drawer__btn-primary bt-sticky-atc__btn"
+      >
+        Buy externally
+      </a>
+    {%- else -%}
+      <button
+        type="button"
+        class="bt-btn bt-btn--small bt-drawer__btn-primary bt-sticky-atc__btn"
+        data-bt-sticky-submit
+        {% unless product.selected_or_first_available_variant.available %}
+          disabled
+        {% endunless %}
+      >
+        {%- if product.selected_or_first_available_variant.available == false -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- elsif sticky_preorder -%}
+          {{ sticky_preorder_label | escape }}
+        {%- else -%}
+          {{ 'products.product.add_to_cart' | t }}
+        {%- endif -%}
+      </button>
+    {%- endif -%}
+  </div>
+</bt-sticky-atc>

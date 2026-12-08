@@ -2573,6 +2573,201 @@ body.bt-drawer-open {
     text-align: center;
 }
 
+/* Product Page Extensions */
+.bt-swatch-pill {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.bt-swatch-dot {
+    display: inline-block;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--color-foreground), 0.25);
+    flex-shrink: 0;
+}
+
+.bt-swatch-dot--clear {
+    background-image: linear-gradient(135deg, rgba(var(--color-foreground), 0.08) 45%, transparent 55%);
+}
+
+.bt-external-buy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.bt-external-buy-btn svg {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+.bt-preorder-note {
+    margin: 0.8rem 0 0;
+    font-size: 1.3rem;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+.bt-product-countdown {
+    margin: 1.2rem 0;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid rgba(var(--color-foreground), 0.14);
+    border-radius: var(--bt-card-radius, 6px);
+}
+
+.bt-product-countdown__heading {
+    margin: 0 0 0.8rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.bt-product-countdown bt-countdown {
+    margin: 0;
+}
+
+.bt-product-countdown .bt-countdown__unit {
+    background: rgba(var(--color-foreground), 0.04);
+    border-color: rgba(var(--color-foreground), 0.2);
+}
+
+.bt-size-chart-wrap {
+    margin: 0.8rem 0;
+}
+
+.bt-size-chart-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 1.3rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+    cursor: pointer;
+}
+
+.bt-size-chart-link svg {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+.bt-size-chart-modal[hidden] {
+    display: none;
+}
+
+.bt-size-chart-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.bt-size-chart-modal__title {
+    margin: 0 0 1.4rem;
+    padding-right: 3rem;
+    font-size: 2rem;
+}
+
+.bt-size-chart-modal__body {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.bt-product-tabs {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(var(--color-foreground), 0.1);
+}
+
+.bt-product-tabs__nav {
+    margin-bottom: 2rem;
+}
+
+.bt-product-tabs__panel {
+    max-width: 82rem;
+    line-height: 1.65;
+}
+
+/* Mobile Sticky Add to Cart */
+.bt-sticky-atc[hidden] {
+    display: none;
+}
+
+.bt-sticky-atc {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 940;
+    border-top: 1px solid rgba(var(--color-foreground), 0.14);
+    background: rgb(var(--color-background));
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12);
+    padding: 1rem 1.4rem;
+}
+
+@media (min-width: 750px) {
+    .bt-sticky-atc {
+        display: none !important;
+    }
+}
+
+.bt-sticky-atc__inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bt-sticky-atc__img {
+    width: 4.4rem;
+    height: 4.4rem;
+    object-fit: cover;
+    border-radius: var(--bt-card-radius, 4px);
+    flex-shrink: 0;
+}
+
+.bt-sticky-atc__meta {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.bt-sticky-atc__title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bt-sticky-atc__price {
+    font-size: 1.25rem;
+}
+
+.bt-sticky-atc__btn {
+    flex-shrink: 0;
+}
+
+@media (max-width: 749px) {
+    body.bt-has-sticky-atc {
+        padding-bottom: 7.4rem;
+    }
+
+    body.bt-has-sticky-atc .bt-compare-fab {
+        bottom: 7.8rem;
+    }
+}
+
+
 
 
 

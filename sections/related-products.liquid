@@ -1,6 +1,11 @@
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'section-related-products.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.bt_use_carousel -%}
+  {{ 'bt-swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'bt-swiper-bundle.min.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'bt-slider.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 
 {% if section.settings.image_shape == 'blob' %}
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
@@ -31,27 +36,87 @@
       <h2 class="related-products__heading inline-richtext {{ section.settings.heading_size }}">
         {{ section.settings.heading }}
       </h2>
-      <ul
-        class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
-        role="list"
-      >
-        {% assign skip_card_product_styles = false %}
-        {% for recommendation in recommendations.products %}
-          <li class="grid__item">
-            {% render 'card-product',
-              card_product: recommendation,
-              media_aspect_ratio: section.settings.image_ratio,
-              image_shape: section.settings.image_shape,
-              show_secondary_image: section.settings.show_secondary_image,
-              show_vendor: section.settings.show_vendor,
-              show_rating: section.settings.show_rating,
-              skip_styles: skip_card_product_styles,
-              product_view_context: 'recommendation'
-            %}
-          </li>
-          {%- assign skip_card_product_styles = true -%}
-        {% endfor %}
-      </ul>
+      {%- if section.settings.bt_use_carousel -%}
+        {%- capture bt_related_swiper -%}
+        {
+          "slidesPerView": {{ section.settings.columns_mobile | plus: 0 }},
+          "spaceBetween": 14,
+          "speed": 500,
+          "rewind": true,
+          "breakpoints": {
+            "750": {
+              "slidesPerView": 3,
+              "spaceBetween": 20
+            },
+            "990": {
+              "slidesPerView": {{ section.settings.columns_desktop }},
+              "spaceBetween": 20
+            }
+          }
+        }
+        {%- endcapture -%}
+        <bt-swiper
+          class="bt-carousel__slider"
+          data-swiper-config="{{ bt_related_swiper | strip_newlines | escape }}"
+        >
+          <div class="swiper" role="region" aria-roledescription="carousel" aria-label="{{ section.settings.heading | default: 'Related products' | escape }}">
+            <div class="swiper-wrapper">
+              {%- for recommendation in recommendations.products -%}
+                <div class="swiper-slide bt-carousel__slide">
+                  {% render 'bt-product-card',
+                    card_product: recommendation,
+                    card_style: section.settings.bt_card_style,
+                    show_type: true
+                  %}
+                </div>
+              {%- endfor -%}
+            </div>
+
+            <button
+              type="button"
+              class="bt-slider-arrow bt-slider-arrow--prev"
+              data-bt-swiper-prev
+              aria-label="Previous related products"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="bt-slider-arrow bt-slider-arrow--next"
+              data-bt-swiper-next
+              aria-label="Next related products"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </bt-swiper>
+      {%- else -%}
+        <ul
+          class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
+          role="list"
+        >
+          {% assign skip_card_product_styles = false %}
+          {% for recommendation in recommendations.products %}
+            <li class="grid__item">
+              {% render 'card-product',
+                card_product: recommendation,
+                media_aspect_ratio: section.settings.image_ratio,
+                image_shape: section.settings.image_shape,
+                show_secondary_image: section.settings.show_secondary_image,
+                show_vendor: section.settings.show_vendor,
+                show_rating: section.settings.show_rating,
+                skip_styles: skip_card_product_styles,
+                product_view_context: 'recommendation'
+              %}
+            </li>
+            {%- assign skip_card_product_styles = true -%}
+          {% endfor %}
+        </ul>
+      {%- endif -%}
     {% endif %}
   </product-recommendations>
   {% if section.settings.image_shape == 'arch' %}
@@ -111,6 +176,25 @@
       "step": 1,
       "default": 4,
       "label": "t:sections.related-products.settings.products_to_show.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_use_carousel",
+      "label": "Display as BT carousel",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "bt_card_style",
+      "label": "BT Card style",
+      "options": [
+        { "value": "default", "label": "Use theme setting" },
+        { "value": "standard", "label": "Standard" },
+        { "value": "bordered", "label": "Bordered" },
+        { "value": "shadow", "label": "Shadow" },
+        { "value": "minimal", "label": "Minimal" }
+      ],
+      "default": "default"
     },
     {
       "type": "range",

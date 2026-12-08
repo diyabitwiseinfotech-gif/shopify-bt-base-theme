@@ -27,11 +27,28 @@
           "type": "price",
           "settings": {}
         },
+        "bt_countdown": {
+          "type": "bt_countdown",
+          "settings": {
+            "heading": "Limited time offer ends in:",
+            "end_date": "2027-12-31 23:59",
+            "only_on_sale": true,
+            "expired_text": "Offer ended"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
             "picker_type": "button",
             "swatch_shape": "circle"
+          }
+        },
+        "bt_size_chart": {
+          "type": "bt_size_chart",
+          "settings": {
+            "link_label": "Size chart",
+            "heading": "Size Guide",
+            "content": "<p>Use standard measurements to select your preferred fit. Contact support if you need sizing assistance.</p>"
           }
         },
         "quantity_selector": {
@@ -45,10 +62,6 @@
             "show_gift_card_recipient": true
           }
         },
-        "description": {
-          "type": "description",
-          "settings": {}
-        },
         "share": {
           "type": "share",
           "settings": {
@@ -60,10 +73,11 @@
         "vendor",
         "title",
         "price",
+        "bt_countdown",
         "variant_picker",
+        "bt_size_chart",
         "quantity_selector",
         "buy_buttons",
-        "description",
         "share"
       ],
       "settings": {
@@ -72,14 +86,21 @@
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
-        "gallery_layout": "stacked",
-        "mobile_thumbnails": "hide",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
         "media_position": "left",
-        "image_zoom": "lightbox",
-        "hide_variants": true,
+        "image_zoom": "hover",
+        "hide_variants": false,
         "enable_video_looping": false,
         "padding_top": 36,
-        "padding_bottom": 12
+        "padding_bottom": 24,
+        "bt_enable_sticky_atc": true,
+        "bt_enable_tabs": true,
+        "bt_tab_description_label": "Description",
+        "bt_tab_shipping_label": "Shipping & Returns",
+        "bt_tab_shipping_content": "<p>Orders typically process within 1–2 business days. Standard and express delivery options are available at checkout.</p>",
+        "bt_tab_reviews_label": "Reviews",
+        "bt_tab_reviews_content": "<p>Customer reviews will appear here once a reviews app or section is connected.</p>"
       }
     },
     "disclosures": {
@@ -94,7 +115,9 @@
       "settings": {
         "heading": "You may also like",
         "heading_size": "h2",
-        "products_to_show": 4,
+        "products_to_show": 8,
+        "bt_use_carousel": true,
+        "bt_card_style": "default",
         "columns_desktop": 4,
         "columns_mobile": "2",
         "color_scheme": "scheme-1",

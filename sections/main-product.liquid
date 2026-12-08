@@ -41,6 +41,14 @@
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'bt-product.js' | asset_url }}" defer="defer"></script>
+  {%- if section.settings.bt_enable_tabs -%}
+    <script src="{{ 'bt-tabs.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+  {%- assign bt_countdown_blocks = section.blocks | where: 'type', 'bt_countdown' -%}
+  {%- if bt_countdown_blocks.size > 0 -%}
+    <script src="{{ 'bt-countdown.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -685,6 +693,21 @@
                   </product-recommendations>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+                {%- when 'bt_countdown' -%}
+                  {% render 'bt-product-countdown', block: block, product: product %}
+                {%- when 'bt_size_chart' -%}
+                  <div class="bt-size-chart-wrap" {{ block.shopify_attributes }}>
+                    <button
+                      type="button"
+                      class="bt-size-chart-link"
+                      data-bt-size-chart-open="BtSizeChartModal-{{ block.id }}"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false">
+                        <path d="M21 6H3v12h18V6Z"/><path d="M7 6v4M11 6v3M15 6v4M19 6v3"/>
+                      </svg>
+                      <span>{{ block.settings.link_label | default: 'Size chart' | escape }}</span>
+                    </button>
+                  </div>
               {%- endcase -%}
             {%- endfor -%}
             <a href="{{ product.url }}" class="link product__view-details animate-arrow">
@@ -694,6 +717,19 @@
           </section>
         </div>
       </div>
+
+      {%- if section.settings.bt_enable_tabs -%}
+        {% render 'bt-product-tabs', section: section, product: product %}
+      {%- endif -%}
+
+      {%- assign bt_size_charts = section.blocks | where: 'type', 'bt_size_chart' -%}
+      {%- for block in bt_size_charts -%}
+        {% render 'bt-product-size-chart-modal', block: block, section: section %}
+      {%- endfor -%}
+
+      {%- if section.settings.bt_enable_sticky_atc -%}
+        {% render 'bt-product-sticky-atc', section: section, product: product %}
+      {%- endif -%}
 
       {% render 'product-media-modal', variant_images: variant_images %}
 
@@ -2148,6 +2184,68 @@
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
         }
       ]
+    },
+    {
+      "type": "bt_countdown",
+      "name": "BT Countdown timer",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Limited time offer ends in:"
+        },
+        {
+          "type": "text",
+          "id": "end_date",
+          "label": "End date & time",
+          "default": "2027-12-31 23:59",
+          "info": "Format: YYYY-MM-DD HH:MM"
+        },
+        {
+          "type": "checkbox",
+          "id": "only_on_sale",
+          "label": "Only show when product is on sale",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "expired_text",
+          "label": "Expired message",
+          "default": "Offer ended"
+        }
+      ]
+    },
+    {
+      "type": "bt_size_chart",
+      "name": "BT Size chart link",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Size chart"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Modal heading",
+          "default": "Size Guide"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Size chart page (optional)"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Fallback size guide content",
+          "default": "<p>Use standard measurements to select your preferred fit. Contact support if you need sizing assistance.</p>"
+        }
+      ]
     }
   ],
   "settings": [
@@ -2324,6 +2422,52 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Base Theme Product Features"
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_enable_sticky_atc",
+      "label": "Enable sticky add-to-cart bar on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_enable_tabs",
+      "label": "Show product details tabs",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bt_tab_description_label",
+      "label": "Description tab label",
+      "default": "Description"
+    },
+    {
+      "type": "text",
+      "id": "bt_tab_shipping_label",
+      "label": "Shipping tab label",
+      "default": "Shipping & Returns"
+    },
+    {
+      "type": "richtext",
+      "id": "bt_tab_shipping_content",
+      "label": "Shipping tab content",
+      "default": "<p>Orders typically process within 1–2 business days. Standard and express delivery options are available at checkout.</p>"
+    },
+    {
+      "type": "text",
+      "id": "bt_tab_reviews_label",
+      "label": "Reviews tab label",
+      "default": "Reviews"
+    },
+    {
+      "type": "richtext",
+      "id": "bt_tab_reviews_content",
+      "label": "Reviews tab content",
+      "default": "<p>Customer reviews will appear here once a reviews app or section is connected.</p>"
     }
   ]
 }
