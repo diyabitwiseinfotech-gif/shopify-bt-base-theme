@@ -158,6 +158,10 @@
       <a href="{{ card_product.url }}">{{ card_product.title }}</a>
     </h3>
 
+    {%- if show_excerpt and card_product.description != blank -%}
+      <p class="bt-card__excerpt">{{ card_product.description | strip_html | truncatewords: 24 }}</p>
+    {%- endif -%}
+
     <div class="bt-card__price">
       {%- if on_sale -%}
         <span class="bt-price bt-price--sale">{{ current_price | money }}</span>

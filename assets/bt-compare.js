@@ -425,6 +425,10 @@
     syncButtons(getHandles());
   });
 
+  document.addEventListener('bt:collection:updated', () => {
+    syncButtons(getHandles());
+  });
+
   window.addEventListener('storage', (event) => {
     if (event.key === STORAGE_KEY) {
       syncButtons(getHandles());

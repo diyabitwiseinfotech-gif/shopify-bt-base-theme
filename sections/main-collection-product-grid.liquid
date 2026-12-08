@@ -1,6 +1,7 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'bt-collection.js' | asset_url }}" defer="defer"></script>
 
 {% if section.settings.image_shape == 'blob' %}
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
@@ -101,7 +102,7 @@
         </facet-filters-form>
       {%- endif -%}
 
-      <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
+      <div class="{% if section.settings.filter_type == 'vertical' %}facets-vertical bt-facets-sidebar--{{ section.settings.bt_sidebar_position | default: 'left' }} page-width{% endif %}">
         {{ 'component-facets.css' | asset_url | stylesheet_tag }}
         <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
         {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
@@ -146,48 +147,106 @@
               class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
             >
               <div class="loading-overlay gradient"></div>
+
+              {%- if section.settings.bt_show_view_toggle -%}
+                <div class="bt-collection-toolbar">
+                  <div class="bt-collection-toolbar__group" role="group" aria-label="View mode">
+                    <button
+                      type="button"
+                      class="bt-toolbar-btn{% if section.settings.bt_default_view != 'list' %} is-active{% endif %}"
+                      data-bt-view-btn="grid"
+                      aria-pressed="{% if section.settings.bt_default_view != 'list' %}true{% else %}false{% endif %}"
+                      aria-label="Grid view"
+                      title="Grid view"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                      </svg>
+                      <span>Grid</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="bt-toolbar-btn{% if section.settings.bt_default_view == 'list' %} is-active{% endif %}"
+                      data-bt-view-btn="list"
+                      aria-pressed="{% if section.settings.bt_default_view == 'list' %}true{% else %}false{% endif %}"
+                      aria-label="List view"
+                      title="List view"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false">
+                        <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+                        <circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>
+                      </svg>
+                      <span>List</span>
+                    </button>
+                  </div>
+
+                  <div class="bt-collection-toolbar__group bt-collection-toolbar__cols" role="group" aria-label="Items per row">
+                    <button
+                      type="button"
+                      class="bt-toolbar-btn{% if section.settings.columns_desktop == 3 %} is-active{% endif %}"
+                      data-bt-cols-btn="3"
+                      aria-pressed="{% if section.settings.columns_desktop == 3 %}true{% else %}false{% endif %}"
+                      aria-label="3 items per row"
+                    >
+                      3 cols
+                    </button>
+                    <button
+                      type="button"
+                      class="bt-toolbar-btn{% if section.settings.columns_desktop == 4 %} is-active{% endif %}"
+                      data-bt-cols-btn="4"
+                      aria-pressed="{% if section.settings.columns_desktop == 4 %}true{% else %}false{% endif %}"
+                      aria-label="4 items per row"
+                    >
+                      4 cols
+                    </button>
+                  </div>
+                </div>
+              {%- endif -%}
+
               <ul
                 id="product-grid"
                 data-id="{{ section.id }}"
-                class="
-                  grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
-                  grid--{{ section.settings.columns_desktop }}-col-desktop
-                  {% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %}
-                "
+                data-default-view="{{ section.settings.bt_default_view | default: 'grid' }}"
+                class="bt-grid bt-collection-grid list-unstyled{% if section.settings.bt_default_view == 'list' %} bt-collection-grid--list{% endif %}"
+                style="--bt-cols-desktop: {{ section.settings.columns_desktop }}; --bt-cols-mobile: {{ section.settings.columns_mobile }};"
+                role="list"
               >
-                {% assign skip_card_product_styles = false %}
                 {%- for product in collection.products -%}
-                  {% assign lazy_load = false %}
-                  {%- if forloop.index > 2 -%}
-                    {%- assign lazy_load = true -%}
-                  {%- endif -%}
                   <li
-                    class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                    class="bt-collection-grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                     {% if settings.animations_reveal_on_scroll %}
                       data-cascade
                       style="--animation-order: {{ forloop.index }};"
                     {% endif %}
                   >
-                    {% render 'card-product',
+                    {% render 'bt-product-card',
                       card_product: product,
-                      media_aspect_ratio: section.settings.image_ratio,
-                      image_shape: section.settings.image_shape,
-                      show_secondary_image: section.settings.show_secondary_image,
-                      show_vendor: section.settings.show_vendor,
-                      show_rating: section.settings.show_rating,
-                      lazy_load: lazy_load,
-                      skip_styles: skip_card_product_styles,
-                      quick_add: section.settings.quick_add,
-                      section_id: section.id,
-                      product_view_context: 'collection'
+                      card_style: section.settings.bt_card_style,
+                      show_type: section.settings.bt_show_type,
+                      show_excerpt: true
                     %}
                   </li>
-                  {%- assign skip_card_product_styles = true -%}
                 {%- endfor -%}
               </ul>
 
               {%- if paginate.pages > 1 -%}
-                {% render 'pagination', paginate: paginate, anchor: '' %}
+                {%- if section.settings.bt_pagination_type == 'load_more' -%}
+                  {%- if paginate.next -%}
+                    <div class="bt-load-more-wrap" id="bt-load-more-wrap">
+                      <button
+                        type="button"
+                        class="bt-btn"
+                        data-bt-load-more
+                        data-next-url="{{ paginate.next.url }}"
+                        data-section-id="{{ section.id }}"
+                      >
+                        Load more products
+                      </button>
+                    </div>
+                  {%- endif -%}
+                {%- else -%}
+                  {% render 'pagination', paginate: paginate, anchor: '' %}
+                {%- endif -%}
               {%- endif -%}
             </div>
           {%- endif -%}
@@ -385,6 +444,65 @@
       "id": "enable_sorting",
       "default": true,
       "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "header",
+      "content": "Base Theme Collection"
+    },
+    {
+      "type": "select",
+      "id": "bt_sidebar_position",
+      "label": "Sidebar filter position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_show_view_toggle",
+      "label": "Show grid/list & column toggle",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "bt_default_view",
+      "label": "Default view",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "list", "label": "List" }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "bt_pagination_type",
+      "label": "Pagination style",
+      "options": [
+        { "value": "pagination", "label": "Page numbers" },
+        { "value": "load_more", "label": "Load more button" }
+      ],
+      "default": "pagination"
+    },
+    {
+      "type": "select",
+      "id": "bt_card_style",
+      "label": "Product card style",
+      "options": [
+        { "value": "default", "label": "Use theme setting" },
+        { "value": "standard", "label": "Standard" },
+        { "value": "bordered", "label": "Bordered" },
+        { "value": "shadow", "label": "Shadow" },
+        { "value": "minimal", "label": "Minimal" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_show_type",
+      "label": "Show product type",
+      "default": true
     },
     {
       "type": "header",

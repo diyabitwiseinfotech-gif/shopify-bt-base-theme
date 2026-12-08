@@ -122,6 +122,10 @@
     syncUI(getHandles());
   });
 
+  document.addEventListener('bt:collection:updated', () => {
+    syncUI(getHandles());
+  });
+
   window.addEventListener('storage', (event) => {
     if (event.key === STORAGE_KEY) {
       syncUI(getHandles());
