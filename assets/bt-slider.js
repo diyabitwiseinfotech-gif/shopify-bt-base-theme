@@ -63,9 +63,23 @@
       connectedCallback() {
         const isLazy = this.getAttribute('data-lazy') === 'true';
 
-        if (!isLazy || !('IntersectionObserver' in window)) {
+        if (!isLazy || typeof window.Swiper === 'function' || !('IntersectionObserver' in window)) {
           this.bootSwiper();
           return;
+        }
+
+        if (document.readyState === 'loading') {
+          window.addEventListener(
+            'DOMContentLoaded',
+            () => {
+              if (typeof window.Swiper === 'function') {
+                this.observer?.disconnect();
+                this.observer = null;
+                this.bootSwiper();
+              }
+            },
+            { once: true }
+          );
         }
 
         this.observer = new IntersectionObserver(
@@ -76,7 +90,7 @@
               this.bootSwiper();
             }
           },
-          { rootMargin: '300px 0px' }
+          { rootMargin: '800px 0px' }
         );
         this.observer.observe(this);
       }

@@ -92,7 +92,7 @@
         "b_3"
       ],
       "settings": {
-        "layout": "featured-first",
+        "layout": "1_large_2_small",
         "hover_zoom": true,
         "full_width": false,
         "gap": 24,
