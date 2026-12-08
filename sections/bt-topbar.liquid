@@ -1,53 +1,61 @@
-<div class="bt-topbar">
-  <div class="bt-container bt-topbar__inner">
-    <div class="bt-topbar__left">
-      {%- if section.settings.welcome_text != blank -%}
-        <span>{{ section.settings.welcome_text }}</span>
-      {%- endif -%}
-    </div>
-
-    <div class="bt-topbar__right">
-      {%- if section.settings.phone != blank -%}
-        <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">
-          {{ section.settings.phone_label }}
-          {{ section.settings.phone }}
-        </a>
-      {%- endif -%}
-
-      {%- if section.settings.wishlist_url != blank -%}
-        <a href="{{ section.settings.wishlist_url }}">Wishlist</a>
-      {%- endif -%}
-
-      {%- if shop.customer_accounts_enabled -%}
-        {%- if customer -%}
-          <a href="{{ routes.account_url }}">My account</a>
-        {%- else -%}
-          <a href="{{ routes.account_login_url }}">Login</a>
+{%- if section.settings.show_topbar -%}
+  <div class="bt-topbar{% unless section.settings.show_on_mobile %} bt-topbar--hide-mobile{% endunless %}">
+    <div class="bt-container bt-topbar__inner">
+      <div class="bt-topbar__left">
+        {%- if section.settings.welcome_text != blank -%}
+          <span>{{ section.settings.welcome_text | escape }}</span>
         {%- endif -%}
-      {%- endif -%}
+      </div>
 
-      {%- if section.settings.show_currency and localization.available_countries.size > 1 -%}
-        {%- form 'localization', id: 'BtTopbarLocalization', class: 'bt-topbar__currency' -%}
-          <label class="visually-hidden" for="BtCurrencySelect">Currency</label>
-          <select id="BtCurrencySelect" name="country_code" onchange="this.form.submit()">
-            {%- for country in localization.available_countries -%}
-              <option
-                value="{{ country.iso_code }}"
-                {% if country.iso_code == localization.country.iso_code %}
-                  selected
-                {% endif %}
-              >
-                {{ country.name }} ({{ country.currency.iso_code }}
-                {{ country.currency.symbol }})
-              </option>
-            {%- endfor -%}
-          </select>
-          <noscript><button type="submit">Update</button></noscript>
-        {%- endform -%}
-      {%- endif -%}
+      <div class="bt-topbar__right">
+        {%- if section.settings.phone != blank -%}
+          <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">
+            {%- if section.settings.phone_label != blank -%}
+              {{ section.settings.phone_label | escape }}
+            {%- endif -%}
+            {{ section.settings.phone | escape }}
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.promo_link_label != blank and section.settings.promo_link_url != blank -%}
+          <a href="{{ section.settings.promo_link_url }}">{{ section.settings.promo_link_label | escape }}</a>
+        {%- endif -%}
+
+        {%- if section.settings.show_wishlist_link and section.settings.wishlist_url != blank -%}
+          <a href="{{ section.settings.wishlist_url }}">Wishlist</a>
+        {%- endif -%}
+
+        {%- if section.settings.show_account_link and shop.customer_accounts_enabled -%}
+          {%- if customer -%}
+            <a href="{{ routes.account_url }}">My account</a>
+          {%- else -%}
+            <a href="{{ routes.account_login_url }}">Login</a>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if section.settings.show_currency and localization.available_countries.size > 1 -%}
+          {%- form 'localization', id: 'BtTopbarLocalization', class: 'bt-topbar__currency' -%}
+            <label class="visually-hidden" for="BtCurrencySelect">Currency</label>
+            <select id="BtCurrencySelect" name="country_code" onchange="this.form.submit()">
+              {%- for country in localization.available_countries -%}
+                <option
+                  value="{{ country.iso_code }}"
+                  {% if country.iso_code == localization.country.iso_code %}
+                    selected
+                  {% endif %}
+                >
+                  {{ country.name }} ({{ country.currency.iso_code }}
+                  {{ country.currency.symbol }})
+                </option>
+              {%- endfor -%}
+            </select>
+            <noscript><button type="submit">Update</button></noscript>
+          {%- endform -%}
+        {%- endif -%}
+      </div>
     </div>
   </div>
-</div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -56,21 +64,47 @@
   "class": "bt-topbar-section",
   "enabled_on": { "groups": ["header"] },
   "settings": [
+    { "type": "checkbox", "id": "show_topbar", "label": "Show top bar", "default": true },
+    { "type": "checkbox", "id": "show_on_mobile", "label": "Show on mobile", "default": true },
     { "type": "text", "id": "welcome_text", "label": "Welcome text", "default": "Welcome to our store!" },
     { "type": "text", "id": "phone_label", "label": "Phone label", "default": "Customer Support" },
     { "type": "text", "id": "phone", "label": "Phone number", "default": "(08) 1234 5678" },
+    { "type": "text", "id": "promo_link_label", "label": "Extra link label" },
+    { "type": "url", "id": "promo_link_url", "label": "Extra link URL" },
+    { "type": "checkbox", "id": "show_wishlist_link", "label": "Show wishlist link", "default": true },
     { "type": "url", "id": "wishlist_url", "label": "Wishlist page link" },
+    { "type": "checkbox", "id": "show_account_link", "label": "Show account link", "default": true },
     { "type": "checkbox", "id": "show_currency", "label": "Show currency selector", "default": true },
     { "type": "header", "content": "Colors" },
-    { "type": "color", "id": "bg", "label": "Background", "default": "#f5f5f5" },
-    { "type": "color", "id": "text", "label": "Text", "default": "#333333" }
+    {
+      "type": "select",
+      "id": "color_mode",
+      "label": "Color source",
+      "options": [
+        { "value": "secondary", "label": "Theme secondary surface" },
+        { "value": "accent", "label": "Theme accent surface" },
+        { "value": "custom", "label": "Custom colors below" }
+      ],
+      "default": "secondary"
+    },
+    { "type": "color", "id": "bg", "label": "Custom background", "default": "#f5f5f5" },
+    { "type": "color", "id": "text", "label": "Custom text", "default": "#333333" }
   ]
 }
 {% endschema %}
 
 {% style %}
   #shopify-section-{{ section.id }} .bt-topbar {
-    background: {{ section.settings.bg }};
-    color: {{ section.settings.text }};
+    {%- case section.settings.color_mode -%}
+      {%- when 'accent' -%}
+        background: var(--bt-accent-color, {{ section.settings.bg }});
+        color: var(--bt-accent-text-color, {{ section.settings.text }});
+      {%- when 'secondary' -%}
+        background: var(--bt-secondary-color, {{ section.settings.bg }});
+        color: rgb(var(--color-foreground));
+      {%- else -%}
+        background: {{ section.settings.bg }};
+        color: {{ section.settings.text }};
+    {%- endcase -%}
   }
 {% endstyle %}

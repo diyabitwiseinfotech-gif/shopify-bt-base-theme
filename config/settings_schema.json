@@ -1639,6 +1639,21 @@
       },
       {
         "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "select",
+        "id": "bt_header_layout",
+        "label": "Header layout",
+        "options": [
+          { "value": "logo-left-menu-center", "label": "Logo left, centered menu" },
+          { "value": "logo-left", "label": "Logo left" },
+          { "value": "logo-centered", "label": "Logo centered" }
+        ],
+        "default": "logo-left-menu-center"
+      },
+      {
+        "type": "header",
         "content": "Typography"
       },
       {

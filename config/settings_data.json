@@ -8,7 +8,7 @@
  * ------------------------------------------------------------
  */
 {
-  "current": "Dawn",
+  "current": "Minimal",
   "presets": {
     "Dawn": {
       "logo_width": 90,
@@ -83,6 +83,7 @@
       "bt_soldout_badge_bg": "#333333",
       "bt_soldout_badge_text": "#ffffff",
       "bt_container_width": 1200,
+      "bt_header_layout": "logo-left-menu-center",
       "bt_card_style": "standard",
       "bt_card_radius": 4,
       "bt_button_radius": 4,
@@ -197,6 +198,7 @@
       "bt_card_shadow": "none",
       "bt_button_style": "filled",
       "bt_button_radius": 0,
+      "bt_header_layout": "logo-left-menu-center",
       "bt_enable_cart_drawer": true,
       "bt_enable_atc_popup": true,
       "bt_free_shipping_enable": true,
