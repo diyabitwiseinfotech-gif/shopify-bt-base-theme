@@ -33,6 +33,7 @@
 
 /* Buttons */
 .bt-btn {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -93,6 +94,17 @@
 }
 
 /* Product card */
+.bt-card,
+.bt-card *,
+.bt-card *::before,
+.bt-card *::after,
+.bt-carousel__slide,
+.bt-carousel__slide *,
+.bt-carousel__slide *::before,
+.bt-carousel__slide *::after {
+    box-sizing: border-box;
+}
+
 .bt-card {
     position: relative;
     display: flex;
@@ -239,16 +251,27 @@
     right: 0;
     bottom: 0;
     z-index: 2;
-    padding: 0.9rem;
+    padding: 1rem;
     text-align: center;
-    background: rgba(var(--color-background), 0.92);
+    background: rgba(var(--color-background), 0.94);
     color: rgb(var(--color-foreground));
     transform: translateY(100%);
     transition: transform 0.25s ease;
 }
 
+.bt-card__actions form {
+    margin: 0;
+    width: 100%;
+}
+
 .bt-card__actions .bt-btn {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-inline: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .bt-card:hover .bt-card__actions,
@@ -702,6 +725,13 @@
 bt-swiper {
     display: block;
     position: relative;
+}
+
+bt-swiper .swiper-slide,
+bt-swiper .swiper-slide *,
+bt-swiper .swiper-slide *::before,
+bt-swiper .swiper-slide *::after {
+    box-sizing: border-box;
 }
 
 .bt-slider-arrow {
