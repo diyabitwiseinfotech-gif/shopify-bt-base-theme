@@ -1,0 +1,255 @@
+{%- liquid
+  assign block_count = section.blocks.size | at_least: 1 | at_most: 4
+-%}
+
+<div
+  class="bt-banner-grid-wrap{% if section.settings.hover_zoom %} bt-banner-grid--zoom{% endif %}"
+  id="bt-section-{{ section.id }}"
+>
+  <div class="{% if section.settings.full_width %}bt-banner-grid--full{% else %}bt-container{% endif %}">
+    <div
+      class="bt-banner-grid bt-banner-grid--{{ section.settings.layout }}"
+      style="--bt-banner-cols: {{ block_count }}; --bt-banner-gap: {{ section.settings.gap }}px; --bt-banner-radius: {{ section.settings.corner_radius }}px;"
+    >
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign overlay_alpha = block.settings.overlay_opacity | divided_by: 100.0
+          assign card_tag = 'div'
+          if block.settings.link != blank
+            assign card_tag = 'a'
+          endif
+        -%}
+        <{{ card_tag }}
+          {% if block.settings.link != blank %}
+            href="{{ block.settings.link }}"
+          {% endif %}
+          class="bt-banner-card bt-banner-card--{{ block.settings.text_alignment }}"
+          style="--bt-banner-overlay-opacity: {{ overlay_alpha }};"
+          {{ block.shopify_attributes }}
+        >
+          <div class="bt-banner-card__media">
+            {%- if block.settings.image != blank -%}
+              {%- assign banner_alt = block.settings.image.alt | default: block.settings.heading | default: shop.name | escape -%}
+              {{
+                block.settings.image
+                | image_url: width: 1200
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '400, 600, 900, 1200',
+                  sizes: '(min-width: 990px) 50vw, 100vw',
+                  alt: banner_alt,
+                  class: 'bt-banner-card__img'
+              }}
+            {%- else -%}
+              {%- assign placeholder_index = forloop.index | minus: 1 | modulo: 4 | plus: 1 -%}
+              {{ 'collection-' | append: placeholder_index | placeholder_svg_tag: 'bt-banner-card__img bt-banner-card__placeholder' }}
+            {%- endif -%}
+            <div class="bt-banner-card__overlay" aria-hidden="true"></div>
+          </div>
+
+          <div class="bt-banner-card__content">
+            {%- if block.settings.subheading != blank -%}
+              <p class="bt-banner-card__subheading">{{ block.settings.subheading | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.heading != blank -%}
+              <h3 class="bt-banner-card__heading">{{ block.settings.heading | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.link_label != blank -%}
+              <span class="bt-banner-card__cta">{{ block.settings.link_label | escape }}</span>
+            {%- endif -%}
+          </div>
+        </{{ card_tag }}>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% style %}
+  #bt-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    --bt-banner-text: {{ section.settings.text_color }};
+    --bt-banner-overlay: {{ section.settings.overlay_color }};
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "BT Banner grid",
+  "tag": "section",
+  "class": "bt-banner-grid-section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Grid layout",
+      "options": [
+        { "value": "equal", "label": "Equal columns (1-4)" },
+        { "value": "1_large_2_small", "label": "1 large + 2 small" }
+      ],
+      "default": "equal"
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_zoom",
+      "label": "Enable hover zoom effect",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Grid gap",
+      "min": 8,
+      "max": 32,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Banner corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Banner image"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "Curated selection"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Featured Category"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Banner link"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "label": "Text position",
+          "options": [
+            { "value": "bottom-left", "label": "Bottom left" },
+            { "value": "bottom-center", "label": "Bottom center" },
+            { "value": "center", "label": "Center" }
+          ],
+          "default": "bottom-left"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "default": 30
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Banner grid",
+      "blocks": [
+        {
+          "type": "banner",
+          "settings": {
+            "subheading": "Collection highlight",
+            "heading": "Category One",
+            "link_label": "Shop now"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "subheading": "Seasonal edit",
+            "heading": "Category Two",
+            "link_label": "Explore"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "subheading": "Customer favorites",
+            "heading": "Category Three",
+            "link_label": "View all"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
