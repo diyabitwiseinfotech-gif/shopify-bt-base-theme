@@ -17,6 +17,7 @@
   "slidesPerView": 1,
   "speed": {{ section.settings.transition_speed }},
   "effect": {{ section.settings.effect | json }},
+  "fadeEffect": { "crossFade": true },
   "loop": {{ section.settings.loop | json }},
   "autoplay": {% if section.settings.autoplay %}{ "delay": {{ autoplay_ms }}, "disableOnInteraction": false, "pauseOnMouseEnter": true }{% else %}false{% endif %}
 }

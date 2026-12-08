@@ -12,7 +12,7 @@
             "button_label": "Shop coffee",
             "button_link": "shopify://collections/all",
             "text_alignment": "left",
-            "overlay_opacity": 25
+            "overlay_opacity": 45
           }
         },
         "slide_2": {
@@ -24,7 +24,7 @@
             "button_label": "Explore gear",
             "button_link": "shopify://collections/all",
             "text_alignment": "left",
-            "overlay_opacity": 25
+            "overlay_opacity": 45
           }
         }
       },
@@ -33,7 +33,7 @@
         "slide_2"
       ],
       "settings": {
-        "hero_style": "split",
+        "hero_style": "contained",
         "full_width": false,
         "slide_height": "medium",
         "mobile_height": "compact",

@@ -1120,7 +1120,7 @@ div.bt-hero__overlay:empty,
 .bt-hero__content {
     width: 100%;
     max-width: 58rem;
-    padding: 2rem 0;
+    padding: 2rem 3.6rem;
     pointer-events: auto;
 }
 
@@ -3294,6 +3294,10 @@ html[data-bt-button-style='underline'] .button:not(.button--tertiary):not([disab
     order: 2;
 }
 
+.bt-hero--style-split .bt-hero__content {
+    padding: 0;
+}
+
 .bt-hero--style-split .bt-hero__media {
     order: 1;
 }
@@ -3875,7 +3879,7 @@ html[data-bt-button-style='underline'] .button:not(.button--tertiary):not([disab
 .bt-top-sellers__rank {
     position: absolute;
     top: 1rem;
-    inset-inline-start: 1rem;
+    inset-inline-end: 1rem;
     z-index: 3;
     padding: 0.3rem 0.9rem;
     font-size: 1.25rem;
@@ -3909,6 +3913,18 @@ html[data-bt-button-style='underline'] .button:not(.button--tertiary):not([disab
 
 .bt-footer--tone-accent .bt-footer__link:hover {
     opacity: 1;
+}
+
+[data-bt-button-style='outline'] .bt-footer--tone-dark .bt-footer__submit,
+[data-bt-button-style='outline'] .bt-footer--tone-accent .bt-footer__submit {
+    color: currentColor;
+    border-color: currentColor;
+}
+
+[data-bt-button-style='outline'] .bt-footer--tone-dark .bt-footer__submit:hover,
+[data-bt-button-style='outline'] .bt-footer--tone-accent .bt-footer__submit:hover {
+    background: currentColor;
+    color: rgb(var(--color-background));
 }
 
 .bt-footer--layout-3-columns .bt-footer__menu-col ~ .bt-footer__menu-col {
