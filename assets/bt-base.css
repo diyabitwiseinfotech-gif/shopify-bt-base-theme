@@ -1088,6 +1088,35 @@ bt-swiper {
     text-underline-offset: 0.3rem;
 }
 
+/* Product Carousel */
+.bt-section-subtitle {
+    margin: 0.4rem 0 0;
+    font-size: 1.4rem;
+    opacity: 0.75;
+}
+
+.bt-carousel__slider .swiper {
+    overflow: hidden;
+    padding: 0.4rem 0.2rem 1rem;
+}
+
+.bt-carousel__slide {
+    height: auto;
+}
+
+.bt-carousel__slider .bt-slider-arrow {
+    top: 38%;
+}
+
+.bt-carousel__slider .bt-slider-arrow--prev {
+    left: 0.6rem;
+}
+
+.bt-carousel__slider .bt-slider-arrow--next {
+    right: 0.6rem;
+}
+
+
 
 
 
