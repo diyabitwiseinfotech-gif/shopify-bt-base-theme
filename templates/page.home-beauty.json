@@ -1,0 +1,353 @@
+{
+  "sections": {
+    "bt_hero_slider": {
+      "type": "bt-hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Botanical Skincare",
+            "large_heading": "Gentle Daily Radiance",
+            "text": "Clean formulas crafted for hydration, balance, and luminous everyday skin.",
+            "button_label": "Shop skincare",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left",
+            "overlay_opacity": 20
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "New Rituals",
+            "large_heading": "Barrier Care Essentials",
+            "text": "Discover lightweight serums and creams tested for sensitive skin.",
+            "button_label": "Explore routine",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left",
+            "overlay_opacity": 20
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {
+        "hero_style": "split",
+        "full_width": true,
+        "slide_height": "medium",
+        "mobile_height": "compact",
+        "effect": "slide",
+        "transition_speed": 600,
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "accessibility_label": "Featured highlights"
+      }
+    },
+    "bt_benefits": {
+      "type": "bt-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Clean Ingredients",
+            "text": "Thoughtfully sourced botanicals without harsh fillers."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Dermatologist Tested",
+            "text": "Gentle formulas suitable for sensitive daily routines."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Cruelty Free",
+            "text": "Certified kind across every product and batch."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Tracked Shipping",
+            "text": "Carefully packed dispatch straight to your door."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 4,
+        "layout_style": "minimal-strip",
+        "surface_style": "default",
+        "use_custom_spacing": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "bt_category_carousel": {
+      "type": "bt-category-carousel",
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "title": "Cleansers",
+            "collection": "all"
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "title": "Serums",
+            "collection": "all"
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "title": "Moisturizers",
+            "collection": "all"
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "title": "Masks",
+            "collection": "all"
+          }
+        },
+        "cat_5": {
+          "type": "category",
+          "settings": {
+            "title": "Sets",
+            "collection": "all"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4",
+        "cat_5"
+      ],
+      "settings": {
+        "heading": "Shop by Ritual",
+        "subheading": "Curated steps for your morning and evening care",
+        "image_shape": "circle",
+        "show_count": true,
+        "items_desktop": 5,
+        "items_tablet": 4,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "autoplay": false,
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_featured_products": {
+      "type": "bt-featured-products",
+      "settings": {
+        "title": "Daily Essentials",
+        "collection": "all",
+        "limit": 4,
+        "card_style": "default",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "Shop all essentials",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_before_after": {
+      "type": "bt-before-after",
+      "settings": {
+        "layout": "split",
+        "heading": "Visible Hydration Results",
+        "subheading": "Real routine results in 14 days",
+        "body_text": "<p>Compare skin texture and moisture barrier clarity before and after two weeks of consistent care.</p>",
+        "button_label": "Explore routine",
+        "button_link": "shopify://collections/all",
+        "before_label": "Day 1",
+        "after_label": "Day 14",
+        "initial_position": 50,
+        "aspect_ratio": "four-three",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_tabbed_products": {
+      "type": "bt-tabbed-products",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "title": "Hydration",
+            "collection": "all"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "title": "Brightening",
+            "collection": "all"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "title": "Calming",
+            "collection": "all"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3"
+      ],
+      "settings": {
+        "heading": "Shop by Focus",
+        "subheading": "",
+        "products_to_show": 4,
+        "enable_carousel": false,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "card_style": "default",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "View all",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_testimonials": {
+      "type": "bt-testimonials",
+      "blocks": {
+        "t_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Lightweight feel that layers effortlessly under sunscreen without any heaviness.",
+            "author": "Maya R.",
+            "author_meta": "Verified buyer"
+          }
+        },
+        "t_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Calmed redness within days. Gentle fragrance-free care that actually lasts.",
+            "author": "Elena S.",
+            "author_meta": "Verified buyer"
+          }
+        },
+        "t_3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Clean packaging, fast delivery, and already on my second refill.",
+            "author": "Priya K.",
+            "author_meta": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3"
+      ],
+      "settings": {
+        "heading": "Trusted by Daily Routines",
+        "subheading": "Real notes from verified customers",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "show_stars": true,
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "bt_blog_posts": {
+      "type": "bt-blog-posts",
+      "settings": {
+        "heading": "Beauty Journal",
+        "subheading": "Guides on ingredients, layering, and gentle routines",
+        "blog": "news",
+        "posts_to_show": 3,
+        "columns_desktop": 3,
+        "show_tag": true,
+        "show_date": true,
+        "show_author": false,
+        "show_excerpt": true,
+        "show_read_more": true,
+        "read_more_label": "Read guide",
+        "show_view_all": true,
+        "view_all_label": "All articles",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_promo_banner": {
+      "type": "bt-promo-banner",
+      "settings": {
+        "full_width": false,
+        "min_height": 340,
+        "eyebrow": "Value Sets",
+        "heading": "Build Your 3-Step Routine",
+        "text": "Bundle cleanser, serum, and moisturizer for simplified everyday care.",
+        "button_label": "Shop sets",
+        "button_link": "shopify://collections/all",
+        "text_alignment": "center",
+        "enable_countdown": false,
+        "countdown_end": "2027-12-31 23:59",
+        "countdown_expired_text": "Offer ended",
+        "text_color": "#ffffff",
+        "overlay_color": "#111111",
+        "overlay_opacity": 40,
+        "use_custom_spacing": false,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    }
+  },
+  "order": [
+    "bt_hero_slider",
+    "bt_benefits",
+    "bt_category_carousel",
+    "bt_featured_products",
+    "bt_before_after",
+    "bt_tabbed_products",
+    "bt_testimonials",
+    "bt_blog_posts",
+    "bt_promo_banner"
+  ]
+}

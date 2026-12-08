@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "bt_hero_slider": {
@@ -15,46 +6,34 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "small_heading": "Featured Collection",
-            "large_heading": "Curated Everyday Essentials",
-            "text": "Discover thoughtfully selected products designed for modern living.",
-            "button_label": "Shop all",
+            "small_heading": "Botanical Skincare",
+            "large_heading": "Gentle Daily Radiance",
+            "text": "Clean formulas crafted for hydration, balance, and luminous everyday skin.",
+            "button_label": "Shop skincare",
             "button_link": "shopify://collections/all",
             "text_alignment": "left",
-            "overlay_opacity": 35
+            "overlay_opacity": 20
           }
         },
         "slide_2": {
           "type": "slide",
           "settings": {
-            "small_heading": "Limited Time Offers",
-            "large_heading": "Explore Hot Deals",
-            "text": "Save on top picks selected for quality, durability, and value.",
-            "button_label": "View deals",
-            "button_link": "shopify://collections/hot-deals",
-            "text_alignment": "center",
-            "overlay_opacity": 35
-          }
-        },
-        "slide_3": {
-          "type": "slide",
-          "settings": {
-            "small_heading": "Just Landed",
-            "large_heading": "Fresh New Arrivals",
-            "text": "Be the first to explore our newest seasonal releases.",
-            "button_label": "Browse new",
-            "button_link": "shopify://collections/new-arrivals",
-            "text_alignment": "right",
-            "overlay_opacity": 35
+            "small_heading": "New Rituals",
+            "large_heading": "Barrier Care Essentials",
+            "text": "Discover lightweight serums and creams tested for sensitive skin.",
+            "button_label": "Explore routine",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left",
+            "overlay_opacity": 20
           }
         }
       },
       "block_order": [
         "slide_1",
-        "slide_2",
-        "slide_3"
+        "slide_2"
       ],
       "settings": {
+        "hero_style": "split",
         "full_width": true,
         "slide_height": "medium",
         "mobile_height": "compact",
@@ -67,139 +46,61 @@
         "show_dots": true,
         "text_color": "#ffffff",
         "overlay_color": "#000000",
-        "accessibility_label": "Featured banners"
+        "accessibility_label": "Featured highlights"
       }
     },
-    "bt_banner_grid": {
-      "type": "bt-banner-grid",
+    "bt_benefits": {
+      "type": "bt-benefits",
       "blocks": {
-        "banner_1": {
-          "type": "banner",
+        "benefit_1": {
+          "type": "benefit",
           "settings": {
-            "subheading": "Collection Highlight",
-            "heading": "Featured Edit",
-            "link_label": "Shop now",
-            "link": "shopify://collections/all",
-            "text_alignment": "bottom-left",
-            "overlay_opacity": 30
+            "icon": "leaf",
+            "title": "Clean Ingredients",
+            "text": "Thoughtfully sourced botanicals without harsh fillers."
           }
         },
-        "banner_2": {
-          "type": "banner",
+        "benefit_2": {
+          "type": "benefit",
           "settings": {
-            "subheading": "Just Arrived",
-            "heading": "New Releases",
-            "link_label": "Explore",
-            "link": "shopify://collections/new-arrivals",
-            "text_alignment": "bottom-left",
-            "overlay_opacity": 30
+            "icon": "shield",
+            "title": "Dermatologist Tested",
+            "text": "Gentle formulas suitable for sensitive daily routines."
           }
         },
-        "banner_3": {
-          "type": "banner",
+        "benefit_3": {
+          "type": "benefit",
           "settings": {
-            "subheading": "Special Savings",
-            "heading": "Hot Deals",
-            "link_label": "View all",
-            "link": "shopify://collections/hot-deals",
-            "text_alignment": "bottom-left",
-            "overlay_opacity": 30
+            "icon": "heart",
+            "title": "Cruelty Free",
+            "text": "Certified kind across every product and batch."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Tracked Shipping",
+            "text": "Carefully packed dispatch straight to your door."
           }
         }
       },
       "block_order": [
-        "banner_1",
-        "banner_2",
-        "banner_3"
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4"
       ],
       "settings": {
-        "layout": "equal",
-        "hover_zoom": true,
-        "full_width": false,
-        "gap": 20,
-        "corner_radius": 6,
-        "text_color": "#ffffff",
-        "overlay_color": "#000000",
+        "heading": "",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 4,
+        "layout_style": "minimal-strip",
+        "surface_style": "default",
+        "use_custom_spacing": false,
         "padding_top": 36,
         "padding_bottom": 36
-      }
-    },
-    "bt_product_carousel_deals": {
-      "type": "bt-product-carousel",
-      "settings": {
-        "heading": "Hot Deals",
-        "subheading": "Special offers and limited-time savings",
-        "collection": "hot-deals",
-        "products_to_show": 8,
-        "items_desktop": 4,
-        "items_tablet": 3,
-        "items_mobile": "2",
-        "space_between": 20,
-        "show_arrows": true,
-        "show_dots": false,
-        "autoplay": false,
-        "autoplay_speed": 4,
-        "card_style": "default",
-        "show_type": true,
-        "show_view_all": true,
-        "view_all_label": "View all",
-        "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
-    "bt_tabbed_new_arrivals": {
-      "type": "bt-tabbed-products",
-      "blocks": {
-        "tab_1": {
-          "type": "tab",
-          "settings": {
-            "title": "",
-            "collection": "new-arrivals"
-          }
-        },
-        "tab_2": {
-          "type": "tab",
-          "settings": {
-            "title": "",
-            "collection": "automobiles"
-          }
-        },
-        "tab_3": {
-          "type": "tab",
-          "settings": {
-            "title": "",
-            "collection": "beauty"
-          }
-        },
-        "tab_4": {
-          "type": "tab",
-          "settings": {
-            "title": "",
-            "collection": "games"
-          }
-        }
-      },
-      "block_order": [
-        "tab_1",
-        "tab_2",
-        "tab_3",
-        "tab_4"
-      ],
-      "settings": {
-        "heading": "New Arrivals",
-        "subheading": "",
-        "products_to_show": 8,
-        "enable_carousel": false,
-        "items_desktop": 4,
-        "items_tablet": 3,
-        "items_mobile": "2",
-        "show_arrows": true,
-        "card_style": "default",
-        "show_type": true,
-        "show_view_all": true,
-        "view_all_label": "View all",
-        "padding_top": 40,
-        "padding_bottom": 40
       }
     },
     "bt_category_carousel": {
@@ -208,36 +109,36 @@
         "cat_1": {
           "type": "category",
           "settings": {
-            "collection": "automobiles",
-            "title": ""
+            "title": "Cleansers",
+            "collection": "all"
           }
         },
         "cat_2": {
           "type": "category",
           "settings": {
-            "collection": "beauty",
-            "title": ""
+            "title": "Serums",
+            "collection": "all"
           }
         },
         "cat_3": {
           "type": "category",
           "settings": {
-            "collection": "games",
-            "title": ""
+            "title": "Moisturizers",
+            "collection": "all"
           }
         },
         "cat_4": {
           "type": "category",
           "settings": {
-            "collection": "new-arrivals",
-            "title": ""
+            "title": "Masks",
+            "collection": "all"
           }
         },
         "cat_5": {
           "type": "category",
           "settings": {
-            "collection": "hot-deals",
-            "title": ""
+            "title": "Sets",
+            "collection": "all"
           }
         }
       },
@@ -249,8 +150,8 @@
         "cat_5"
       ],
       "settings": {
-        "heading": "Shop by Category",
-        "subheading": "",
+        "heading": "Shop by Ritual",
+        "subheading": "Curated steps for your morning and evening care",
         "image_shape": "circle",
         "show_count": true,
         "items_desktop": 5,
@@ -258,53 +159,81 @@
         "items_mobile": "2",
         "show_arrows": true,
         "autoplay": false,
+        "use_custom_spacing": false,
         "padding_top": 40,
         "padding_bottom": 40
       }
     },
-    "bt_tabbed_collections": {
+    "bt_featured_products": {
+      "type": "bt-featured-products",
+      "settings": {
+        "title": "Daily Essentials",
+        "collection": "all",
+        "limit": 4,
+        "card_style": "default",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "Shop all essentials",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_before_after": {
+      "type": "bt-before-after",
+      "settings": {
+        "layout": "split",
+        "heading": "Visible Hydration Results",
+        "subheading": "Real routine results in 14 days",
+        "body_text": "<p>Compare skin texture and moisture barrier clarity before and after two weeks of consistent care.</p>",
+        "button_label": "Explore routine",
+        "button_link": "shopify://collections/all",
+        "before_label": "Day 1",
+        "after_label": "Day 14",
+        "initial_position": 50,
+        "aspect_ratio": "four-three",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_tabbed_products": {
       "type": "bt-tabbed-products",
       "blocks": {
         "tab_1": {
           "type": "tab",
           "settings": {
-            "title": "",
-            "collection": "automobiles"
+            "title": "Hydration",
+            "collection": "all"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
-            "title": "",
-            "collection": "beauty"
+            "title": "Brightening",
+            "collection": "all"
           }
         },
         "tab_3": {
           "type": "tab",
           "settings": {
-            "title": "",
-            "collection": "games"
-          }
-        },
-        "tab_4": {
-          "type": "tab",
-          "settings": {
-            "title": "",
-            "collection": "hot-deals"
+            "title": "Calming",
+            "collection": "all"
           }
         }
       },
       "block_order": [
         "tab_1",
         "tab_2",
-        "tab_3",
-        "tab_4"
+        "tab_3"
       ],
       "settings": {
-        "heading": "Explore Collections",
+        "heading": "Shop by Focus",
         "subheading": "",
-        "products_to_show": 8,
-        "enable_carousel": true,
+        "products_to_show": 4,
+        "enable_carousel": false,
         "items_desktop": 4,
         "items_tablet": 3,
         "items_mobile": "2",
@@ -313,6 +242,76 @@
         "show_type": true,
         "show_view_all": true,
         "view_all_label": "View all",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_testimonials": {
+      "type": "bt-testimonials",
+      "blocks": {
+        "t_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Lightweight feel that layers effortlessly under sunscreen without any heaviness.",
+            "author": "Maya R.",
+            "author_meta": "Verified buyer"
+          }
+        },
+        "t_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Calmed redness within days. Gentle fragrance-free care that actually lasts.",
+            "author": "Elena S.",
+            "author_meta": "Verified buyer"
+          }
+        },
+        "t_3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Clean packaging, fast delivery, and already on my second refill.",
+            "author": "Priya K.",
+            "author_meta": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3"
+      ],
+      "settings": {
+        "heading": "Trusted by Daily Routines",
+        "subheading": "Real notes from verified customers",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "show_stars": true,
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "bt_blog_posts": {
+      "type": "bt-blog-posts",
+      "settings": {
+        "heading": "Beauty Journal",
+        "subheading": "Guides on ingredients, layering, and gentle routines",
+        "blog": "news",
+        "posts_to_show": 3,
+        "columns_desktop": 3,
+        "show_tag": true,
+        "show_date": true,
+        "show_author": false,
+        "show_excerpt": true,
+        "show_read_more": true,
+        "read_more_label": "Read guide",
+        "show_view_all": true,
+        "view_all_label": "All articles",
+        "use_custom_spacing": false,
         "padding_top": 40,
         "padding_bottom": 40
       }
@@ -320,127 +319,35 @@
     "bt_promo_banner": {
       "type": "bt-promo-banner",
       "settings": {
-        "full_width": true,
-        "min_height": 400,
-        "eyebrow": "Limited Time Offer",
-        "heading": "Seasonal Savings Event",
-        "text": "Enjoy special savings on selected items while stocks last.",
-        "button_label": "Shop deals",
-        "button_link": "shopify://collections/hot-deals",
+        "full_width": false,
+        "min_height": 340,
+        "eyebrow": "Value Sets",
+        "heading": "Build Your 3-Step Routine",
+        "text": "Bundle cleanser, serum, and moisturizer for simplified everyday care.",
+        "button_label": "Shop sets",
+        "button_link": "shopify://collections/all",
         "text_alignment": "center",
-        "enable_countdown": true,
+        "enable_countdown": false,
         "countdown_end": "2027-12-31 23:59",
         "countdown_expired_text": "Offer ended",
         "text_color": "#ffffff",
-        "overlay_color": "#1a1a1a",
-        "overlay_opacity": 45,
+        "overlay_color": "#111111",
+        "overlay_opacity": 40,
+        "use_custom_spacing": false,
         "padding_top": 24,
         "padding_bottom": 24
-      }
-    },
-    "bt_featured_products": {
-      "type": "bt-featured-products",
-      "settings": {
-        "title": "Featured Products",
-        "collection": "all",
-        "limit": 8,
-        "card_style": "default",
-        "show_type": true,
-        "show_view_all": true,
-        "view_all_label": "View all",
-        "columns_desktop": 4,
-        "columns_mobile": "2",
-        "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
-    "bt_blog_posts": {
-      "type": "bt-blog-posts",
-      "settings": {
-        "heading": "Latest from the Blog",
-        "subheading": "",
-        "blog": "news",
-        "posts_to_show": 3,
-        "columns_desktop": 3,
-        "show_tag": true,
-        "show_date": true,
-        "show_author": true,
-        "show_excerpt": true,
-        "show_read_more": true,
-        "read_more_label": "Read more",
-        "show_view_all": true,
-        "view_all_label": "View all",
-        "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
-    "bt_brand_logos": {
-      "type": "bt-brand-logos",
-      "blocks": {
-        "logo_1": {
-          "type": "logo",
-          "settings": {
-            "alt": "Brand 1"
-          }
-        },
-        "logo_2": {
-          "type": "logo",
-          "settings": {
-            "alt": "Brand 2"
-          }
-        },
-        "logo_3": {
-          "type": "logo",
-          "settings": {
-            "alt": "Brand 3"
-          }
-        },
-        "logo_4": {
-          "type": "logo",
-          "settings": {
-            "alt": "Brand 4"
-          }
-        },
-        "logo_5": {
-          "type": "logo",
-          "settings": {
-            "alt": "Brand 5"
-          }
-        }
-      },
-      "block_order": [
-        "logo_1",
-        "logo_2",
-        "logo_3",
-        "logo_4",
-        "logo_5"
-      ],
-      "settings": {
-        "heading": "Featured Brands",
-        "grayscale": true,
-        "show_border": true,
-        "logo_max_height": 56,
-        "items_desktop": 5,
-        "items_tablet": 4,
-        "items_mobile": "2",
-        "show_arrows": true,
-        "autoplay": true,
-        "autoplay_speed": 3,
-        "padding_top": 36,
-        "padding_bottom": 36
       }
     }
   },
   "order": [
     "bt_hero_slider",
-    "bt_banner_grid",
-    "bt_product_carousel_deals",
-    "bt_tabbed_new_arrivals",
+    "bt_benefits",
     "bt_category_carousel",
-    "bt_tabbed_collections",
-    "bt_promo_banner",
     "bt_featured_products",
+    "bt_before_after",
+    "bt_tabbed_products",
+    "bt_testimonials",
     "bt_blog_posts",
-    "bt_brand_logos"
+    "bt_promo_banner"
   ]
 }

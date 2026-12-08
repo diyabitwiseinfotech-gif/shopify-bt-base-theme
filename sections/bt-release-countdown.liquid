@@ -1,0 +1,144 @@
+<script src="{{ 'bt-countdown.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign spotlight_img = section.settings.image | default: section.settings.featured_product.featured_image
+  assign spotlight_link = section.settings.cta_link | default: section.settings.featured_product.url | default: routes.all_products_collection_url
+  assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0
+-%}
+
+<div
+  class="bt-release-countdown bt-release-countdown--{{ section.settings.layout_style }} bt-surface--{{ section.settings.surface_style }}"
+  id="bt-section-{{ section.id }}"
+>
+  <div class="bt-container">
+    <div class="bt-release-countdown__card" style="--bt-release-overlay: {{ overlay_alpha }};">
+      <div class="bt-release-countdown__media">
+        {%- if spotlight_img != blank -%}
+          {%- assign spotlight_alt = section.settings.title | default: 'Upcoming launch' -%}
+          {{
+            spotlight_img
+            | image_url: width: 1400
+            | image_tag: loading: 'lazy', widths: '550, 900, 1400', alt: spotlight_alt, class: 'bt-release-countdown__img'
+          }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'bt-release-countdown__img bt-release-countdown__placeholder' }}
+        {%- endif -%}
+        <div class="bt-release-countdown__scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="bt-release-countdown__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="bt-release-countdown__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h2 class="bt-release-countdown__title">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <p class="bt-release-countdown__desc">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+
+        <bt-countdown class="bt-countdown bt-release-countdown__timer" data-end-date="{{ section.settings.release_date | escape }}">
+          <div class="bt-countdown__grid" data-bt-countdown-grid>
+            <div class="bt-countdown__unit">
+              <span class="bt-countdown__num" data-bt-days>00</span>
+              <span class="bt-countdown__label">Days</span>
+            </div>
+            <div class="bt-countdown__unit">
+              <span class="bt-countdown__num" data-bt-hours>00</span>
+              <span class="bt-countdown__label">Hrs</span>
+            </div>
+            <div class="bt-countdown__unit">
+              <span class="bt-countdown__num" data-bt-minutes>00</span>
+              <span class="bt-countdown__label">Min</span>
+            </div>
+            <div class="bt-countdown__unit">
+              <span class="bt-countdown__num" data-bt-seconds>00</span>
+              <span class="bt-countdown__label">Sec</span>
+            </div>
+          </div>
+          <p class="bt-countdown__expired" data-bt-countdown-expired hidden>{{ section.settings.expired_text | escape }}</p>
+        </bt-countdown>
+
+        {%- if section.settings.cta_label != blank -%}
+          <div class="bt-release-countdown__actions">
+            <a href="{{ spotlight_link }}" class="bt-btn">
+              {{ section.settings.cta_label | escape }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% style %}
+  #bt-section-{{ section.id }} {
+    {%- if section.settings.use_custom_spacing -%}
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    {%- else -%}
+      padding-top: var(--bt-section-spacing-mobile);
+      padding-bottom: var(--bt-section-spacing-mobile);
+    {%- endif -%}
+  }
+  {%- unless section.settings.use_custom_spacing -%}
+    @media screen and (min-width: 750px) {
+      #bt-section-{{ section.id }} {
+        padding-top: var(--bt-section-spacing);
+        padding-bottom: var(--bt-section-spacing);
+      }
+    }
+  {%- endunless -%}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "BT Release countdown",
+  "tag": "section",
+  "class": "bt-release-countdown-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout style",
+      "options": [
+        { "value": "split", "label": "Split (media + countdown panel)" },
+        { "value": "overlay", "label": "Full banner overlay" }
+      ],
+      "default": "split"
+    },
+    {
+      "type": "select",
+      "id": "surface_style",
+      "label": "Panel surface",
+      "options": [
+        { "value": "secondary", "label": "Secondary surface" },
+        { "value": "accent", "label": "Accent surface" },
+        { "value": "default", "label": "Page background" }
+      ],
+      "default": "secondary"
+    },
+    { "type": "image_picker", "id": "image", "label": "Cover image" },
+    { "type": "product", "id": "featured_product", "label": "Featured launch product (optional)" },
+    { "type": "range", "id": "overlay_opacity", "label": "Banner overlay opacity", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 45 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Upcoming Release" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Collector's Edition Drop" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Reserve your copy ahead of launch day to unlock day-one dispatch and bonus accessories." },
+    { "type": "text", "id": "release_date", "label": "Release date (YYYY-MM-DD HH:MM)", "default": "2027-12-31 20:00" },
+    { "type": "text", "id": "expired_text", "label": "Post-launch label", "default": "Available now" },
+    { "type": "text", "id": "cta_label", "label": "CTA button label", "default": "Pre-order now" },
+    { "type": "url", "id": "cta_link", "label": "CTA button link" },
+    { "type": "header", "content": "Section spacing" },
+    { "type": "checkbox", "id": "use_custom_spacing", "label": "Override global section spacing", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "presets": [
+    {
+      "name": "BT Release countdown"
+    }
+  ]
+}
+{% endschema %}

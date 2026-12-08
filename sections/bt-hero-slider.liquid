@@ -5,6 +5,11 @@
 {%- liquid
   assign autoplay_ms = section.settings.autoplay_speed | times: 1000
   assign first_image = section.blocks.first.settings.image
+  assign hero_style = section.settings.hero_style | default: 'full-width'
+  assign use_container = false
+  if hero_style == 'contained' or section.settings.full_width == false
+    assign use_container = true
+  endif
 -%}
 
 {%- capture swiper_config -%}
@@ -18,10 +23,10 @@
 {%- endcapture -%}
 
 <div
-  class="bt-hero bt-hero--{{ section.settings.slide_height }} bt-hero--mobile-{{ section.settings.mobile_height }}"
+  class="bt-hero bt-hero--style-{{ hero_style }} bt-hero--{{ section.settings.slide_height }} bt-hero--mobile-{{ section.settings.mobile_height }}"
   id="bt-section-{{ section.id }}"
 >
-  <div class="{% unless section.settings.full_width %}bt-container{% endunless %}">
+  <div class="{% if use_container %}bt-container{% endif %}">
     <bt-swiper
       class="bt-hero__slider"
       data-swiper-config="{{ swiper_config | strip_newlines | escape }}"
@@ -155,6 +160,17 @@
   "class": "bt-hero-slider-section",
   "max_blocks": 8,
   "settings": [
+    {
+      "type": "select",
+      "id": "hero_style",
+      "label": "Hero style",
+      "options": [
+        { "value": "full-width", "label": "Full-width image" },
+        { "value": "split", "label": "Split (text + image)" },
+        { "value": "contained", "label": "Contained banner" }
+      ],
+      "default": "full-width"
+    },
     {
       "type": "checkbox",
       "id": "full_width",

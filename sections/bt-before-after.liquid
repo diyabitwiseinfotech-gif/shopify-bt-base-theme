@@ -1,0 +1,174 @@
+<script src="{{ 'bt-niche.js' | asset_url }}" defer="defer"></script>
+
+<div
+  class="bt-before-after bt-before-after--{{ section.settings.layout }}"
+  id="bt-section-{{ section.id }}"
+>
+  <div class="bt-container">
+    <div class="bt-before-after__inner">
+      {%- if section.settings.heading != blank or section.settings.subheading != blank or section.settings.body_text != blank or section.settings.button_label != blank -%}
+        <div class="bt-before-after__copy">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="bt-section-title">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.subheading != blank -%}
+            <p class="bt-section-subtitle">{{ section.settings.subheading | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.body_text != blank -%}
+            <div class="bt-before-after__text">{{ section.settings.body_text }}</div>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank -%}
+            <a
+              href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+              class="bt-btn"
+            >
+              {{ section.settings.button_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <bt-before-after
+        class="bt-before-after__widget"
+        style="--bt-ba-pos: {{ section.settings.initial_position }}%;"
+      >
+        <div
+          class="bt-before-after__stage bt-before-after__stage--{{ section.settings.aspect_ratio }}"
+          data-bt-ba-stage
+        >
+          <div class="bt-before-after__layer bt-before-after__layer--after">
+            {%- if section.settings.after_image != blank -%}
+              {%- assign after_alt = section.settings.after_label | default: 'After' -%}
+              {{
+                section.settings.after_image
+                | image_url: width: 1200
+                | image_tag: loading: 'lazy', widths: '480, 750, 1200', alt: after_alt, class: 'bt-before-after__img'
+              }}
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'bt-before-after__img bt-before-after__placeholder' }}
+            {%- endif -%}
+            {%- if section.settings.after_label != blank -%}
+              <span class="bt-before-after__badge bt-before-after__badge--after">{{ section.settings.after_label | escape }}</span>
+            {%- endif -%}
+          </div>
+
+          <div class="bt-before-after__layer bt-before-after__layer--before">
+            {%- if section.settings.before_image != blank -%}
+              {%- assign before_alt = section.settings.before_label | default: 'Before' -%}
+              {{
+                section.settings.before_image
+                | image_url: width: 1200
+                | image_tag: loading: 'lazy', widths: '480, 750, 1200', alt: before_alt, class: 'bt-before-after__img'
+              }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'bt-before-after__img bt-before-after__placeholder' }}
+            {%- endif -%}
+            {%- if section.settings.before_label != blank -%}
+              <span class="bt-before-after__badge bt-before-after__badge--before">{{ section.settings.before_label | escape }}</span>
+            {%- endif -%}
+          </div>
+
+          <div class="bt-before-after__divider" aria-hidden="true">
+            <span class="bt-before-after__handle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false">
+                <path d="M9 18l-6-6 6-6"/>
+                <path d="M15 6l6 6-6 6"/>
+              </svg>
+            </span>
+          </div>
+
+          <label class="visually-hidden" for="BtBaRange-{{ section.id }}">Comparison slider</label>
+          <input
+            id="BtBaRange-{{ section.id }}"
+            type="range"
+            min="0"
+            max="100"
+            value="{{ section.settings.initial_position }}"
+            class="bt-before-after__range"
+            data-bt-ba-range
+            aria-label="Before and after comparison percentage"
+          >
+        </div>
+      </bt-before-after>
+    </div>
+  </div>
+</div>
+
+{% style %}
+  #bt-section-{{ section.id }} {
+    {%- if section.settings.use_custom_spacing -%}
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    {%- else -%}
+      padding-top: var(--bt-section-spacing-mobile);
+      padding-bottom: var(--bt-section-spacing-mobile);
+    {%- endif -%}
+  }
+  {%- unless section.settings.use_custom_spacing -%}
+    @media screen and (min-width: 750px) {
+      #bt-section-{{ section.id }} {
+        padding-top: var(--bt-section-spacing);
+        padding-bottom: var(--bt-section-spacing);
+      }
+    }
+  {%- endunless -%}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "BT Before & after",
+  "tag": "section",
+  "class": "bt-before-after-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "split", "label": "Split (text + slider)" },
+        { "value": "stacked", "label": "Centered slider" }
+      ],
+      "default": "split"
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Visible Results" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Drag the handle to compare" },
+    { "type": "richtext", "id": "body_text", "label": "Description", "default": "<p>Highlight real product performance with an interactive side-by-side comparison.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "before_image", "label": "Before image" },
+    { "type": "text", "id": "before_label", "label": "Before label", "default": "Before" },
+    { "type": "image_picker", "id": "after_image", "label": "After image" },
+    { "type": "text", "id": "after_label", "label": "After label", "default": "After" },
+    {
+      "type": "range",
+      "id": "initial_position",
+      "label": "Initial divider position",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Image aspect ratio",
+      "options": [
+        { "value": "four-three", "label": "Landscape (4:3)" },
+        { "value": "landscape", "label": "Wide (16:9)" },
+        { "value": "square", "label": "Square (1:1)" }
+      ],
+      "default": "four-three"
+    },
+    { "type": "header", "content": "Section spacing" },
+    { "type": "checkbox", "id": "use_custom_spacing", "label": "Override global section spacing", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "presets": [
+    {
+      "name": "BT Before & after"
+    }
+  ]
+}
+{% endschema %}

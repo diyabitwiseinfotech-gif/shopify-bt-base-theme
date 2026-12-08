@@ -3221,6 +3221,664 @@ html[data-bt-button-style='underline'] .button:not(.button--tertiary):not([disab
     opacity: 0.72;
 }
 
+/* Shared Surfaces & Section Header Modifiers */
+.bt-surface--secondary {
+    background: var(--bt-secondary-color, #f5f5f5);
+}
+
+.bt-surface--accent {
+    background: var(--bt-accent-color, #111111);
+    color: var(--bt-accent-text-color, #ffffff);
+}
+
+.bt-section-header--center {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.bt-section-header--left {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: start;
+}
+
+.bt-section-header--row {
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Hero Style Variants */
+.bt-hero--style-contained .bt-hero__slider .swiper {
+    border-radius: var(--bt-border-radius, 4px);
+    box-shadow: var(--bt-card-shadow, none);
+}
+
+.bt-hero--style-split .bt-hero__slider .swiper {
+    border-radius: var(--bt-border-radius, 4px);
+    box-shadow: var(--bt-card-shadow, none);
+}
+
+.bt-hero--style-split .bt-hero__slide {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    background: var(--bt-secondary-color, #f5f5f5);
+    color: rgb(var(--color-foreground));
+}
+
+.bt-hero--style-split .bt-hero__overlay {
+    display: none;
+}
+
+.bt-hero--style-split .bt-hero__content-wrap {
+    position: relative;
+    inset: auto;
+    padding: 3.2rem 2.4rem;
+    max-width: 100%;
+    order: 2;
+}
+
+.bt-hero--style-split .bt-hero__media {
+    order: 1;
+}
+
+.bt-hero--style-split .bt-hero__btn,
+[data-bt-button-style] .bt-hero--style-split .bt-hero__btn {
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    border-color: var(--bt-accent-color, rgb(var(--color-button)));
+    color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+[data-bt-button-style='outline'] .bt-hero--style-split .bt-hero__btn {
+    background: transparent;
+    color: var(--bt-accent-color, currentColor);
+}
+
+.bt-hero--style-split .bt-slider-dots {
+    color: rgb(var(--color-foreground));
+}
+
+@media screen and (min-width: 750px) {
+    .bt-hero--style-split .bt-hero__slide {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+
+    .bt-hero--style-split .bt-hero__content-wrap {
+        order: 1;
+        padding: 4.8rem clamp(2.4rem, 5vw, 6.4rem);
+    }
+
+    .bt-hero--style-split .bt-hero__media {
+        order: 2;
+    }
+}
+
+/* Niche Section: BT Benefits */
+.bt-benefits__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+}
+
+@media screen and (min-width: 550px) {
+    .bt-benefits__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (min-width: 990px) {
+    .bt-benefits__grid--cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bt-benefits__grid--cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .bt-benefits__grid--cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.bt-benefit-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+    border-radius: var(--bt-card-radius, 4px);
+    background: rgb(var(--color-background));
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+    box-shadow: var(--bt-card-shadow, none);
+}
+
+.bt-benefits--minimal-strip .bt-benefit-card {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 1rem;
+    text-align: center;
+    align-items: center;
+}
+
+.bt-benefit-card__icon {
+    width: 3.6rem;
+    height: 3.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-benefit-card__icon svg,
+.bt-benefit-card__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.bt-benefit-card__title {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.bt-benefit-card__text {
+    margin: 0.4rem 0 0;
+    font-size: 1.4rem;
+    opacity: 0.82;
+    line-height: 1.5;
+}
+
+/* Niche Section: BT Before & After */
+.bt-before-after__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.8rem;
+    align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+    .bt-before-after--split .bt-before-after__inner {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 4rem;
+    }
+}
+
+.bt-before-after--stacked .bt-before-after__inner {
+    max-width: 82rem;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.bt-before-after__text {
+    margin: 1.2rem 0 2rem;
+    line-height: 1.6;
+}
+
+.bt-before-after__widget {
+    display: block;
+    width: 100%;
+}
+
+.bt-before-after__stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--bt-card-radius, 4px);
+    box-shadow: var(--bt-card-shadow, none);
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+    aspect-ratio: 4 / 3;
+    user-select: none;
+    touch-action: pan-y;
+    background: var(--bt-secondary-color, #f5f5f5);
+}
+
+.bt-before-after__stage--landscape {
+    aspect-ratio: 16 / 9;
+}
+
+.bt-before-after__stage--square {
+    aspect-ratio: 1 / 1;
+}
+
+.bt-before-after__layer {
+    position: absolute;
+    inset: 0;
+}
+
+.bt-before-after__layer--before {
+    clip-path: inset(0 calc(100% - var(--bt-ba-pos, 50%)) 0 0);
+}
+
+.bt-before-after__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bt-before-after__badge {
+    position: absolute;
+    bottom: 1.2rem;
+    padding: 0.4rem 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: var(--bt-border-radius, 4px);
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+}
+
+.bt-before-after__badge--before {
+    left: 1.2rem;
+}
+
+.bt-before-after__badge--after {
+    right: 1.2rem;
+}
+
+.bt-before-after__divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--bt-ba-pos, 50%);
+    width: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.bt-before-after__handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    background: var(--bt-accent-color, #111111);
+    color: var(--bt-accent-text-color, #ffffff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.bt-before-after__handle svg {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+
+.bt-before-after__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 4;
+}
+
+/* Niche Section: BT Testimonials */
+.bt-testimonials__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media screen and (min-width: 750px) {
+    .bt-testimonials__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (min-width: 990px) {
+    .bt-testimonials__grid--cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bt-testimonials__grid--cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .bt-testimonials__grid--cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.bt-testimonial-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+    padding: 2.4rem;
+    background: rgb(var(--color-background));
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+    border-radius: var(--bt-card-radius, 4px);
+    box-shadow: var(--bt-card-shadow, none);
+}
+
+.bt-testimonial-card__stars {
+    display: inline-flex;
+    gap: 0.3rem;
+}
+
+.bt-testimonial-card__star {
+    width: 1.6rem;
+    height: 1.6rem;
+    fill: var(--bt-border-color, #e5e5e5);
+}
+
+.bt-testimonial-card__star.is-filled {
+    fill: var(--bt-accent-color, #111111);
+}
+
+.bt-testimonial-card__quote {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.6;
+}
+
+.bt-testimonial-card__footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bt-testimonial-card__avatar {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.bt-testimonial-card__author {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+.bt-testimonial-card__meta {
+    margin: 0;
+    font-size: 1.25rem;
+    opacity: 0.72;
+}
+
+.bt-testimonial-card__product {
+    font-size: 1.3rem;
+    color: var(--bt-accent-color, inherit);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+}
+
+/* Niche Section: BT Vehicle Finder */
+.bt-vehicle-finder__box {
+    display: block;
+    padding: 2.8rem;
+    border-radius: var(--bt-border-radius, 4px);
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+    background: rgb(var(--color-background));
+    box-shadow: var(--bt-card-shadow, none);
+}
+
+.bt-surface--accent .bt-vehicle-finder__box {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.bt-vehicle-finder__box--card {
+    max-width: 72rem;
+    margin-inline: auto;
+}
+
+.bt-vehicle-finder__header {
+    margin-bottom: 2rem;
+}
+
+.bt-vehicle-finder__form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    align-items: end;
+}
+
+@media screen and (min-width: 750px) {
+    .bt-vehicle-finder__box--horizontal .bt-vehicle-finder__form {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    }
+
+    .bt-vehicle-finder__box--card .bt-vehicle-finder__form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bt-vehicle-finder__box--card .bt-vehicle-finder__actions {
+        grid-column: span 2;
+    }
+}
+
+.bt-vehicle-finder__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.bt-vehicle-finder__select {
+    width: 100%;
+    min-height: 4.4rem;
+    padding: 0 1.2rem;
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.25));
+    border-radius: var(--bt-border-radius, 4px);
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    font-family: inherit;
+    font-size: 1.45rem;
+}
+
+.bt-vehicle-finder__submit {
+    width: 100%;
+    min-height: 4.4rem;
+}
+
+.bt-vehicle-finder__status {
+    margin: 1rem 0 0;
+    font-size: 1.35rem;
+    opacity: 0.85;
+}
+
+/* Niche Section: BT Deals Countdown */
+.bt-deals-countdown__banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.2rem 2.4rem;
+    margin-bottom: 2.4rem;
+    border-radius: var(--bt-border-radius, 4px);
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
+    background: var(--bt-secondary-color, #f5f5f5);
+}
+
+.bt-deals-countdown__eyebrow {
+    margin: 0 0 0.4rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--bt-accent-color, inherit);
+}
+
+.bt-deals-countdown__timer-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.6rem;
+}
+
+.bt-deals-countdown .bt-countdown__unit,
+.bt-release-countdown--split .bt-countdown__unit {
+    background: rgb(var(--color-background));
+    border-color: var(--bt-border-color, rgba(var(--color-foreground), 0.15));
+    color: rgb(var(--color-foreground));
+}
+
+/* Niche Section: BT Platform Tabs */
+.bt-platform-tabs__badge {
+    display: inline-block;
+    margin-inline-start: 0.4rem;
+    padding: 0.1rem 0.6rem;
+    font-size: 1.1rem;
+    border-radius: 999px;
+    background: var(--bt-accent-color, #111111);
+    color: var(--bt-accent-text-color, #ffffff);
+}
+
+.bt-platform-tabs__tab.is-active .bt-platform-tabs__badge {
+    background: var(--bt-accent-text-color, #ffffff);
+    color: var(--bt-accent-color, #111111);
+}
+
+.bt-platform-tabs--underline .bt-tabs__tab {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    padding: 0.8rem 0.4rem;
+    color: inherit;
+}
+
+.bt-platform-tabs--underline .bt-tabs__tab.is-active {
+    background: transparent;
+    color: var(--bt-accent-color, rgb(var(--color-foreground)));
+    border-bottom-color: var(--bt-accent-color, currentColor);
+}
+
+.bt-platform-tabs--underline .bt-tabs__tab.is-active .bt-platform-tabs__badge {
+    background: var(--bt-accent-color, #111111);
+    color: var(--bt-accent-text-color, #ffffff);
+}
+
+.bt-platform-tabs__footer {
+    margin-top: 2.4rem;
+    text-align: center;
+}
+
+/* Niche Section: BT Release Countdown */
+.bt-release-countdown__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--bt-border-radius, 4px);
+    box-shadow: var(--bt-card-shadow, none);
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+}
+
+.bt-release-countdown--split .bt-release-countdown__card {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 750px) {
+    .bt-release-countdown--split .bt-release-countdown__card {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: stretch;
+    }
+}
+
+.bt-release-countdown__media {
+    position: relative;
+    min-height: 28rem;
+}
+
+.bt-release-countdown__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bt-release-countdown--split .bt-release-countdown__scrim {
+    display: none;
+}
+
+.bt-release-countdown__content {
+    position: relative;
+    z-index: 2;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+.bt-release-countdown--overlay .bt-release-countdown__media {
+    position: absolute;
+    inset: 0;
+}
+
+.bt-release-countdown--overlay .bt-release-countdown__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, var(--bt-release-overlay, 0.45));
+}
+
+.bt-release-countdown--overlay .bt-release-countdown__content {
+    min-height: 36rem;
+    color: #ffffff;
+    max-width: 64rem;
+}
+
+.bt-release-countdown__eyebrow {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.bt-release-countdown__title {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(2.4rem, 3.5vw, 3.6rem);
+    line-height: 1.15;
+}
+
+.bt-release-countdown__desc {
+    margin: 0;
+    opacity: 0.9;
+    line-height: 1.55;
+}
+
+/* Niche Section: BT Top Sellers */
+.bt-top-sellers__item {
+    position: relative;
+}
+
+.bt-top-sellers__rank {
+    position: absolute;
+    top: 1rem;
+    inset-inline-start: 1rem;
+    z-index: 3;
+    padding: 0.3rem 0.9rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: var(--bt-button-radius);
+    pointer-events: none;
+}
+
+.bt-top-sellers__rank--accent-pill {
+    background: var(--bt-accent-color, #111111);
+    color: var(--bt-accent-text-color, #ffffff);
+}
+
+.bt-top-sellers__rank--minimal-number {
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.2));
+}
+
 
 
 
