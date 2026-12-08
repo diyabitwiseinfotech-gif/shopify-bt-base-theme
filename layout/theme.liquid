@@ -409,6 +409,8 @@
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
+    <script src="{{ 'bt-wishlist.js' | asset_url }}" defer="defer"></script>
+
     {%- if settings.bt_enable_cart_drawer -%}
       <script src="{{ 'bt-cart.js' | asset_url }}" defer="defer"></script>
     {%- elsif settings.cart_type == 'drawer' -%}
