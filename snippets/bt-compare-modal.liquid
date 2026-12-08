@@ -1,0 +1,73 @@
+<button
+  type="button"
+  class="bt-compare-fab"
+  data-bt-compare-fab
+  aria-label="Open product comparison"
+  hidden
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false">
+    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+  </svg>
+  <span>Compare (<span data-bt-compare-fab-count>0</span>)</span>
+</button>
+
+<bt-compare-modal
+  class="bt-compare-modal"
+  hidden
+  data-money-format="{{ shop.money_format | escape }}"
+>
+  <div class="bt-compare-modal__overlay" data-bt-compare-close></div>
+
+  <div
+    class="bt-compare-modal__dialog color-{{ settings.cart_color_scheme | default: 'scheme-1' }} gradient"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="BtCompareModalTitle"
+    tabindex="-1"
+  >
+    <div class="bt-compare-modal__header">
+      <div>
+        <h2 class="bt-compare-modal__title" id="BtCompareModalTitle">
+          Compare Products (<span data-bt-compare-count>0</span>/4)
+        </h2>
+      </div>
+      <div class="bt-compare-modal__header-actions">
+        <button
+          type="button"
+          class="bt-btn bt-btn--small"
+          data-bt-compare-clear
+          hidden
+        >
+          Clear all
+        </button>
+        <button
+          type="button"
+          class="bt-popup__close bt-compare-modal__close"
+          data-bt-compare-close
+          aria-label="Close comparison"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="bt-compare-modal__notice" role="alert" data-bt-compare-notice hidden></div>
+
+    <div class="bt-compare-modal__body">
+      <div class="bt-wishlist__loading" data-bt-compare-loading hidden>
+        Loading comparison...
+      </div>
+
+      <div class="bt-compare-table-wrap" data-bt-compare-table-wrap hidden></div>
+
+      <div class="bt-wishlist__empty" data-bt-compare-empty hidden>
+        <p>Select up to 4 products to compare side by side.</p>
+        <button type="button" class="bt-btn bt-btn--small" data-bt-compare-close>
+          Continue browsing
+        </button>
+      </div>
+    </div>
+  </div>
+</bt-compare-modal>
