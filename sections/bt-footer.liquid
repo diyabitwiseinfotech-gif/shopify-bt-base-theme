@@ -1,0 +1,403 @@
+{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign footer_logo = section.settings.logo | default: settings.logo
+  assign menu_count = 0
+  for block in section.blocks
+    if block.type == 'link_list'
+      assign menu_count = menu_count | plus: 1
+    endif
+  endfor
+
+  assign has_social_icons = false
+  if settings.social_facebook_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_tiktok_link != blank or settings.social_twitter_link != blank or settings.social_pinterest_link != blank or settings.social_snapchat_link != blank or settings.social_tumblr_link != blank or settings.social_vimeo_link != blank
+    assign has_social_icons = true
+  endif
+-%}
+
+<footer
+  class="bt-footer color-{{ section.settings.color_scheme }} gradient"
+  id="bt-section-{{ section.id }}"
+>
+  <div class="bt-container">
+    <div
+      class="bt-footer__grid"
+      style="--bt-footer-menu-count: {{ menu_count | at_least: 1 }};"
+    >
+      <div class="bt-footer__col bt-footer__about">
+        <a href="{{ routes.root_url }}" class="bt-footer__logo-link">
+          {%- if footer_logo != blank -%}
+            {%- assign logo_width = section.settings.logo_width -%}
+            {%- assign logo_height = logo_width | divided_by: footer_logo.aspect_ratio | round -%}
+            {%- assign logo_alt = footer_logo.alt | default: shop.name | escape -%}
+            {{
+              footer_logo
+              | image_url: width: 400
+              | image_tag:
+                loading: 'lazy',
+                widths: '120, 200, 300, 400',
+                sizes: '(max-width: 749px) 160px, 200px',
+                width: logo_width,
+                height: logo_height,
+                alt: logo_alt,
+                class: 'bt-footer__logo'
+            }}
+          {%- else -%}
+            <span class="bt-footer__shop-name h3">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+
+        {%- if section.settings.about_text != blank -%}
+          <div class="bt-footer__text rte">{{ section.settings.about_text }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.phone != blank -%}
+          <div class="bt-footer__contact">
+            {%- if section.settings.phone_label != blank -%}
+              <span class="bt-footer__contact-label">{{ section.settings.phone_label }}:</span>
+            {%- endif -%}
+            <a
+              href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}"
+              class="bt-footer__contact-link"
+            >
+              {{ section.settings.phone }}
+            </a>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.email != blank -%}
+          <div class="bt-footer__contact">
+            <a href="mailto:{{ section.settings.email | escape }}" class="bt-footer__contact-link">
+              {{ section.settings.email }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'link_list' -%}
+            <div class="bt-footer__col bt-footer__menu-col" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2 class="bt-footer__heading">{{ block.settings.heading }}</h2>
+              {%- endif -%}
+              {%- if block.settings.menu != blank -%}
+                <ul class="bt-footer__menu list-unstyled" role="list">
+                  {%- for link in block.settings.menu.links -%}
+                    <li>
+                      <a
+                        href="{{ link.url }}"
+                        class="bt-footer__link{% if link.active %} bt-footer__link--active{% endif %}"
+                        {% if link.active %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {{ link.title | escape }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- else -%}
+                <p class="bt-footer__empty-hint">Select a menu in Theme Editor.</p>
+              {%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+
+      {%- if section.settings.newsletter_enable or section.settings.show_social and has_social_icons -%}
+        <div class="bt-footer__col bt-footer__newsletter-col">
+          {%- if section.settings.newsletter_enable -%}
+            {%- if section.settings.newsletter_heading != blank -%}
+              <h2 class="bt-footer__heading">{{ section.settings.newsletter_heading }}</h2>
+            {%- endif -%}
+            {%- if section.settings.newsletter_text != blank -%}
+              <p class="bt-footer__newsletter-text">{{ section.settings.newsletter_text }}</p>
+            {%- endif -%}
+
+            {%- form 'customer', id: 'BtContactFooter', class: 'bt-footer__newsletter-form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="bt-footer__newsletter-field">
+                <label class="visually-hidden" for="BtNewsletterForm--{{ section.id }}">
+                  {{ 'newsletter.label' | t }}
+                </label>
+                <input
+                  id="BtNewsletterForm--{{ section.id }}"
+                  type="email"
+                  name="contact[email]"
+                  class="bt-footer__input"
+                  value="{{ form.email }}"
+                  aria-required="true"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  autocomplete="email"
+                  {% if form.errors %}
+                    aria-invalid="true"
+                    aria-describedby="BtContactFooter-error"
+                  {% elsif form.posted_successfully? %}
+                    aria-describedby="BtContactFooter-success"
+                  {% endif %}
+                  placeholder="{{ section.settings.newsletter_placeholder | default: 'Email address' | escape }}"
+                  required
+                >
+                <button
+                  type="submit"
+                  class="bt-btn bt-btn--small bt-footer__submit"
+                  name="commit"
+                  aria-label="{{ 'newsletter.button_label' | t }}"
+                >
+                  {{ section.settings.newsletter_button | default: 'Subscribe' }}
+                </button>
+              </div>
+
+              {%- if form.errors -%}
+                <p class="bt-footer__form-msg bt-footer__form-msg--error" id="BtContactFooter-error" role="alert">
+                  {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+                </p>
+              {%- endif -%}
+
+              {%- if form.posted_successfully? -%}
+                <p class="bt-footer__form-msg bt-footer__form-msg--success" id="BtContactFooter-success" role="status">
+                  {{ 'newsletter.success' | t }}
+                </p>
+              {%- endif -%}
+            {%- endform -%}
+          {%- endif -%}
+
+          {%- if section.settings.show_social and has_social_icons -%}
+            <div class="bt-footer__social-wrap">
+              {%- render 'social-icons', class: 'bt-footer__social' -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="bt-footer__bottom">
+      <div class="bt-footer__copyright">
+        <small>
+          &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}.
+          {%- if section.settings.copyright_text != blank %}
+            {{ section.settings.copyright_text }}
+          {%- endif -%}
+        </small>
+        {%- if section.settings.show_policy -%}
+          <ul class="bt-footer__policies list-unstyled" role="list">
+            {%- for policy in shop.policies -%}
+              {%- if policy != blank -%}
+                <li>
+                  <a href="{{ policy.url }}" class="bt-footer__policy-link">{{ policy.title | escape }}</a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.payment_enable and shop.enabled_payment_types.size > 0 -%}
+        <div class="bt-footer__payment">
+          <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
+          <ul class="bt-footer__payment-list list-unstyled" role="list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li class="bt-footer__payment-item">
+                {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% style %}
+  #bt-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "BT Footer",
+  "tag": "div",
+  "class": "bt-footer-section",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "About & Contact"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer logo (defaults to theme logo)"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 60,
+      "max": 260,
+      "step": 10,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "richtext",
+      "id": "about_text",
+      "label": "About text",
+      "default": "<p>Share store details, brand story, or customer care information with your shoppers.</p>"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone label",
+      "default": "Customer Support"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Support phone",
+      "default": "(000) 000-0000"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Support email"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter & Social"
+    },
+    {
+      "type": "checkbox",
+      "id": "newsletter_enable",
+      "label": "Show newsletter signup",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Newsletter description",
+      "default": "Subscribe to receive updates, access to exclusive deals, and more."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Email input placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button",
+      "label": "Submit button label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social media icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Bottom Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "payment_enable",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy",
+      "label": "Show policy links",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Additional copyright text",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Quick links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Footer",
+      "blocks": [
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "Information"
+          }
+        },
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "Customer service"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
