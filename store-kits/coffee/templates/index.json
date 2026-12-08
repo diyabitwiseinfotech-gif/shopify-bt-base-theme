@@ -1,0 +1,266 @@
+{
+  "sections": {
+    "bt_hero_slider": {
+      "type": "bt-hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Roasted Weekly",
+            "large_heading": "Single-Origin & Espresso Craft",
+            "text": "Traceable micro-lots roasted in small batches and dispatched fresh from our roastery.",
+            "button_label": "Shop coffee",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left",
+            "overlay_opacity": 25
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Home Barista",
+            "large_heading": "Precision Grinders & Dripware",
+            "text": "Manual burr grinders, stoneware drippers, and dialing-in tools for morning rituals.",
+            "button_label": "Explore gear",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left",
+            "overlay_opacity": 25
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {
+        "hero_style": "split",
+        "full_width": false,
+        "slide_height": "medium",
+        "mobile_height": "compact",
+        "effect": "slide",
+        "transition_speed": 600,
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "text_color": "#ffffff",
+        "overlay_color": "#2c221e",
+        "accessibility_label": "Roastery highlights"
+      }
+    },
+    "bt_benefits": {
+      "type": "bt-benefits",
+      "blocks": {
+        "b_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkles",
+            "title": "Roasted to Order",
+            "text": "Beans leave our drum roaster every Tuesday and Friday."
+          }
+        },
+        "b_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Direct Producer Trade",
+            "text": "Seasonal harvests sourced directly with washing stations."
+          }
+        },
+        "b_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "award",
+            "title": "Custom Grind Option",
+            "text": "Choose whole bean, pour-over, espresso, or French press."
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "layout_style": "cards",
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_category_carousel": {
+      "type": "bt-category-carousel",
+      "blocks": {
+        "c_1": { "type": "category", "settings": { "title": "Single Origin", "collection": "all" } },
+        "c_2": { "type": "category", "settings": { "title": "Espresso Blends", "collection": "all" } },
+        "c_3": { "type": "category", "settings": { "title": "Pour-Over Gear", "collection": "all" } },
+        "c_4": { "type": "category", "settings": { "title": "Decaf", "collection": "all" } }
+      },
+      "block_order": [
+        "c_1",
+        "c_2",
+        "c_3",
+        "c_4"
+      ],
+      "settings": {
+        "heading": "Browse by Brew Style",
+        "subheading": "Find the roast profile or brewer built for your cup",
+        "image_shape": "circle",
+        "show_count": true,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "autoplay": false,
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_tabbed_products": {
+      "type": "bt-tabbed-products",
+      "blocks": {
+        "t_1": { "type": "tab", "settings": { "title": "Single Origin", "collection": "all" } },
+        "t_2": { "type": "tab", "settings": { "title": "Espresso", "collection": "all" } },
+        "t_3": { "type": "tab", "settings": { "title": "Brew Equipment", "collection": "all" } }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3"
+      ],
+      "settings": {
+        "heading": "Fresh From the Roaster",
+        "subheading": "Explore current seasonal coffees and glassware",
+        "products_to_show": 4,
+        "enable_carousel": false,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "card_style": "bordered",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "View full menu",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_testimonials": {
+      "type": "bt-testimonials",
+      "blocks": {
+        "r_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Best washed Ethiopia lot I've brewed all year—super bright bergamot notes.",
+            "author": "Liam V.",
+            "author_meta": "Pour-over subscriber"
+          }
+        },
+        "r_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "The Copper Kettle blend pulls syrupy espresso shots effortlessly every morning.",
+            "author": "Nora C.",
+            "author_meta": "Home barista"
+          }
+        },
+        "r_3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Ceramic dripper arrived well-packed and holds temperature noticeably better.",
+            "author": "Owen B.",
+            "author_meta": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "r_1",
+        "r_2",
+        "r_3"
+      ],
+      "settings": {
+        "heading": "Tasting Notes From Subscribers",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "show_stars": true,
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "bt_promo_banner": {
+      "type": "bt-promo-banner",
+      "settings": {
+        "full_width": false,
+        "min_height": 320,
+        "eyebrow": "Taster Box",
+        "heading": "Build Your 3-Bag Roaster Flight",
+        "text": "Sample three micro-lots roasted the same morning and dial in your favorite.",
+        "button_label": "Explore flights",
+        "button_link": "shopify://collections/all",
+        "text_alignment": "center",
+        "enable_countdown": false,
+        "countdown_end": "2027-12-31 23:59",
+        "countdown_expired_text": "Offer ended",
+        "text_color": "#ffffff",
+        "overlay_color": "#2c221e",
+        "overlay_opacity": 45,
+        "use_custom_spacing": false,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "bt_faq": {
+      "type": "bt-faq",
+      "blocks": {
+        "f_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How fresh are the beans when shipped?",
+            "answer": "<p>All whole bean and ground orders are roasted in small batches and shipped within 48 hours of roasting.</p>"
+          }
+        },
+        "f_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Should I order whole bean or pre-ground?",
+            "answer": "<p>Whole bean preserves aromatics longest, while custom grinds are dialed directly on commercial roller burrs for your brewer.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f_1",
+        "f_2"
+      ],
+      "settings": {
+        "heading": "Roastery & Brewing FAQ",
+        "intro": "<p>Quick tips on freshness, storage, and grind selection.</p>",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "bt_hero_slider",
+    "bt_benefits",
+    "bt_category_carousel",
+    "bt_tabbed_products",
+    "bt_testimonials",
+    "bt_promo_banner",
+    "bt_faq"
+  ]
+}

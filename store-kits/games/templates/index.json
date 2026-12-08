@@ -1,0 +1,274 @@
+{
+  "sections": {
+    "bt_hero_slider": {
+      "type": "bt-hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Next-Gen Releases",
+            "large_heading": "Level Up Your Setup",
+            "text": "Pre-orders, collector editions, precision controllers, and pro audio gear.",
+            "button_label": "Browse games",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left",
+            "overlay_opacity": 50
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Tournament Grade",
+            "large_heading": "Pro Peripherals & Gear",
+            "text": "Ultra-low latency headsets, mechanical keyboards, and custom pads.",
+            "button_label": "Shop peripherals",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "center",
+            "overlay_opacity": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {
+        "hero_style": "full-width",
+        "full_width": true,
+        "slide_height": "large",
+        "mobile_height": "tall",
+        "effect": "fade",
+        "transition_speed": 600,
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "accessibility_label": "Featured game drops"
+      }
+    },
+    "bt_release_countdown": {
+      "type": "bt-release-countdown",
+      "settings": {
+        "layout_style": "split",
+        "surface_style": "secondary",
+        "overlay_opacity": 45,
+        "eyebrow": "Upcoming Launch",
+        "title": "Collector's Edition Drop",
+        "description": "Lock in your physical and digital bonus pre-order before launch night.",
+        "release_date": "2027-12-31 20:00",
+        "expired_text": "Out now",
+        "cta_label": "Pre-order now",
+        "cta_link": "shopify://collections/all",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_platform_tabs": {
+      "type": "bt-platform-tabs",
+      "blocks": {
+        "p_1": {
+          "type": "platform",
+          "settings": {
+            "title": "PC",
+            "badge_label": "Hot",
+            "collection": "all",
+            "cta_label": "Shop PC catalog",
+            "cta_link": "shopify://collections/all"
+          }
+        },
+        "p_2": {
+          "type": "platform",
+          "settings": {
+            "title": "PlayStation",
+            "badge_label": "",
+            "collection": "all",
+            "cta_label": "Shop PlayStation",
+            "cta_link": "shopify://collections/all"
+          }
+        },
+        "p_3": {
+          "type": "platform",
+          "settings": {
+            "title": "Xbox",
+            "badge_label": "",
+            "collection": "all",
+            "cta_label": "Shop Xbox",
+            "cta_link": "shopify://collections/all"
+          }
+        },
+        "p_4": {
+          "type": "platform",
+          "settings": {
+            "title": "Nintendo",
+            "badge_label": "New",
+            "collection": "all",
+            "cta_label": "Shop Nintendo",
+            "cta_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "p_1",
+        "p_2",
+        "p_3",
+        "p_4"
+      ],
+      "settings": {
+        "heading": "Browse by Platform",
+        "subheading": "Pick your system to explore featured titles and compatible gear",
+        "tab_style": "pills",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "card_style": "default",
+        "show_type": true,
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_top_sellers": {
+      "type": "bt-top-sellers",
+      "settings": {
+        "heading": "Top Sellers This Week",
+        "subheading": "Most-played releases and fan-favorite hardware",
+        "collection": "all",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_rank_badge": true,
+        "rank_style": "accent-pill",
+        "card_style": "shadow",
+        "show_type": true,
+        "view_all_label": "Full leaderboard",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_banner_grid": {
+      "type": "bt-banner-grid",
+      "blocks": {
+        "b_1": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Pro Gear",
+            "heading": "Esports Headsets & Audio",
+            "link_label": "Shop audio",
+            "link": "shopify://collections/all",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 40
+          }
+        },
+        "b_2": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Precision Control",
+            "heading": "Custom Controllers & Grips",
+            "link_label": "Explore controllers",
+            "link": "shopify://collections/all",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 40
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2"
+      ],
+      "settings": {
+        "layout": "equal",
+        "hover_zoom": true,
+        "full_width": false,
+        "gap": 20,
+        "corner_radius": 6,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "use_custom_spacing": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "bt_product_carousel": {
+      "type": "bt-product-carousel",
+      "settings": {
+        "heading": "Pre-Orders & Deluxe Bundles",
+        "subheading": "Reserve upcoming hardware and collector bundles",
+        "collection": "all",
+        "products_to_show": 8,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "space_between": 20,
+        "show_arrows": true,
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_speed": 4,
+        "card_style": "default",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "View all",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_promo_banner": {
+      "type": "bt-promo-banner",
+      "settings": {
+        "full_width": true,
+        "min_height": 340,
+        "eyebrow": "Bundle & Save",
+        "heading": "Digital Codes & Trade-In Perks",
+        "text": "Instant digital vouchers plus seasonal discounts on boxed editions.",
+        "button_label": "Explore deals",
+        "button_link": "shopify://collections/all",
+        "text_alignment": "center",
+        "enable_countdown": false,
+        "countdown_end": "2027-12-31 23:59",
+        "countdown_expired_text": "Offer ended",
+        "text_color": "#ffffff",
+        "overlay_color": "#0b1120",
+        "overlay_opacity": 55,
+        "use_custom_spacing": false,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "bt_blog_posts": {
+      "type": "bt-blog-posts",
+      "settings": {
+        "heading": "Patch Notes & Hardware Reviews",
+        "subheading": "Buying guides, benchmarks, and release roundups",
+        "blog": "news",
+        "posts_to_show": 3,
+        "columns_desktop": 3,
+        "show_tag": true,
+        "show_date": true,
+        "show_author": true,
+        "show_excerpt": true,
+        "show_read_more": true,
+        "read_more_label": "Read review",
+        "show_view_all": true,
+        "view_all_label": "All news",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "bt_hero_slider",
+    "bt_release_countdown",
+    "bt_platform_tabs",
+    "bt_top_sellers",
+    "bt_banner_grid",
+    "bt_product_carousel",
+    "bt_promo_banner",
+    "bt_blog_posts"
+  ]
+}

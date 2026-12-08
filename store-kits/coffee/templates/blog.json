@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "layout": "list",
+        "show_image": true,
+        "image_height": "medium",
+        "show_date": true,
+        "show_author": true,
+        "bt_show_sidebar": true,
+        "bt_sidebar_position": "right",
+        "bt_show_recent_posts": true,
+        "bt_show_tags": true,
+        "bt_sidebar_promo_heading": "Explore Best Sellers",
+        "bt_sidebar_promo_text": "Browse our most popular arrivals and seasonal highlights.",
+        "bt_sidebar_promo_cta": "Shop catalog",
+        "bt_sidebar_promo_link": "shopify://collections/all",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

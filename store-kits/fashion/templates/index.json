@@ -1,0 +1,200 @@
+{
+  "sections": {
+    "bt_hero_slider": {
+      "type": "bt-hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Season Capsule",
+            "large_heading": "Architectural Tailoring",
+            "text": "Clean proportions crafted in brushed wool, organic cotton, and supple leather.",
+            "button_label": "Shop collection",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "center",
+            "overlay_opacity": 35
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Monochrome Edit",
+            "large_heading": "Modern Wardrobe Staples",
+            "text": "Understated silhouettes built to pair effortlessly season after season.",
+            "button_label": "View lookbook",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left",
+            "overlay_opacity": 35
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {
+        "hero_style": "full-width",
+        "full_width": true,
+        "slide_height": "large",
+        "mobile_height": "tall",
+        "effect": "fade",
+        "transition_speed": 700,
+        "autoplay": true,
+        "autoplay_speed": 6,
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "accessibility_label": "Seasonal lookbook"
+      }
+    },
+    "bt_banner_grid": {
+      "type": "bt-banner-grid",
+      "blocks": {
+        "b_1": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Outerwear",
+            "heading": "Coats & Trench Layers",
+            "link_label": "Shop outerwear",
+            "link": "shopify://collections/all",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 30
+          }
+        },
+        "b_2": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Essentials",
+            "heading": "Heavyweight Knitwear & Tees",
+            "link_label": "Shop knitwear",
+            "link": "shopify://collections/all",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 30
+          }
+        },
+        "b_3": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Objects",
+            "heading": "Structured Leather Totes",
+            "link_label": "Shop bags",
+            "link": "shopify://collections/all",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3"
+      ],
+      "settings": {
+        "layout": "featured-first",
+        "hover_zoom": true,
+        "full_width": false,
+        "gap": 24,
+        "corner_radius": 0,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_featured_products": {
+      "type": "bt-featured-products",
+      "settings": {
+        "title": "Atelier Edit",
+        "collection": "all",
+        "limit": 4,
+        "card_style": "minimal",
+        "show_type": false,
+        "show_view_all": true,
+        "view_all_label": "Shop all pieces",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_product_carousel": {
+      "type": "bt-product-carousel",
+      "settings": {
+        "heading": "New Arrivals",
+        "subheading": "Fresh studio releases and seasonal fabrics",
+        "collection": "all",
+        "products_to_show": 8,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "space_between": 20,
+        "show_arrows": true,
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_speed": 4,
+        "card_style": "minimal",
+        "show_type": false,
+        "show_view_all": true,
+        "view_all_label": "View collection",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_promo_banner": {
+      "type": "bt-promo-banner",
+      "settings": {
+        "full_width": true,
+        "min_height": 400,
+        "eyebrow": "Archive & Tailoring",
+        "heading": "Precision Wardrobe Foundations",
+        "text": "Designed in limited runs with natural fibers and clean construction.",
+        "button_label": "Discover story",
+        "button_link": "shopify://collections/all",
+        "text_alignment": "center",
+        "enable_countdown": false,
+        "countdown_end": "2027-12-31 23:59",
+        "countdown_expired_text": "Offer ended",
+        "text_color": "#ffffff",
+        "overlay_color": "#111111",
+        "overlay_opacity": 40,
+        "use_custom_spacing": false,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "bt_blog_posts": {
+      "type": "bt-blog-posts",
+      "settings": {
+        "heading": "Editorial Journal",
+        "subheading": "Fabric notes, care guides, and lookbook stories",
+        "blog": "news",
+        "posts_to_show": 3,
+        "columns_desktop": 3,
+        "show_tag": true,
+        "show_date": true,
+        "show_author": false,
+        "show_excerpt": true,
+        "show_read_more": true,
+        "read_more_label": "Read feature",
+        "show_view_all": true,
+        "view_all_label": "All stories",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "bt_hero_slider",
+    "bt_banner_grid",
+    "bt_featured_products",
+    "bt_product_carousel",
+    "bt_promo_banner",
+    "bt_blog_posts"
+  ]
+}

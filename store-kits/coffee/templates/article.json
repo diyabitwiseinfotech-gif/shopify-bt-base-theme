@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "blocks": {
+        "featured_image": {
+          "type": "featured_image",
+          "settings": {
+            "image_height": "adapt"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "blog_show_date": true,
+            "blog_show_author": true
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "content": {
+          "type": "content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "featured_image",
+        "title",
+        "share",
+        "content"
+      ],
+      "settings": {
+        "bt_show_sidebar": true,
+        "bt_sidebar_position": "right",
+        "bt_show_recent_posts": true,
+        "bt_show_tags": true,
+        "bt_sidebar_promo_heading": "Featured Store Edit",
+        "bt_sidebar_promo_text": "Discover products mentioned across our latest guides.",
+        "bt_sidebar_promo_cta": "Shop now",
+        "bt_sidebar_promo_link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

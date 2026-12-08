@@ -1,0 +1,10 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Status
+tailored-wool-coat,Double-Faced Wool Overcoat,<p>Clean-line minimalist coat tailored in brushed merino blend with horn buttons.</p>,Atelier Mono,Outerwear,"fashion, coats, new, best-seller",TRUE,Size,S,FAS-COT-S,shopify,12,deny,245.00,,TRUE,TRUE,active
+tailored-wool-coat,,,,,,,Size,M,FAS-COT-M,shopify,18,deny,245.00,,TRUE,TRUE,active
+tailored-wool-coat,,,,,,,Size,L,FAS-COT-L,shopify,10,deny,245.00,,TRUE,TRUE,active
+heavyweight-organic-tee,Boxy Heavyweight Organic Tee,<p>300gsm combed organic cotton jersey with structured mock-rib collar.</p>,Studio Line,Tops,"fashion, tees, best-seller",TRUE,Size,M,FAS-TEE-M,shopify,45,deny,48.00,,TRUE,TRUE,active
+heavyweight-organic-tee,,,,,,,Size,L,FAS-TEE-L,shopify,40,deny,48.00,,TRUE,TRUE,active
+pleated-wide-trouser,Relaxed Pleated Wool Trouser,<p>High-rise wide silhouette with crisp front pleats and concealed side tabs.</p>,Atelier Mono,Bottoms,"fashion, trousers, new",TRUE,Size,30,FAS-TRS-30,shopify,20,deny,145.00,175.00,TRUE,TRUE,active
+pleated-wide-trouser,,,,,,,Size,32,FAS-TRS-32,shopify,22,deny,145.00,175.00,TRUE,TRUE,active
+structured-leather-tote,Minimalist Calfskin Tote,<p>Architectural everyday carry bag sized for a 14-inch laptop with magnetic tab closure.</p>,Object Studio,Bags,"fashion, bags, best-seller",TRUE,Title,Default Title,FAS-BAG-BLK,shopify,16,deny,190.00,,TRUE,TRUE,active
+ribbed-merino-crew,Fine-Gauge Merino Knit Crew,<p>Breathable extra-fine wool knit sweater crafted for year-round layering.</p>,Studio Line,Knitwear,"fashion, knitwear, deal",TRUE,Title,Default Title,FAS-KNT-CHR,shopify,0,deny,115.00,145.00,TRUE,TRUE,active

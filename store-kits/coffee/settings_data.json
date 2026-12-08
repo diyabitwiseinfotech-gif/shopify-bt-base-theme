@@ -1,0 +1,631 @@
+{
+  "current": "Warm",
+  "presets": {
+    "Dawn": {
+      "logo_width": 90,
+      "customer_account_menu": "customer-account-main-menu",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "text": "#121212",
+            "button": "#121212",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#121212",
+            "shadow": "#121212"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F3F3F3",
+            "background_gradient": "",
+            "text": "#121212",
+            "button": "#121212",
+            "button_label": "#F3F3F3",
+            "secondary_button_label": "#121212",
+            "shadow": "#121212"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#242833",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#000000",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#121212"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#121212",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#121212",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#121212"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#334FB4",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#334FB4",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#121212"
+          }
+        }
+      },
+      "type_header_font": "assistant_n4",
+      "heading_scale": 100,
+      "type_body_font": "assistant_n4",
+      "body_scale": 100,
+      "bt_heading_font": "assistant_n6",
+      "bt_body_font": "assistant_n4",
+      "bt_sale_badge_bg": "#e53935",
+      "bt_sale_badge_text": "#ffffff",
+      "bt_new_badge_bg": "#1f7a4c",
+      "bt_new_badge_text": "#ffffff",
+      "bt_soldout_badge_bg": "#333333",
+      "bt_soldout_badge_text": "#ffffff",
+      "bt_container_width": 1200,
+      "bt_header_layout": "logo-left-menu-center",
+      "bt_card_style": "standard",
+      "bt_card_radius": 4,
+      "bt_button_radius": 4,
+      "bt_enable_cart_drawer": true,
+      "bt_enable_atc_popup": true,
+      "bt_free_shipping_enable": true,
+      "bt_free_shipping_threshold": 100,
+      "page_width": 1200,
+      "spacing_sections": 0,
+      "spacing_grid_horizontal": 8,
+      "spacing_grid_vertical": 8,
+      "animations_reveal_on_scroll": true,
+      "animations_hover_elements": "none",
+      "buttons_border_thickness": 1,
+      "buttons_border_opacity": 100,
+      "buttons_radius": 4,
+      "variant_pills_border_thickness": 1,
+      "variant_pills_border_opacity": 55,
+      "variant_pills_radius": 40,
+      "inputs_border_thickness": 1,
+      "inputs_border_opacity": 55,
+      "inputs_radius": 4,
+      "predictive_search_enabled": true,
+      "currency_code_enabled": true,
+      "cart_type": "notification",
+      "cart_color_scheme": "scheme-1"
+    },
+    "Minimal": {
+      "logo_width": 110,
+      "customer_account_menu": "customer-account-main-menu",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "text": "#111111",
+            "button": "#111111",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#111111",
+            "shadow": "#111111"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F7F7F7",
+            "background_gradient": "",
+            "text": "#111111",
+            "button": "#111111",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#111111",
+            "shadow": "#111111"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#1F1F1F",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#111111",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#111111",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#111111",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#EAEAEA",
+            "background_gradient": "",
+            "text": "#111111",
+            "button": "#111111",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#111111",
+            "shadow": "#111111"
+          }
+        }
+      },
+      "type_header_font": "work_sans_n6",
+      "heading_scale": 100,
+      "type_body_font": "work_sans_n4",
+      "body_scale": 100,
+      "bt_heading_font": "work_sans_n6",
+      "bt_body_font": "work_sans_n4",
+      "bt_base_font_size": 15,
+      "bt_heading_weight": "600",
+      "bt_heading_letter_spacing": 0,
+      "bt_accent_color": "#111111",
+      "bt_accent_text_color": "#ffffff",
+      "bt_secondary_color": "#f5f5f5",
+      "bt_border_color": "#e5e5e5",
+      "bt_sale_badge_bg": "#C62828",
+      "bt_sale_badge_text": "#FFFFFF",
+      "bt_new_badge_bg": "#111111",
+      "bt_new_badge_text": "#FFFFFF",
+      "bt_soldout_badge_bg": "#555555",
+      "bt_soldout_badge_text": "#FFFFFF",
+      "bt_container_width": 1250,
+      "bt_section_spacing": 48,
+      "bt_border_radius": 0,
+      "bt_card_style": "minimal",
+      "bt_card_radius": 0,
+      "bt_card_shadow": "none",
+      "bt_button_style": "filled",
+      "bt_button_radius": 0,
+      "bt_header_layout": "logo-left-menu-center",
+      "bt_footer_layout": "4-columns",
+      "bt_footer_tone": "light",
+      "bt_enable_cart_drawer": true,
+      "bt_enable_atc_popup": true,
+      "bt_free_shipping_enable": true,
+      "bt_free_shipping_threshold": 100,
+      "page_width": 1250,
+      "buttons_border_thickness": 1,
+      "buttons_border_opacity": 100,
+      "buttons_radius": 0,
+      "variant_pills_radius": 0,
+      "inputs_radius": 0,
+      "predictive_search_enabled": true,
+      "currency_code_enabled": true,
+      "cart_type": "notification",
+      "cart_color_scheme": "scheme-1"
+    },
+    "Bold": {
+      "logo_width": 110,
+      "customer_account_menu": "customer-account-main-menu",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "text": "#0F172A",
+            "button": "#2563EB",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#0F172A",
+            "shadow": "#0F172A"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F1F5F9",
+            "background_gradient": "",
+            "text": "#0F172A",
+            "button": "#2563EB",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#0F172A",
+            "shadow": "#0F172A"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#0F172A",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#3B82F6",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#1E293B",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#0F172A",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#2563EB",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#2563EB",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#0F172A"
+          }
+        }
+      },
+      "type_header_font": "montserrat_n7",
+      "heading_scale": 105,
+      "type_body_font": "rubik_n4",
+      "body_scale": 100,
+      "bt_heading_font": "montserrat_n7",
+      "bt_body_font": "rubik_n4",
+      "bt_base_font_size": 15,
+      "bt_heading_weight": "700",
+      "bt_heading_letter_spacing": 0,
+      "bt_accent_color": "#2563EB",
+      "bt_accent_text_color": "#FFFFFF",
+      "bt_secondary_color": "#F1F5F9",
+      "bt_border_color": "#CBD5E1",
+      "bt_sale_badge_bg": "#DC2626",
+      "bt_sale_badge_text": "#FFFFFF",
+      "bt_new_badge_bg": "#047857",
+      "bt_new_badge_text": "#FFFFFF",
+      "bt_soldout_badge_bg": "#1E293B",
+      "bt_soldout_badge_text": "#FFFFFF",
+      "bt_container_width": 1300,
+      "bt_section_spacing": 44,
+      "bt_border_radius": 4,
+      "bt_card_style": "bordered",
+      "bt_card_radius": 6,
+      "bt_card_shadow": "sm",
+      "bt_button_style": "filled",
+      "bt_button_radius": 4,
+      "bt_header_layout": "logo-left",
+      "bt_footer_layout": "4-columns",
+      "bt_footer_tone": "dark",
+      "bt_enable_cart_drawer": true,
+      "bt_enable_atc_popup": true,
+      "bt_free_shipping_enable": true,
+      "bt_free_shipping_threshold": 100,
+      "page_width": 1300,
+      "buttons_border_thickness": 1,
+      "buttons_border_opacity": 100,
+      "buttons_radius": 8,
+      "variant_pills_radius": 8,
+      "inputs_radius": 8,
+      "predictive_search_enabled": true,
+      "currency_code_enabled": true,
+      "cart_type": "notification",
+      "cart_color_scheme": "scheme-1"
+    },
+    "Warm": {
+      "logo_width": 110,
+      "customer_account_menu": "customer-account-main-menu",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FAF7F2",
+            "background_gradient": "",
+            "text": "#2C221E",
+            "button": "#8C4A27",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#2C221E",
+            "shadow": "#2C221E"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F2EBE1",
+            "background_gradient": "",
+            "text": "#2C221E",
+            "button": "#8C4A27",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#2C221E",
+            "shadow": "#2C221E"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#3B2B24",
+            "background_gradient": "",
+            "text": "#FAF7F2",
+            "button": "#D49B6A",
+            "button_label": "#2C221E",
+            "secondary_button_label": "#FAF7F2",
+            "shadow": "#1F1612"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#2C221E",
+            "background_gradient": "",
+            "text": "#FAF7F2",
+            "button": "#FAF7F2",
+            "button_label": "#2C221E",
+            "secondary_button_label": "#FAF7F2",
+            "shadow": "#1F1612"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#8C4A27",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#8C4A27",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#2C221E"
+          }
+        }
+      },
+      "type_header_font": "playfair_display_n6",
+      "heading_scale": 105,
+      "type_body_font": "karla_n4",
+      "body_scale": 100,
+      "bt_heading_font": "playfair_display_n6",
+      "bt_body_font": "karla_n4",
+      "bt_base_font_size": 15,
+      "bt_heading_weight": "600",
+      "bt_heading_letter_spacing": 0,
+      "bt_accent_color": "#8C4A27",
+      "bt_accent_text_color": "#FFFFFF",
+      "bt_secondary_color": "#F2EBE1",
+      "bt_border_color": "#DFD3C3",
+      "bt_sale_badge_bg": "#B84A27",
+      "bt_sale_badge_text": "#FFFFFF",
+      "bt_new_badge_bg": "#4D7C0F",
+      "bt_new_badge_text": "#FFFFFF",
+      "bt_soldout_badge_bg": "#4A3F3A",
+      "bt_soldout_badge_text": "#FFFFFF",
+      "bt_container_width": 1200,
+      "bt_section_spacing": 52,
+      "bt_border_radius": 10,
+      "bt_card_style": "bordered",
+      "bt_card_radius": 10,
+      "bt_card_shadow": "sm",
+      "bt_button_style": "outline",
+      "bt_button_radius": 6,
+      "bt_header_layout": "logo-centered",
+      "bt_footer_layout": "3-columns",
+      "bt_footer_tone": "dark",
+      "bt_enable_cart_drawer": true,
+      "bt_enable_atc_popup": true,
+      "bt_free_shipping_enable": true,
+      "bt_free_shipping_threshold": 100,
+      "page_width": 1200,
+      "buttons_border_thickness": 1,
+      "buttons_border_opacity": 100,
+      "buttons_radius": 24,
+      "variant_pills_radius": 24,
+      "inputs_radius": 10,
+      "predictive_search_enabled": true,
+      "currency_code_enabled": true,
+      "cart_type": "notification",
+      "cart_color_scheme": "scheme-1"
+    },
+    "Soft": {
+      "logo_width": 100,
+      "customer_account_menu": "customer-account-main-menu",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFDFB",
+            "background_gradient": "",
+            "text": "#2D2322",
+            "button": "#9B5B53",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#2D2322",
+            "shadow": "#2D2322"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F6ECE8",
+            "background_gradient": "",
+            "text": "#2D2322",
+            "button": "#9B5B53",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#2D2322",
+            "shadow": "#2D2322"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#3B2D2B",
+            "background_gradient": "",
+            "text": "#FFFDFB",
+            "button": "#E4C7C0",
+            "button_label": "#2D2322",
+            "secondary_button_label": "#FFFDFB",
+            "shadow": "#1F1615"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#2D2322",
+            "background_gradient": "",
+            "text": "#FFFDFB",
+            "button": "#FFFDFB",
+            "button_label": "#2D2322",
+            "secondary_button_label": "#FFFDFB",
+            "shadow": "#1F1615"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#9B5B53",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#9B5B53",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#2D2322"
+          }
+        }
+      },
+      "type_header_font": "lora_n6",
+      "heading_scale": 100,
+      "type_body_font": "assistant_n4",
+      "body_scale": 100,
+      "bt_heading_font": "lora_n6",
+      "bt_body_font": "assistant_n4",
+      "bt_base_font_size": 16,
+      "bt_heading_weight": "500",
+      "bt_heading_letter_spacing": 0,
+      "bt_accent_color": "#9B5B53",
+      "bt_accent_text_color": "#FFFFFF",
+      "bt_secondary_color": "#F6ECE8",
+      "bt_border_color": "#EADAD4",
+      "bt_sale_badge_bg": "#C2594E",
+      "bt_sale_badge_text": "#FFFFFF",
+      "bt_new_badge_bg": "#5E7C6B",
+      "bt_new_badge_text": "#FFFFFF",
+      "bt_soldout_badge_bg": "#6B5B59",
+      "bt_soldout_badge_text": "#FFFFFF",
+      "bt_container_width": 1180,
+      "bt_section_spacing": 56,
+      "bt_border_radius": 14,
+      "bt_card_style": "shadow",
+      "bt_card_radius": 16,
+      "bt_card_shadow": "sm",
+      "bt_button_style": "filled",
+      "bt_button_radius": 28,
+      "bt_header_layout": "logo-centered",
+      "bt_footer_layout": "centered",
+      "bt_footer_tone": "light",
+      "bt_enable_cart_drawer": true,
+      "bt_enable_atc_popup": true,
+      "bt_free_shipping_enable": true,
+      "bt_free_shipping_threshold": 80,
+      "page_width": 1180,
+      "buttons_border_thickness": 1,
+      "buttons_border_opacity": 100,
+      "buttons_radius": 28,
+      "variant_pills_radius": 28,
+      "inputs_radius": 14,
+      "predictive_search_enabled": true,
+      "currency_code_enabled": true,
+      "cart_type": "notification",
+      "cart_color_scheme": "scheme-1"
+    },
+    "Bold Dark": {
+      "logo_width": 110,
+      "customer_account_menu": "customer-account-main-menu",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#0B0F19",
+            "background_gradient": "",
+            "text": "#F8FAFC",
+            "button": "#06B6D4",
+            "button_label": "#0B0F19",
+            "secondary_button_label": "#F8FAFC",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#131B2E",
+            "background_gradient": "",
+            "text": "#F8FAFC",
+            "button": "#06B6D4",
+            "button_label": "#0B0F19",
+            "secondary_button_label": "#F8FAFC",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#1E293B",
+            "background_gradient": "",
+            "text": "#F8FAFC",
+            "button": "#38BDF8",
+            "button_label": "#0B0F19",
+            "secondary_button_label": "#F8FAFC",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#05070D",
+            "background_gradient": "",
+            "text": "#F8FAFC",
+            "button": "#06B6D4",
+            "button_label": "#0B0F19",
+            "secondary_button_label": "#F8FAFC",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#06B6D4",
+            "background_gradient": "",
+            "text": "#0B0F19",
+            "button": "#0B0F19",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#0B0F19",
+            "shadow": "#000000"
+          }
+        }
+      },
+      "type_header_font": "montserrat_n7",
+      "heading_scale": 105,
+      "type_body_font": "rubik_n4",
+      "body_scale": 100,
+      "bt_heading_font": "montserrat_n7",
+      "bt_body_font": "rubik_n4",
+      "bt_base_font_size": 15,
+      "bt_heading_weight": "700",
+      "bt_heading_letter_spacing": 1,
+      "bt_accent_color": "#06B6D4",
+      "bt_accent_text_color": "#0B0F19",
+      "bt_secondary_color": "#131B2E",
+      "bt_border_color": "#26324B",
+      "bt_sale_badge_bg": "#F43F5E",
+      "bt_sale_badge_text": "#FFFFFF",
+      "bt_new_badge_bg": "#10B981",
+      "bt_new_badge_text": "#0B0F19",
+      "bt_soldout_badge_bg": "#334155",
+      "bt_soldout_badge_text": "#FFFFFF",
+      "bt_container_width": 1320,
+      "bt_section_spacing": 44,
+      "bt_border_radius": 4,
+      "bt_card_style": "shadow",
+      "bt_card_radius": 6,
+      "bt_card_shadow": "lg",
+      "bt_button_style": "outline",
+      "bt_button_radius": 4,
+      "bt_header_layout": "logo-left-menu-center",
+      "bt_footer_layout": "3-columns",
+      "bt_footer_tone": "dark",
+      "bt_enable_cart_drawer": true,
+      "bt_enable_atc_popup": true,
+      "bt_free_shipping_enable": true,
+      "bt_free_shipping_threshold": 100,
+      "page_width": 1320,
+      "buttons_border_thickness": 1,
+      "buttons_border_opacity": 100,
+      "buttons_radius": 4,
+      "variant_pills_radius": 4,
+      "inputs_radius": 4,
+      "predictive_search_enabled": true,
+      "currency_code_enabled": true,
+      "cart_type": "notification",
+      "cart_color_scheme": "scheme-1"
+    }
+  }
+}
