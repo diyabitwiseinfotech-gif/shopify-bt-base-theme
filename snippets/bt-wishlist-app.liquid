@@ -1,0 +1,57 @@
+{%- comment -%}
+  Shared wishlist grid markup rendered by sections/bt-wishlist.liquid
+  and as a fallback in sections/main-page.liquid when page.handle == 'wishlist'.
+{%- endcomment -%}
+
+{%- liquid
+  assign heading_text = heading | default: page.title | default: 'My Wishlist'
+  assign empty_msg = empty_text | default: 'Your wishlist is currently empty.'
+  assign continue_btn = continue_label | default: 'Browse products'
+  assign clear_btn = clear_label | default: 'Clear wishlist'
+  assign cols_desktop = columns_desktop | default: 4
+  assign cols_mobile = columns_mobile | default: '2'
+-%}
+
+<bt-wishlist-page
+  class="bt-wishlist"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-card-style="{{ settings.bt_card_style | default: 'standard' }}"
+>
+  <div class="bt-section-header bt-wishlist__header">
+    <div>
+      <h1 class="bt-section-title">{{ heading_text | escape }}</h1>
+      <p class="bt-section-subtitle" data-bt-wishlist-page-count>0 items</p>
+    </div>
+
+    <button
+      type="button"
+      class="bt-btn bt-btn--small"
+      data-bt-wishlist-clear
+      hidden
+    >
+      {{ clear_btn | escape }}
+    </button>
+  </div>
+
+  {%- if page.content != blank -%}
+    <div class="bt-wishlist__intro rte">{{ page.content }}</div>
+  {%- endif -%}
+
+  <div class="bt-wishlist__loading" data-bt-wishlist-loading hidden>
+    Loading saved items...
+  </div>
+
+  <div
+    class="bt-grid"
+    style="--bt-cols-desktop: {{ cols_desktop }}; --bt-cols-mobile: {{ cols_mobile }};"
+    data-bt-wishlist-grid
+    hidden
+  ></div>
+
+  <div class="bt-wishlist__empty" data-bt-wishlist-empty hidden>
+    <p>{{ empty_msg | escape }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="bt-btn">
+      {{ continue_btn | escape }}
+    </a>
+  </div>
+</bt-wishlist-page>

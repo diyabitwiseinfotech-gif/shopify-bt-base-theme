@@ -1,48 +1,13 @@
 <div class="bt-wishlist-section" id="bt-section-{{ section.id }}">
   <div class="bt-container">
-    <bt-wishlist-page
-      class="bt-wishlist"
-      data-money-format="{{ shop.money_format | escape }}"
-      data-card-style="{{ settings.bt_card_style | default: 'standard' }}"
-    >
-      <div class="bt-section-header bt-wishlist__header">
-        <div>
-          <h1 class="bt-section-title">{{ section.settings.heading | default: page.title | escape }}</h1>
-          <p class="bt-section-subtitle" data-bt-wishlist-page-count>0 items</p>
-        </div>
-
-        <button
-          type="button"
-          class="bt-btn bt-btn--small"
-          data-bt-wishlist-clear
-          hidden
-        >
-          {{ section.settings.clear_label | default: 'Clear wishlist' | escape }}
-        </button>
-      </div>
-
-      {%- if page.content != blank -%}
-        <div class="bt-wishlist__intro rte">{{ page.content }}</div>
-      {%- endif -%}
-
-      <div class="bt-wishlist__loading" data-bt-wishlist-loading hidden>
-        Loading saved items...
-      </div>
-
-      <div
-        class="bt-grid"
-        style="--bt-cols-desktop: {{ section.settings.columns_desktop }}; --bt-cols-mobile: {{ section.settings.columns_mobile }};"
-        data-bt-wishlist-grid
-        hidden
-      ></div>
-
-      <div class="bt-wishlist__empty" data-bt-wishlist-empty hidden>
-        <p>{{ section.settings.empty_text | default: 'Your wishlist is currently empty.' | escape }}</p>
-        <a href="{{ routes.all_products_collection_url }}" class="bt-btn">
-          {{ section.settings.continue_label | default: 'Browse products' | escape }}
-        </a>
-      </div>
-    </bt-wishlist-page>
+    {%- render 'bt-wishlist-app',
+      heading: section.settings.heading,
+      empty_text: section.settings.empty_text,
+      continue_label: section.settings.continue_label,
+      clear_label: section.settings.clear_label,
+      columns_desktop: section.settings.columns_desktop,
+      columns_mobile: section.settings.columns_mobile
+    -%}
   </div>
 </div>
 
