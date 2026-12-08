@@ -1,9 +1,19 @@
 Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Status
-car-vacuum,Car Vacuum Cleaner,<p>Powerful portable car vacuum.</p>,Demo,Automobiles,"car, new",TRUE,Title,Default Title,AUTO-001,shopify,25,deny,49.00,,TRUE,TRUE,active
-dash-camera,HD Dash Camera,<p>1080p dash camera with night vision.</p>,Demo,Automobiles,car,TRUE,Title,Default Title,AUTO-002,shopify,15,deny,79.00,99.00,TRUE,TRUE,active
-tyre-inflator,Digital Tyre Inflator,<p>Fast and accurate tyre inflator.</p>,Demo,Automobiles,car,TRUE,Title,Default Title,AUTO-003,shopify,0,deny,39.00,,TRUE,TRUE,active
-phone-holder,Magnetic Phone Holder,<p>Strong magnetic holder for the dashboard.</p>,Demo,Automobiles,car,TRUE,Title,Default Title,AUTO-004,shopify,40,deny,19.00,29.00,TRUE,TRUE,active
-face-serum,Vitamin C Face Serum,<p>Brightening serum for daily use.</p>,Demo,Beauty,"beauty, new",TRUE,Title,Default Title,BEAU-001,shopify,30,deny,29.00,39.00,TRUE,TRUE,active
-hair-oil,Argan Hair Oil,<p>Nourishing hair oil.</p>,Demo,Beauty,beauty,TRUE,Title,Default Title,BEAU-002,shopify,20,deny,21.00,,TRUE,TRUE,active
-lip-balm,Moisturizing Lip Balm,<p>Soft and smooth lips all day.</p>,Demo,Beauty,beauty,TRUE,Title,Default Title,BEAU-003,shopify,50,deny,9.00,,TRUE,TRUE,active
-night-cream,Night Repair Cream,<p>Overnight repair cream.</p>,Demo,Beauty,beauty,TRUE,Title,Default Title,BEAU-004,shopify,12,deny,55.00,75.00,TRUE,TRUE,active
+car-vacuum,Car Vacuum Cleaner,<p>Powerful portable car vacuum for quick interior cleanups.</p>,Demo,Automobiles,"car, new",TRUE,Title,Default Title,AUTO-001,shopify,25,deny,49.00,,TRUE,TRUE,active
+dash-camera,HD Dash Camera,<p>1080p dash camera with wide-angle lens and night vision.</p>,Demo,Automobiles,"car, deal",TRUE,Title,Default Title,AUTO-002,shopify,15,deny,79.00,99.00,TRUE,TRUE,active
+tyre-inflator,Digital Tyre Inflator,<p>Compact digital tyre inflator with auto shut-off.</p>,Demo,Automobiles,car,TRUE,Title,Default Title,AUTO-003,shopify,0,deny,39.00,,TRUE,TRUE,active
+phone-holder,Magnetic Phone Holder,<p>Strong magnetic dashboard mount with 360-degree rotation.</p>,Demo,Automobiles,"car, deal",TRUE,Color,Black,AUTO-004-BLK,shopify,40,deny,19.00,29.00,TRUE,TRUE,active
+phone-holder,,,,,,,Color,Silver,AUTO-004-SLV,shopify,25,deny,19.00,29.00,TRUE,TRUE,active
+face-serum,Vitamin C Face Serum,<p>Brightening antioxidant serum for daily skincare routines.</p>,Demo,Beauty,"beauty, new, deal",TRUE,Size,30ml,BEAU-001-30,shopify,30,deny,29.00,39.00,TRUE,TRUE,active
+face-serum,,,,,,,Size,50ml,BEAU-001-50,shopify,18,deny,42.00,54.00,TRUE,TRUE,active
+hair-oil,Argan Hair Oil,<p>Lightweight nourishing hair oil for smooth shine.</p>,Demo,Beauty,beauty,TRUE,Title,Default Title,BEAU-002,shopify,20,deny,21.00,,TRUE,TRUE,active
+lip-balm,Moisturizing Lip Balm,<p>Hydrating daily lip balm with natural plant waxes.</p>,Demo,Beauty,"beauty, new",TRUE,Color,Clear,BEAU-003-CLR,shopify,50,deny,9.00,,TRUE,TRUE,active
+lip-balm,,,,,,,Color,Rose,BEAU-003-ROS,shopify,35,deny,9.00,,TRUE,TRUE,active
+night-cream,Night Repair Cream,<p>Rich overnight moisturizing cream for smoother skin.</p>,Demo,Beauty,"beauty, deal",TRUE,Title,Default Title,BEAU-004,shopify,12,deny,55.00,75.00,TRUE,TRUE,active
+wireless-gamepad,Wireless Pro Gamepad,<p>Low-latency wireless controller compatible with PC and console.</p>,Demo,Games,"games, new, deal",TRUE,Color,Black,GAME-001-BLK,shopify,22,deny,59.00,79.00,TRUE,TRUE,active
+wireless-gamepad,,,,,,,Color,White,GAME-001-WHT,shopify,14,deny,59.00,79.00,TRUE,TRUE,active
+gaming-mousepad,Desk Gaming Mousepad,<p>Micro-woven cloth surface with stitched anti-fray edges.</p>,Demo,Games,"games, new",TRUE,Size,Medium,GAME-002-M,shopify,30,deny,19.00,,TRUE,TRUE,active
+gaming-mousepad,,,,,,,Size,Large,GAME-002-L,shopify,25,deny,24.00,,TRUE,TRUE,active
+gaming-mousepad,,,,,,,Size,XL,GAME-002-XL,shopify,15,deny,32.00,,TRUE,TRUE,active
+mechanical-keycaps,PBT Keycap Set,<p>Double-shot PBT keycaps for mechanical keyboards.</p>,Demo,Games,games,TRUE,Title,Default Title,GAME-003,shopify,18,deny,35.00,,TRUE,TRUE,active
+headset-stand,Aluminum Headset Stand,<p>Weighted desk stand for over-ear gaming headsets.</p>,Demo,Games,"games, deal",TRUE,Title,Default Title,GAME-004,shopify,28,deny,25.00,35.00,TRUE,TRUE,active
