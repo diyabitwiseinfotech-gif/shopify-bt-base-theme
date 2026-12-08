@@ -1097,6 +1097,7 @@ bt-swiper .swiper-slide *::after {
     }
 }
 
+div.bt-hero__overlay:empty,
 .bt-hero__overlay {
     display: block;
     position: absolute;
@@ -1273,6 +1274,7 @@ bt-swiper .swiper-slide *::after {
     transform: scale(1.06);
 }
 
+div.bt-banner-card__overlay:empty,
 .bt-banner-card__overlay {
     display: block;
     position: absolute;
@@ -1526,6 +1528,7 @@ bt-swiper .swiper-slide *::after {
     }
 }
 
+div.bt-promo__overlay:empty,
 .bt-promo__overlay {
     display: block;
     position: absolute;
@@ -3278,6 +3281,7 @@ html[data-bt-button-style='underline'] .button:not(.button--tertiary):not([disab
     color: rgb(var(--color-foreground));
 }
 
+.bt-hero--style-split div.bt-hero__overlay:empty,
 .bt-hero--style-split .bt-hero__overlay {
     display: none;
 }
@@ -3828,6 +3832,7 @@ html[data-bt-button-style='underline'] .button:not(.button--tertiary):not([disab
     inset: 0;
 }
 
+.bt-release-countdown--overlay div.bt-release-countdown__scrim:empty,
 .bt-release-countdown--overlay .bt-release-countdown__scrim {
     display: block;
     position: absolute;
