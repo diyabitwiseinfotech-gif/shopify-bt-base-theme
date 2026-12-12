@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": { "type": "text", "settings": { "text": "{{ product.vendor }}", "text_style": "uppercase" } },
+        "title": { "type": "title", "settings": {} },
+        "price": { "type": "price", "settings": {} },
+        "bt_sub": {
+          "type": "bt_subscription_builder",
+          "settings": {
+            "heading": "Purchase Frequency",
+            "roast_level": 3,
+            "tasting_notes": "Bergamot, Cocoa Nibs, Caramel",
+            "cadence_1": "Subscribe — Weekly",
+            "discount_label_1": "Save 10%",
+            "cadence_2": "Subscribe — Bi-Weekly",
+            "discount_label": "Fresh Roast",
+            "cadence_3": "Subscribe — Monthly",
+            "discount_label_2": "Auto-Ship"
+          }
+        },
+        "variant_picker": { "type": "variant_picker", "settings": { "picker_type": "button", "swatch_shape": "none" } },
+        "quantity_selector": { "type": "quantity_selector", "settings": {} },
+        "buy_buttons": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": true, "show_gift_card_recipient": false } },
+        "description": { "type": "description", "settings": {} }
+      },
+      "block_order": ["vendor", "title", "price", "bt_sub", "variant_picker", "quantity_selector", "buy_buttons", "description"],
+      "settings": {
+        "bt_product_layout": "roastery",
+        "bt_roastery_brew_ratio": "1:16 Filter",
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "bt_enable_sticky_atc": true,
+        "bt_enable_tabs": true
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": { "heading": "Pair with brew gear", "bt_card_style": "bag-label", "columns_desktop": 4 }
+    }
+  },
+  "order": ["main", "related-products"]
+}

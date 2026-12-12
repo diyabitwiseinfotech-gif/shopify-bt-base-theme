@@ -1,3 +1,18 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 2 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-product-card.css', blocking: bt_above_fold -%}
+{%- render 'bt-stylesheet', asset: 'bt-collection.css', blocking: bt_above_fold -%}
+{%- assign bt_col_layout = section.settings.bt_collection_layout | default: 'standard' -%}
+{%- case bt_col_layout -%}
+  {%- when 'roast-shelf' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-collection-roast.css', blocking: false -%}
+  {%- when 'arcade-rows' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-collection-arcade.css', blocking: false -%}
+  {%- when 'parts-catalog' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-collection-parts.css', blocking: false -%}
+  {%- when 'editorial-rail' or 'lookbook-feed' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-collection-lookbook.css', blocking: false -%}
+{%- endcase -%}
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
@@ -40,8 +55,10 @@
 <collection-component
   view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
   data-collection-id="{{ collection.id }}"
+  class="bt-collection-layout--{{ bt_col_layout }}"
 >
   <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+    {%- render 'bt-collection-quick-pills', section: section, collection: collection -%}
     {%- paginate collection.products by section.settings.products_per_page -%}
       {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
       {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
@@ -131,6 +148,26 @@
           {%- if collection.products.size == 0 -%}
             <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
               <div class="loading-overlay gradient"></div>
+
+              {%- if bt_col_layout == 'roast-shelf' -%}
+                <div class="bt-collection-roast-legend">
+                  <strong>Roast Profile Scale</strong>
+                  <div class="bt-collection-roast-legend__pills">
+                    <span class="bt-collection-roast-legend__pill">1–2 Light Filter</span>
+                    <span class="bt-collection-roast-legend__pill">3 Balanced Medium</span>
+                    <span class="bt-collection-roast-legend__pill">4–5 Rich Espresso</span>
+                  </div>
+                </div>
+              {%- elsif bt_col_layout == 'editorial-rail' and section.settings.bt_callout_text != blank -%}
+                <div class="bt-collection-editorial-callout">
+                  <p style="margin:0;">{{ section.settings.bt_callout_text | escape }}</p>
+                  {%- if section.settings.bt_callout_link != blank -%}
+                    <a href="{{ section.settings.bt_callout_link }}" class="bt-btn bt-btn--small">
+                      {{ section.settings.bt_callout_label | default: 'Explore' | escape }}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
               <div class="title-wrapper center">
                 <h2 class="title title--primary">
                   {{ 'sections.collection_template.empty' | t -}}
@@ -147,6 +184,26 @@
               class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
             >
               <div class="loading-overlay gradient"></div>
+
+              {%- if bt_col_layout == 'roast-shelf' -%}
+                <div class="bt-collection-roast-legend">
+                  <strong>Roast Profile Scale</strong>
+                  <div class="bt-collection-roast-legend__pills">
+                    <span class="bt-collection-roast-legend__pill">1–2 Light Filter</span>
+                    <span class="bt-collection-roast-legend__pill">3 Balanced Medium</span>
+                    <span class="bt-collection-roast-legend__pill">4–5 Rich Espresso</span>
+                  </div>
+                </div>
+              {%- elsif bt_col_layout == 'editorial-rail' and section.settings.bt_callout_text != blank -%}
+                <div class="bt-collection-editorial-callout">
+                  <p style="margin:0;">{{ section.settings.bt_callout_text | escape }}</p>
+                  {%- if section.settings.bt_callout_link != blank -%}
+                    <a href="{{ section.settings.bt_callout_link }}" class="bt-btn bt-btn--small">
+                      {{ section.settings.bt_callout_label | default: 'Explore' | escape }}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
 
               {%- if section.settings.bt_show_view_toggle -%}
                 <div class="bt-collection-toolbar">
@@ -461,6 +518,37 @@
       "default": "left"
     },
     {
+      "type": "select",
+      "id": "bt_collection_layout",
+      "label": "Collection structure",
+      "options": [
+        { "value": "standard", "label": "Standard grid" },
+        { "value": "roast-shelf", "label": "Roast shelf & tasting legend" },
+        { "value": "editorial-rail", "label": "Editorial rail + routine callout" },
+        { "value": "arcade-rows", "label": "Arcade chip bar & compact rows" },
+        { "value": "parts-catalog", "label": "Technical parts spec catalog" },
+        { "value": "lookbook-feed", "label": "2-column oversized lookbook feed" }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "text",
+      "id": "bt_callout_text",
+      "label": "Editorial callout banner text (Editorial rail mode)",
+      "default": "Not sure where to start? Build a 3-step AM/PM botanical routine."
+    },
+    {
+      "type": "text",
+      "id": "bt_callout_label",
+      "label": "Editorial callout button label",
+      "default": "View routines"
+    },
+    {
+      "type": "url",
+      "id": "bt_callout_link",
+      "label": "Editorial callout link"
+    },
+    {
       "type": "checkbox",
       "id": "bt_show_view_toggle",
       "label": "Show grid/list & column toggle",
@@ -495,7 +583,13 @@
         { "value": "standard", "label": "Standard" },
         { "value": "bordered", "label": "Bordered" },
         { "value": "shadow", "label": "Shadow" },
-        { "value": "minimal", "label": "Minimal" }
+        { "value": "minimal", "label": "Minimal" },
+        { "value": "overlay", "label": "Overlay on hover" },
+        { "value": "bag-label", "label": "Bag label & roast scale" },
+        { "value": "editorial-swatch", "label": "Editorial portrait with swatches" },
+        { "value": "hud-stat", "label": "HUD telemetry stat card" },
+        { "value": "spec-sheet", "label": "Technical spec-sheet card" },
+        { "value": "lookbook-hover", "label": "Lookbook hover swap & quick size" }
       ],
       "default": "default"
     },
@@ -504,6 +598,18 @@
       "id": "bt_show_type",
       "label": "Show product type",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_show_quick_pills",
+      "label": "Show quick collection filter pills",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bt_quick_pills_list",
+      "label": "Quick filter pills (Label|/url, ...)",
+      "default": "All Products|/collections/all, New Arrivals|/collections/new-arrivals, Best Sellers|/collections/best-sellers, Sale|/collections/hot-deals"
     },
     {
       "type": "header",

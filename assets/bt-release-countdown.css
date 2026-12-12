@@ -1,0 +1,104 @@
+/* Niche Section: BT Release Countdown */
+.bt-release-countdown__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--bt-border-radius, 4px);
+    box-shadow: var(--bt-card-shadow, none);
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+}
+
+.bt-release-countdown--split .bt-release-countdown__card {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.bt-release-countdown__media {
+    position: relative;
+    min-height: 26rem;
+    overflow: hidden;
+}
+
+.bt-release-countdown--split .bt-release-countdown__media {
+    aspect-ratio: 16 / 10;
+}
+
+@media screen and (min-width: 750px) {
+    .bt-release-countdown--split .bt-release-countdown__card {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .bt-release-countdown--split .bt-release-countdown__media {
+        aspect-ratio: auto;
+        min-height: 36rem;
+    }
+}
+
+.bt-release-countdown__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bt-release-countdown--split .bt-release-countdown__scrim {
+    display: none;
+}
+
+.bt-release-countdown__content {
+    position: relative;
+    z-index: 2;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+.bt-release-countdown--overlay .bt-release-countdown__media {
+    position: absolute;
+    inset: 0;
+}
+
+.bt-release-countdown--overlay div.bt-release-countdown__scrim:empty,
+.bt-release-countdown--overlay .bt-release-countdown__scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, var(--bt-release-overlay, 0.45));
+}
+
+.bt-release-countdown--overlay .bt-release-countdown__content {
+    min-height: 36rem;
+    color: #ffffff;
+    max-width: 64rem;
+}
+
+.bt-release-countdown__eyebrow {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.bt-release-countdown__title {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(2.4rem, 3.5vw, 3.6rem);
+    line-height: 1.15;
+}
+
+.bt-release-countdown__desc {
+    margin: 0;
+    opacity: 0.9;
+    line-height: 1.55;
+}
+
+
+html[data-bt-shadow-style='hard'] .bt-release-countdown__card {
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, currentColor);
+    box-shadow: var(--bt-shadow-md);
+}

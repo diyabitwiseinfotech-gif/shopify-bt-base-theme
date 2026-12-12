@@ -1,0 +1,28 @@
+/* Image Parallax (Module 5, desktop >= 990px by default) */
+@media screen and (min-width: 990px) {
+  html.bt-motion-ready:not([data-bt-motion='off']) [data-bt-parallax] > img,
+  html.bt-motion-ready:not([data-bt-motion='off']) [data-bt-parallax] > svg {
+    transform: translate3d(0, var(--bt-parallax-y, 0px), 0) scale(1.12);
+    will-change: transform;
+  }
+
+  html.bt-motion-ready:not([data-bt-motion='off']) .bt-hero--zoom .bt-hero__slide:hover [data-bt-parallax] > img,
+  html.bt-motion-ready:not([data-bt-motion='off']) .bt-banner-grid--zoom .bt-banner-card:hover [data-bt-parallax] > img,
+  html.bt-motion-ready:not([data-bt-motion='off']) .bt-promo--zoom:hover [data-bt-parallax] > img {
+    transform: translate3d(0, var(--bt-parallax-y, 0px), 0) scale(1.16);
+  }
+}
+
+html.bt-motion-ready[data-bt-parallax-mobile='true']:not([data-bt-motion='off']) [data-bt-parallax] > img,
+html.bt-motion-ready[data-bt-parallax-mobile='true']:not([data-bt-motion='off']) [data-bt-parallax] > svg {
+  transform: translate3d(0, var(--bt-parallax-y, 0px), 0) scale(1.12);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.bt-motion-ready [data-bt-parallax] > img,
+  html.bt-motion-ready [data-bt-parallax] > svg {
+    transform: none !important;
+    will-change: auto !important;
+  }
+}

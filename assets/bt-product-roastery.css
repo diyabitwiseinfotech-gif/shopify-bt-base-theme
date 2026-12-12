@@ -1,0 +1,127 @@
+/* Product Page Layout: Coffee Roastery + Subscription Builder */
+.bt-product-layout--roastery .product__media-wrapper {
+  position: relative;
+}
+
+.bt-product-layout--roastery .product__media-wrapper .product__media {
+  border-radius: var(--bt-border-radius, 10px);
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+}
+
+.bt-roastery-gallery-pill {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 1.6rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  background: rgb(var(--color-background));
+  color: var(--bt-accent-color, #8C4A27);
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--bt-card-shadow, 0 4px 12px rgba(0, 0, 0, 0.08));
+}
+
+.bt-sub-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-block: 1.6rem;
+}
+
+.bt-sub-builder__roast {
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--bt-border-radius, 10px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  border: 1px dashed var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.bt-sub-builder__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bt-sub-builder__label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.bt-roast-dots {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.bt-roast-dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--bt-accent-color, #8C4A27);
+}
+
+.bt-roast-dot.is-filled {
+  background: var(--bt-accent-color, #8C4A27);
+}
+
+.bt-sub-builder__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bt-sub-builder__note {
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  background: rgb(var(--color-background));
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+}
+
+.bt-sub-builder__cadence {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.bt-sub-option {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.2rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  border-radius: var(--bt-border-radius, 10px);
+  cursor: pointer;
+  font-size: 1.35rem;
+}
+
+.bt-sub-option.is-selected {
+  border-color: var(--bt-accent-color, #8C4A27);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+}
+
+.bt-sub-option__tag {
+  margin-left: auto;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  background: rgba(var(--color-foreground), 0.08);
+}
+
+.bt-sub-option__tag--accent {
+  background: var(--bt-accent-color, #8C4A27);
+  color: var(--bt-accent-text-color, #ffffff);
+}

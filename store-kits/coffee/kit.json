@@ -1,0 +1,24 @@
+{
+  "name": "coffee",
+  "defaultStyle": "warm",
+  "defaultMotion": "playful",
+  "structure": {
+    "bt_card_style": "bag-label",
+    "bt_cart_style": "sub-roast-drawer",
+    "bt_header_layout": "logo-centered",
+    "bt_footer_layout": "3-columns",
+    "bt_footer_tone": "dark",
+    "bt_free_shipping_threshold": 65,
+    "bt_free_shipping_text": "Spend [amount] more for free roastery shipping",
+    "bt_free_shipping_unlocked_text": "You unlocked free roasted-to-order shipping!",
+    "bt_kit_menu_handle": "coffee-menu",
+    "bt_kit_fallback_links": "Coffee|/collections/single-origin :: Single Origin|/collections/single-origin; Espresso Blends|/collections/espresso; Decaf|/collections/decaf\nEquipment|/collections/equipment\nBrew Guides|/blogs/news\nOur Roastery|/pages/about\nFAQ|/pages/faq"
+  },
+  "templates": [
+    "index.json",
+    "collection.json",
+    "product.json",
+    "blog.json",
+    "article.json"
+  ]
+}

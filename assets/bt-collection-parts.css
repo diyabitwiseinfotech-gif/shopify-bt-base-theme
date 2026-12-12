@@ -1,0 +1,38 @@
+/* Collection Layout: Technical Parts Catalog (Wide Spec Rows) */
+.bt-collection-layout--parts-catalog .bt-collection-grid--list .bt-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1.4rem;
+}
+
+.bt-collection-layout--parts-catalog .bt-collection-grid--list .bt-card__sku-row {
+  grid-column: 1 / -1;
+}
+
+.bt-collection-layout--parts-catalog .bt-collection-grid--list .bt-card__info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.8rem 2rem;
+}
+
+.bt-collection-layout--parts-catalog .bt-collection-grid--list .bt-card__spec-table {
+  grid-column: 1;
+}
+
+.bt-collection-layout--parts-catalog .bt-collection-grid--list .bt-card__spec-buy {
+  grid-column: 2;
+  min-width: 22rem;
+}
+
+@media screen and (max-width: 749px) {
+  .bt-collection-layout--parts-catalog .bt-collection-grid--list .bt-card,
+  .bt-collection-layout--parts-catalog .bt-collection-grid--list .bt-card__info {
+    grid-template-columns: 1fr;
+  }
+  .bt-collection-layout--parts-catalog .bt-collection-grid--list .bt-card__spec-buy {
+    grid-column: 1;
+  }
+}

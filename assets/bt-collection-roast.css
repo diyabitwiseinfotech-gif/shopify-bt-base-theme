@@ -1,0 +1,35 @@
+/* Collection Layout: Roastery Shelf + Roast Legend Bar */
+.bt-collection-layout--roast-shelf .bt-collection-roast-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.2rem 1.6rem;
+  margin-bottom: 2rem;
+  border: 1px dashed var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+  border-radius: var(--bt-border-radius, 10px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  font-size: 1.25rem;
+}
+
+.bt-collection-roast-legend__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.bt-collection-roast-legend__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(var(--color-background));
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+  font-size: 1.15rem;
+}
+
+.bt-collection-layout--roast-shelf .bt-collection-grid {
+  gap: 2.4rem;
+}

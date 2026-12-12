@@ -1,3 +1,6 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-404.css', blocking: bt_above_fold -%}
 <div class="bt-404 bt-container bt-container--narrow center">
   <p class="bt-404__code">{{ 'templates.404.subtext' | t }}</p>
   <h1 class="bt-404__title">

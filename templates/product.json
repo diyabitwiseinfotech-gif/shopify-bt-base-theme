@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
@@ -27,13 +18,14 @@
           "type": "price",
           "settings": {}
         },
-        "bt_countdown": {
-          "type": "bt_countdown",
+        "bt_social_proof": {
+          "type": "bt_social_proof",
           "settings": {
-            "heading": "Limited time offer ends in:",
-            "end_date": "2027-12-31 23:59",
-            "only_on_sale": true,
-            "expired_text": "Offer ended"
+            "show_rating": true,
+            "rating_value": "4.9",
+            "review_count": 128,
+            "show_stock": true,
+            "in_stock_label": "In stock · Ships in 24h"
           }
         },
         "variant_picker": {
@@ -41,14 +33,6 @@
           "settings": {
             "picker_type": "button",
             "swatch_shape": "circle"
-          }
-        },
-        "bt_size_chart": {
-          "type": "bt_size_chart",
-          "settings": {
-            "link_label": "Size chart",
-            "heading": "Size Guide",
-            "content": "<p>Use standard measurements to select your preferred fit. Contact support if you need sizing assistance.</p>"
           }
         },
         "quantity_selector": {
@@ -62,6 +46,29 @@
             "show_gift_card_recipient": true
           }
         },
+        "bt_trust_badges": {
+          "type": "bt_trust_badges",
+          "settings": {
+            "item_1": "Free Express Shipping",
+            "item_2": "30-Day Returns",
+            "item_3": "Secure Checkout"
+          }
+        },
+        "bt_routine": {
+          "type": "bt_routine_builder",
+          "settings": {
+            "heading": "Complete Your 3-Step Routine",
+            "key_ingredients": "Ceramides, Squalane, Niacinamide",
+            "step_1_label": "Step 1 · Cleanse",
+            "step_2_label": "Step 2 · Treat",
+            "step_3_label": "Step 3 · Seal",
+            "button_label": "Add selected routine steps"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
         "share": {
           "type": "share",
           "settings": {
@@ -73,20 +80,23 @@
         "vendor",
         "title",
         "price",
-        "bt_countdown",
+        "bt_social_proof",
         "variant_picker",
-        "bt_size_chart",
         "quantity_selector",
         "buy_buttons",
+        "bt_trust_badges",
+        "bt_routine",
+        "description",
         "share"
       ],
       "settings": {
-        "enable_sticky_info": false,
+        "bt_product_layout": "sticky-routine",
+        "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "media_size": "medium",
+        "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
-        "gallery_layout": "thumbnail_slider",
+        "gallery_layout": "columns",
         "mobile_thumbnails": "show",
         "media_position": "left",
         "image_zoom": "hover",
@@ -96,32 +106,25 @@
         "padding_bottom": 24,
         "bt_enable_sticky_atc": true,
         "bt_enable_tabs": true,
-        "bt_tab_description_label": "Description",
-        "bt_tab_shipping_label": "Shipping & Returns",
-        "bt_tab_shipping_content": "<p>Orders typically process within 1–2 business days. Standard and express delivery options are available at checkout.</p>",
-        "bt_tab_reviews_label": "Reviews",
-        "bt_tab_reviews_content": "<p>Customer reviews will appear here once a reviews app or section is connected.</p>"
-      }
-    },
-    "disclosures": {
-      "type": "disclosures",
-      "settings": {
-        "padding_top": 36,
-        "padding_bottom": 0
+        "bt_tab_description_label": "Specifications & Details",
+        "bt_tab_shipping_label": "Shipping & Warranty",
+        "bt_tab_shipping_content": "<p>Tracked dispatch within 1–2 business days with hassle-free 30-day returns.</p>",
+        "bt_tab_reviews_label": "Customer Reviews",
+        "bt_tab_reviews_content": "<p>Verified customer reviews will appear here once a reviews integration is connected.</p>"
       }
     },
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "You may also like",
+        "heading": "You May Also Like",
         "heading_size": "h2",
-        "products_to_show": 8,
-        "bt_use_carousel": true,
-        "bt_card_style": "default",
+        "products_to_show": 4,
+        "bt_use_carousel": false,
+        "bt_card_style": "editorial-swatch",
         "columns_desktop": 4,
         "columns_mobile": "2",
         "color_scheme": "scheme-1",
-        "image_ratio": "square",
+        "image_ratio": "portrait",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
@@ -133,7 +136,6 @@
   },
   "order": [
     "main",
-    "disclosures",
     "related-products"
   ]
 }

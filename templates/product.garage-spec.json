@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "sku": { "type": "sku", "settings": { "text_style": "uppercase" } },
+        "title": { "type": "title", "settings": {} },
+        "price": { "type": "price", "settings": {} },
+        "bt_fitment": { "type": "bt_fitment_badge", "settings": {} },
+        "variant_picker": { "type": "variant_picker", "settings": { "picker_type": "button", "swatch_shape": "none" } },
+        "quantity_selector": { "type": "quantity_selector", "settings": {} },
+        "buy_buttons": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": false, "show_gift_card_recipient": false } },
+        "description": { "type": "description", "settings": {} }
+      },
+      "block_order": ["sku", "title", "price", "bt_fitment", "variant_picker", "quantity_selector", "buy_buttons", "description"],
+      "settings": {
+        "bt_product_layout": "garage-spec",
+        "enable_sticky_info": false,
+        "color_scheme": "scheme-1",
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "stacked",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "hover",
+        "bt_enable_sticky_atc": true,
+        "bt_enable_tabs": true,
+        "bt_tab_description_label": "Fitment Matrix & Specs",
+        "bt_tab_shipping_label": "Warehouse & Core Returns",
+        "bt_tab_reviews_label": "12-Month Warranty & Installs"
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": { "heading": "Compatible parts", "bt_card_style": "spec-sheet", "columns_desktop": 4 }
+    }
+  },
+  "order": ["main", "related-products"]
+}

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Games HUD Platform Specs & Telemetry Block.
+  Params: block, product
+{%- endcomment -%}
+{%- assign specs_raw = product.metafields.custom.platform_specs.value | default: block.settings.specs_list | default: 'Polling: 1000Hz Ultra-Low Latency|Connection: 2.4GHz + USB-C|Compatibility: PC / Console|Warranty: 2-Year Pro Swap' -%}
+{%- assign spec_rows = specs_raw | split: '|' -%}
+
+<div class="bt-hud-specs" {{ block.shopify_attributes }}>
+  <div class="bt-hud-specs__head">
+    <span>{{ block.settings.heading | default: 'Hardware Telemetry & Specs' | escape }}</span>
+    <span class="bt-hud-specs__badge">{{ product.vendor | default: 'PRO GEAR' | escape }}</span>
+  </div>
+  <dl class="bt-hud-specs__grid">
+    {%- for row in spec_rows limit: 6 -%}
+      {%- assign kv = row | split: ':' -%}
+      <div class="bt-hud-specs__cell">
+        <dt>{{ kv[0] | strip | escape }}</dt>
+        <dd>{{ kv[1] | default: 'Verified' | strip | escape }}</dd>
+      </div>
+    {%- endfor -%}
+  </dl>
+</div>

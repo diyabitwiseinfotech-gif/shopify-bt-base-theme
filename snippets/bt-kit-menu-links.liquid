@@ -1,0 +1,252 @@
+{%- comment -%}
+  Resolves and renders kit/page-specific fallback header links when a dedicated Shopify linklist menu has not been created yet.
+  Params: links_spec (newline-separated Label|/url or Parent|/url :: Child|/url; Child|/url), mode ('desktop'|'drawer'|'submenu_mega'|'submenu_dropdown'|'submenu_drawer'), section
+{%- endcomment -%}
+{%- assign raw_lines = links_spec | newline_to_br | split: '<br />' -%}
+
+{%- if mode == 'submenu_mega' or mode == 'submenu_dropdown' or mode == 'submenu_drawer' -%}
+  {%- for raw_line in raw_lines -%}
+    {%- assign clean_line = raw_line | strip -%}
+    {%- if clean_line != blank -%}
+      {%- assign top_and_kids = clean_line | split: '::' -%}
+      {%- assign parent_parts = top_and_kids[0] | split: '|' -%}
+      {%- assign p_title = parent_parts[0] | strip -%}
+      {%- assign p_raw_url = parent_parts[1] | default: '/collections/all' | strip -%}
+      {%- liquid
+        assign p_url = p_raw_url
+        if p_raw_url contains '/collections/'
+          assign c_handle = p_raw_url | split: '/collections/' | last | split: '?' | first | strip
+          if c_handle != 'all' and collections[c_handle] == blank
+            assign p_url = routes.all_products_collection_url
+          endif
+        elsif p_raw_url contains '/pages/'
+          assign pg_handle = p_raw_url | split: '/pages/' | last | split: '?' | first | strip
+          if pages[pg_handle] == blank
+            assign p_url = routes.all_products_collection_url
+          endif
+        endif
+        assign kids_str = top_and_kids[1] | default: '' | strip
+        assign kids = kids_str | split: ';'
+      -%}
+      <li>
+        {%- if mode == 'submenu_mega' -%}
+          <a href="{{ p_url }}" class="mega-menu__link mega-menu__link--level-2 link">{{ p_title | escape }}</a>
+          {%- if kids_str != blank -%}
+            <ul class="list-unstyled" role="list">
+              {%- for kid in kids -%}
+                {%- assign k_clean = kid | strip -%}
+                {%- if k_clean != blank -%}
+                  {%- assign k_parts = k_clean | split: '|' -%}
+                  {%- assign k_title = k_parts[0] | strip -%}
+                  {%- assign k_raw_url = k_parts[1] | default: '/collections/all' | strip -%}
+                  {%- liquid
+                    assign k_url = k_raw_url
+                    if k_raw_url contains '/collections/'
+                      assign kc_handle = k_raw_url | split: '/collections/' | last | split: '?' | first | strip
+                      if kc_handle != 'all' and collections[kc_handle] == blank
+                        assign k_url = routes.all_products_collection_url
+                      endif
+                    elsif k_raw_url contains '/pages/'
+                      assign kpg_handle = k_raw_url | split: '/pages/' | last | split: '?' | first | strip
+                      if pages[kpg_handle] == blank
+                        assign k_url = routes.all_products_collection_url
+                      endif
+                    endif
+                  -%}
+                  <li>
+                    <a href="{{ k_url }}" class="mega-menu__link link">{{ k_title | escape }}</a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        {%- elsif mode == 'submenu_dropdown' -%}
+          <a href="{{ p_url }}" class="header__menu-item list-menu__item link link--text focus-inset caption-large">{{ p_title | escape }}</a>
+        {%- else -%}
+          <a href="{{ p_url }}" class="menu-drawer__menu-item link link--text list-menu__item focus-inset">{{ p_title | escape }}</a>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- elsif mode == 'desktop' -%}
+  <nav class="header__inline-menu">
+    <ul class="list-menu list-menu--inline" role="list">
+      {%- for raw_line in raw_lines -%}
+        {%- assign clean_line = raw_line | strip -%}
+        {%- if clean_line == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign top_and_kids = clean_line | split: '::' -%}
+        {%- assign parent_parts = top_and_kids[0] | split: '|' -%}
+        {%- assign p_title = parent_parts[0] | strip -%}
+        {%- assign p_raw_url = parent_parts[1] | default: '/collections/all' | strip -%}
+        {%- liquid
+          assign p_url = p_raw_url
+          if p_raw_url contains '/collections/'
+            assign c_handle = p_raw_url | split: '/collections/' | last | split: '?' | first | strip
+            if c_handle != 'all' and collections[c_handle] == blank
+              assign p_url = routes.all_products_collection_url
+            endif
+          elsif p_raw_url contains '/pages/'
+            assign pg_handle = p_raw_url | split: '/pages/' | last | split: '?' | first | strip
+            if pages[pg_handle] == blank
+              assign p_url = routes.all_products_collection_url
+            endif
+          endif
+          assign p_handle = p_title | handleize
+          assign kids_str = top_and_kids[1] | default: '' | strip
+          assign kids = kids_str | split: ';'
+        -%}
+        <li>
+          {%- if kids_str != blank -%}
+            <header-menu>
+              <details id="Details-HeaderMenu-Kit-{{ forloop.index }}" class="mega-menu">
+                <summary id="HeaderMenu-{{ p_handle }}" class="header__menu-item list-menu__item link focus-inset">
+                  <span>{{ p_title | escape }}</span>
+                  {{- 'icon-caret.svg' | inline_asset_content -}}
+                </summary>
+                <div
+                  id="MegaMenu-Content-Kit-{{ forloop.index }}"
+                  class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
+                  tabindex="-1"
+                >
+                  <div class="bt-mega-inner page-width">
+                    <ul class="mega-menu__list mega-menu__list--condensed" role="list">
+                      {%- for kid in kids -%}
+                        {%- assign k_clean = kid | strip -%}
+                        {%- if k_clean == blank -%}{%- continue -%}{%- endif -%}
+                        {%- assign k_parts = k_clean | split: '|' -%}
+                        {%- assign k_title = k_parts[0] | strip -%}
+                        {%- assign k_raw_url = k_parts[1] | default: '/collections/all' | strip -%}
+                        {%- liquid
+                          assign k_url = k_raw_url
+                          if k_raw_url contains '/collections/'
+                            assign kc_handle = k_raw_url | split: '/collections/' | last | split: '?' | first | strip
+                            if kc_handle != 'all' and collections[kc_handle] == blank
+                              assign k_url = routes.all_products_collection_url
+                            endif
+                          elsif k_raw_url contains '/pages/'
+                            assign kpg_handle = k_raw_url | split: '/pages/' | last | split: '?' | first | strip
+                            if pages[kpg_handle] == blank
+                              assign k_url = routes.all_products_collection_url
+                            endif
+                          endif
+                        -%}
+                        <li>
+                          <a href="{{ k_url }}" class="mega-menu__link mega-menu__link--level-2 link">
+                            {{ k_title | escape }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </header-menu>
+          {%- else -%}
+            <a id="HeaderMenu-{{ p_handle }}" href="{{ p_url }}" class="header__menu-item list-menu__item link link--text focus-inset">
+              <span>{{ p_title | escape }}</span>
+            </a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- else -%}
+  <header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
+    <details id="Details-menu-drawer-container" class="menu-drawer-container">
+      <summary
+        class="header__icon header__icon--menu header__icon--summary link focus-inset"
+        aria-label="{{ 'sections.header.menu' | t }}"
+      >
+        <span>
+          {{- 'icon-hamburger.svg' | inline_asset_content -}}
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </span>
+      </summary>
+      <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
+        <div class="menu-drawer__inner-container">
+          <div class="menu-drawer__navigation-container">
+            <nav class="menu-drawer__navigation">
+              <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+                {%- for raw_line in raw_lines -%}
+                  {%- assign clean_line = raw_line | strip -%}
+                  {%- if clean_line == blank -%}{%- continue -%}{%- endif -%}
+                  {%- assign top_and_kids = clean_line | split: '::' -%}
+                  {%- assign parent_parts = top_and_kids[0] | split: '|' -%}
+                  {%- assign p_title = parent_parts[0] | strip -%}
+                  {%- assign p_raw_url = parent_parts[1] | default: '/collections/all' | strip -%}
+                  {%- liquid
+                    assign p_url = p_raw_url
+                    if p_raw_url contains '/collections/'
+                      assign c_handle = p_raw_url | split: '/collections/' | last | split: '?' | first | strip
+                      if c_handle != 'all' and collections[c_handle] == blank
+                        assign p_url = routes.all_products_collection_url
+                      endif
+                    elsif p_raw_url contains '/pages/'
+                      assign pg_handle = p_raw_url | split: '/pages/' | last | split: '?' | first | strip
+                      if pages[pg_handle] == blank
+                        assign p_url = routes.all_products_collection_url
+                      endif
+                    endif
+                    assign kids_str = top_and_kids[1] | default: '' | strip
+                    assign kids = kids_str | split: ';'
+                  -%}
+                  <li>
+                    {%- if kids_str != blank -%}
+                      <details id="Details-menu-drawer-kit-item-{{ forloop.index }}">
+                        <summary class="menu-drawer__menu-item list-menu__item link link--text focus-inset">
+                          {{ p_title | escape }}
+                          <span class="svg-wrapper">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>
+                          <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+                        </summary>
+                        <div class="menu-drawer__submenu has-submenu gradient motion-reduce" tabindex="-1">
+                          <div class="menu-drawer__inner-submenu">
+                            <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                              <span class="svg-wrapper">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>
+                              {{ p_title | escape }}
+                            </button>
+                            <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                              {%- for kid in kids -%}
+                                {%- assign k_clean = kid | strip -%}
+                                {%- if k_clean == blank -%}{%- continue -%}{%- endif -%}
+                                {%- assign k_parts = k_clean | split: '|' -%}
+                                {%- assign k_title = k_parts[0] | strip -%}
+                                {%- assign k_raw_url = k_parts[1] | default: '/collections/all' | strip -%}
+                                {%- liquid
+                                  assign k_url = k_raw_url
+                                  if k_raw_url contains '/collections/'
+                                    assign kc_handle = k_raw_url | split: '/collections/' | last | split: '?' | first | strip
+                                    if kc_handle != 'all' and collections[kc_handle] == blank
+                                      assign k_url = routes.all_products_collection_url
+                                    endif
+                                  elsif k_raw_url contains '/pages/'
+                                    assign kpg_handle = k_raw_url | split: '/pages/' | last | split: '?' | first | strip
+                                    if pages[kpg_handle] == blank
+                                      assign k_url = routes.all_products_collection_url
+                                    endif
+                                  endif
+                                -%}
+                                <li>
+                                  <a href="{{ k_url }}" class="menu-drawer__menu-item link link--text list-menu__item focus-inset">
+                                    {{ k_title | escape }}
+                                  </a>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          </div>
+                        </div>
+                      </details>
+                    {%- else -%}
+                      <a href="{{ p_url }}" class="menu-drawer__menu-item list-menu__item link link--text focus-inset">
+                        {{ p_title | escape }}
+                      </a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </details>
+  </header-drawer>
+{%- endif -%}

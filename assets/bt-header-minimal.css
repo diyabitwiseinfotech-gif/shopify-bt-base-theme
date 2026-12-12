@@ -1,0 +1,38 @@
+/* Header Variant: Minimal Editorial Monochrome Bar */
+@media screen and (min-width: 990px) {
+  .bt-header.bt-header--minimal-editorial-bar:not(.drawer-menu) {
+    grid-template-areas: 'heading navigation icons';
+    grid-template-columns: auto 1fr auto;
+    column-gap: 3.6rem;
+    min-height: 6.4rem;
+  }
+}
+
+.bt-header--minimal-editorial-bar .header__menu-item {
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bt-header__bag-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 990px) {
+  .bt-header--minimal-editorial-bar .header__icon--cart {
+    width: auto;
+    padding-inline: 0.6rem;
+  }
+
+  .bt-header--minimal-editorial-bar .header__icon--cart .svg-wrapper,
+  .bt-header--minimal-editorial-bar .header__icon--cart .cart-count-bubble {
+    display: none;
+  }
+}

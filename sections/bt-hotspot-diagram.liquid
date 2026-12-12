@@ -1,0 +1,120 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 2 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-hotspot-diagram.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-hotspot-diagram.js' | asset_url }}" defer="defer"></script>
+
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
+<section
+  class="bt-hotspot-diagram"
+  id="bt-section-{{ section.id }}"
+  style="--bt-hs-py: {{ section.settings.padding_y }}px;"
+  data-bt-hotspot-root
+  {{ bt_reveal }}
+>
+  <div class="bt-container">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      {%- render 'bt-section-heading', title: section.settings.heading, subtitle: section.settings.subheading, alignment: 'left' -%}
+    {%- endif -%}
+
+    <div class="bt-hotspot-diagram__grid">
+      <div class="bt-hotspot-diagram__media">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'lazy',
+              widths: '600, 900, 1200, 1400',
+              sizes: '(min-width: 990px) 58vw, 100vw',
+              class: 'bt-hotspot-diagram__img',
+              alt: section.settings.image.alt | default: section.settings.heading | escape
+          }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'bt-hotspot-diagram__img' }}
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="bt-hotspot-pin{% if forloop.first %} is-active{% endif %}"
+            style="--bt-pin-x: {{ block.settings.pos_x }}%; --bt-pin-y: {{ block.settings.pos_y }}%;"
+            data-bt-hotspot-pin="{{ block.id }}"
+            aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-label="Inspect {{ block.settings.title | escape }}"
+            {{ block.shopify_attributes }}
+          >
+            {{ forloop.index }}
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <div class="bt-hotspot-panel">
+        {%- for block in section.blocks -%}
+          {%- assign prod = block.settings.product -%}
+          <div class="bt-hotspot-card" data-bt-hotspot-card="{{ block.id }}"{% unless forloop.first %} hidden{% endunless %}>
+            <p class="bt-hotspot-card__eyebrow">System {{ forloop.index }}</p>
+            <h3 class="bt-hotspot-card__title">{{ prod.title | default: block.settings.title | escape }}</h3>
+            <p class="bt-hotspot-card__desc">{{ block.settings.description | escape }}</p>
+            {%- if prod != blank -%}
+              <p><strong>{{ prod.price | money }}</strong></p>
+              <a href="{{ prod.url }}" class="bt-btn bt-btn--small">View part details</a>
+            {%- elsif block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="bt-btn bt-btn--small">{{ block.settings.link_label | default: 'Browse system' | escape }}</a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BT Hotspot Diagram",
+  "tag": "section",
+  "class": "bt-hotspot-diagram-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Interactive System Explorer" },
+    { "type": "text", "id": "subheading", "label": "Subtitle", "default": "Select a numbered checkpoint to inspect compatible upgrades." },
+    { "type": "image_picker", "id": "image", "label": "Diagram / scene image" },
+    { "type": "range", "id": "padding_y", "label": "Vertical padding", "min": 24, "max": 96, "step": 8, "unit": "px", "default": 48 },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        { "value": "theme", "label": "Use motion preset" },
+        { "value": "none", "label": "None" },
+        { "value": "fade-up", "label": "Fade up" }
+      ],
+      "default": "theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot pin",
+      "settings": [
+        { "type": "range", "id": "pos_x", "label": "Horizontal position", "min": 5, "max": 95, "step": 1, "unit": "%", "default": 35 },
+        { "type": "range", "id": "pos_y", "label": "Vertical position", "min": 5, "max": 95, "step": 1, "unit": "%", "default": 55 },
+        { "type": "text", "id": "title", "label": "Label", "default": "Front Brake Assembly" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Slotted high-carbon rotors paired with low-dust ceramic pads." },
+        { "type": "product", "id": "product", "label": "Linked product (optional)" },
+        { "type": "url", "id": "link", "label": "Fallback link (when no product linked)" },
+        { "type": "text", "id": "link_label", "label": "Fallback link label", "default": "Shop category" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Hotspot Diagram",
+      "blocks": [
+        { "type": "hotspot", "settings": { "pos_x": 28, "pos_y": 62, "title": "Ceramic Brakes & Rotors", "description": "Quiet stopping power under high thermal loads." } },
+        { "type": "hotspot", "settings": { "pos_x": 66, "pos_y": 46, "title": "Cold Air Intake", "description": "Mandrel-bent aluminum intake for improved throttle response." } },
+        { "type": "hotspot", "settings": { "pos_x": 78, "pos_y": 54, "title": "LED Projector Headlights", "description": "6000K focused beam pattern with fanless copper cooling." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,269 @@
+.bt-scroll-path-section {
+  position: relative;
+  overflow-x: clip;
+}
+
+.bt-scroll-path-section:has(.bt-scroll-path--mode-full_page_vertical),
+.bt-scroll-path-section--overlay {
+  position: static !important;
+  height: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible !important;
+}
+
+#MainContent:has(.bt-scroll-path--mode-full_page_vertical),
+.bt-scroll-path-main {
+  position: relative;
+  overflow-x: clip;
+}
+
+.bt-scroll-path {
+  position: relative;
+  padding-block: var(--bt-sp-py, 48px);
+}
+
+.bt-scroll-path--mode-compact {
+  padding-block: 16px;
+}
+
+.bt-scroll-path--mode-full_page_vertical {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding-block: 0;
+  pointer-events: none;
+  z-index: auto;
+}
+
+.bt-scroll-path--depth-behind .bt-scroll-path__svg {
+  position: relative;
+  z-index: 1;
+  opacity: 0.65;
+}
+
+.bt-scroll-path--depth-behind .bt-scroll-path__char,
+.bt-scroll-path--depth-behind .bt-scroll-path__end {
+  z-index: 1;
+}
+
+.bt-scroll-path--depth-behind.bt-scroll-path--char-top .bt-scroll-path__char,
+.bt-scroll-path--depth-behind.bt-scroll-path--char-top .bt-scroll-path__end {
+  z-index: 2;
+}
+
+#MainContent:has(.bt-scroll-path--depth-behind) > .shopify-section:not(:has(.bt-scroll-path--mode-full_page_vertical)) > * {
+  position: relative;
+  z-index: 3;
+}
+
+@media (max-width: 989px) {
+  .bt-scroll-path--mode-full_page_vertical {
+    display: none !important;
+  }
+}
+
+.bt-scroll-path--depth-above .bt-scroll-path__svg,
+.bt-scroll-path--depth-above .bt-scroll-path__char,
+.bt-scroll-path--depth-above .bt-scroll-path__end {
+  position: relative;
+  z-index: 6;
+}
+
+#MainContent:has(.bt-scroll-path--depth-behind) :is(
+  .bt-card,
+  .bt-benefit-card,
+  .bt-testimonial-card,
+  .bt-faq__item,
+  .bt-cat-card,
+  .bt-banner-card,
+  .bt-blog-card,
+  .bt-marquee,
+  .bt-drag-gallery__card,
+  .bt-promo__media,
+  .bt-before-after__stage,
+  .bt-top-sellers__item,
+  .bt-deals-countdown__banner,
+  .bt-brand-logo,
+  .bt-vehicle-finder__box,
+  .bt-release-countdown__card,
+  .bt-hero,
+  .bt-hero__content,
+  .bt-btn,
+  .swiper:not(.bt-hero__slider)
+) {
+  position: relative;
+  z-index: 4;
+}
+
+#MainContent:has(.bt-scroll-path--depth-behind) :is(
+  .bt-hero__slider .bt-nav-arrow,
+  .bt-hero__slider .swiper-button-prev,
+  .bt-hero__slider .swiper-button-next,
+  .bt-hero__slider .swiper-pagination
+) {
+  z-index: 7;
+}
+
+.bt-scroll-path--mode-full_page_vertical .bt-scroll-path__inner,
+.bt-scroll-path--mode-full_page_vertical .bt-scroll-path__stage {
+  width: 100%;
+  height: 100%;
+}
+
+.bt-scroll-path--surface-secondary {
+  background: var(--bt-secondary-color, #f5f5f5);
+}
+
+.bt-scroll-path--surface-accent {
+  background: var(--bt-accent-color, #111111);
+  color: var(--bt-accent-text-color, #ffffff);
+}
+
+.bt-scroll-path--mode-full_page_vertical.bt-scroll-path--surface-secondary,
+.bt-scroll-path--mode-full_page_vertical.bt-scroll-path--surface-accent {
+  background: transparent;
+}
+
+.bt-scroll-path--surface-accent .bt-section-title,
+.bt-scroll-path--surface-accent .bt-section-subtitle,
+.bt-scroll-path--surface-accent .bt-section-eyebrow {
+  color: inherit;
+}
+
+.bt-scroll-path__inner {
+  width: 100%;
+}
+
+.bt-scroll-path__header {
+  margin-bottom: 1.6rem;
+}
+
+.bt-scroll-path__stage {
+  position: relative;
+  width: 100%;
+  height: var(--bt-sp-height, 200px);
+  overflow: visible;
+}
+
+.bt-scroll-path__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bt-scroll-path__track {
+  fill: none;
+  stroke: var(--bt-sp-line-color, var(--bt-accent-color, #111111));
+  stroke-width: var(--bt-sp-line-width, 2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.14;
+}
+
+.bt-scroll-path__line {
+  fill: none;
+  stroke: var(--bt-sp-line-color, var(--bt-accent-color, #111111));
+  stroke-width: var(--bt-sp-line-width, 2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: var(--bt-sp-line-opacity, 0.75);
+}
+
+.bt-scroll-path__line--dashed {
+  stroke-dasharray: 10 10;
+}
+
+.bt-scroll-path__char {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--bt-sp-size, 64px);
+  height: var(--bt-sp-size, 64px);
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bt-scroll-path__end {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--bt-sp-end-size, 52px);
+  height: var(--bt-sp-end-size, 52px);
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bt-scroll-path__char.is-ready,
+.bt-scroll-path__end.is-ready {
+  opacity: 1;
+}
+
+.bt-scroll-path__char img,
+.bt-scroll-path__char svg,
+.bt-scroll-path__end svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bt-scroll-path__cta {
+  margin-top: 1.6rem;
+  text-align: center;
+}
+
+@supports (animation-timeline: view()) {
+  @keyframes bt-sp-view-fade {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+  }
+  .bt-scroll-path[data-bt-css-scroll="true"] .bt-scroll-path__svg {
+    animation: bt-sp-view-fade linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+}
+
+@media (max-width: 749px) {
+  .bt-scroll-path:not(.bt-scroll-path--mode-full_page_vertical) .bt-scroll-path__stage {
+    height: var(--bt-sp-height-mobile, 150px);
+  }
+
+  .bt-scroll-path__char {
+    width: clamp(32px, 11vw, var(--bt-sp-size, 64px));
+    height: clamp(32px, 11vw, var(--bt-sp-size, 64px));
+  }
+
+  .bt-scroll-path__end {
+    width: clamp(28px, 10vw, var(--bt-sp-end-size, 52px));
+    height: clamp(28px, 10vw, var(--bt-sp-end-size, 52px));
+  }
+
+  .bt-scroll-path--mobile-hide .bt-scroll-path__stage {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-scroll-path__char,
+  .bt-scroll-path__end {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .bt-scroll-path__svg {
+    animation: none !important;
+  }
+}

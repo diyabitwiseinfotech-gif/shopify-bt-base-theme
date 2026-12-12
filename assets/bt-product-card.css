@@ -1,0 +1,452 @@
+/* Product card */
+.bt-card,
+.bt-card *,
+.bt-card *::before,
+.bt-card *::after,
+.bt-carousel__slide,
+.bt-carousel__slide *,
+.bt-carousel__slide *::before,
+.bt-carousel__slide *::after {
+    box-sizing: border-box;
+}
+
+.bt-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--bt-card-radius, 4px);
+    box-shadow: var(--bt-card-shadow, none);
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.bt-card__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--bt-card-radius, 4px);
+    background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+}
+
+.bt-card__link {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 5;
+}
+
+.bt-card__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+.bt-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bt-card:hover .bt-card__img:not(.bt-card__img--hover) {
+    transform: scale(1.03);
+}
+
+.bt-card__img--hover {
+    opacity: 0;
+}
+
+.bt-card:hover .bt-card__img--hover,
+.bt-card:focus-within .bt-card__img--hover {
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+/* Badges */
+.bt-card__badges {
+    position: absolute;
+    top: 1rem;
+    inset-inline-start: 1rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    pointer-events: none;
+}
+
+.bt-badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: var(--bt-panel-border-width, 0px) solid var(--bt-border-color, transparent);
+    border-radius: var(--bt-button-radius);
+    box-shadow: var(--bt-shadow-ui-badge, 0 2px 6px rgba(var(--color-shadow), 0.1));
+}
+
+.bt-badge--sale {
+    background: var(--bt-sale-badge-bg);
+    color: var(--bt-sale-badge-text);
+}
+
+.bt-badge--new {
+    background: var(--bt-new-badge-bg);
+    color: var(--bt-new-badge-text);
+}
+
+.bt-badge--soldout {
+    background: var(--bt-soldout-badge-bg);
+    color: var(--bt-soldout-badge-text);
+}
+
+/* Card utility icons (wishlist, compare, quick view) */
+.bt-card__tools {
+    position: absolute;
+    top: 1rem;
+    inset-inline-end: 1rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) {
+    .bt-card__tools {
+        opacity: 0;
+        transform: translateX(0.6rem);
+    }
+
+    [dir='rtl'] .bt-card__tools {
+        transform: translateX(-0.6rem);
+    }
+
+    .bt-card:hover .bt-card__tools,
+    .bt-card:focus-within .bt-card__tools {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.bt-card__tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
+    border-radius: 50%;
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    box-shadow: var(--bt-shadow-ui-badge, 0 2px 8px rgba(var(--color-shadow), 0.1));
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 749px) {
+    .bt-card__tools {
+        top: 0.6rem;
+        inset-inline-end: 0.6rem;
+        gap: 0.4rem;
+    }
+
+    .bt-card__tool-btn {
+        width: 2.9rem;
+        height: 2.9rem;
+    }
+
+    .bt-card__tool-btn svg {
+        width: 1.35rem;
+        height: 1.35rem;
+    }
+
+
+}
+
+.bt-card__tool-btn svg {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+.bt-card__tool-btn:hover,
+.bt-card__tool-btn[aria-pressed='true'] {
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    border-color: var(--bt-accent-color, rgb(var(--color-button)));
+    color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+    transform: translateY(-1px);
+}
+
+.bt-card__tool-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* Hover / focus actions */
+.bt-card__actions {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 3;
+    padding: 1rem;
+    text-align: center;
+    background: rgba(var(--color-background), 0.95);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.08));
+    color: rgb(var(--color-foreground));
+    transform: translateY(100%);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bt-card__actions form {
+    margin: 0;
+    width: 100%;
+}
+
+.bt-card__actions .bt-btn {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-inline: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bt-card:hover .bt-card__actions,
+.bt-card:focus-within .bt-card__actions {
+    transform: translateY(0);
+}
+
+@media (hover: none) {
+    .bt-card__actions {
+        position: static;
+        transform: none;
+        padding: 0.8rem 0 0;
+        background: transparent;
+        backdrop-filter: none;
+        border-top: 0;
+    }
+}
+
+@media (max-width: 749px) {
+    .bt-card__tools {
+        top: 0.6rem;
+        inset-inline-end: 0.6rem;
+        gap: 0.4rem;
+    }
+
+    .bt-card__tool-btn {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .bt-card__tool-btn svg {
+        width: 1.4rem;
+        height: 1.4rem;
+    }
+}
+
+/* Card Info */
+.bt-card__info {
+    padding-top: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.bt-card__type {
+    margin: 0;
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.68;
+}
+
+.bt-card__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.bt-card__title a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.18s ease;
+}
+
+.bt-card__title a:hover {
+    color: var(--bt-accent-color, rgb(var(--color-foreground)));
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+}
+
+.bt-card__title a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.bt-card__price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.2rem;
+    font-size: 1.45rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.bt-price--sale {
+    color: var(--bt-sale-badge-bg);
+    font-weight: 600;
+}
+
+.bt-price--compare {
+    font-size: 1.3rem;
+    font-weight: 400;
+    opacity: 0.68;
+}
+
+/* Card Style Variants */
+.bt-card--bordered {
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+    background: rgb(var(--color-background));
+    overflow: hidden;
+}
+
+.bt-card--bordered:hover {
+    border-color: var(--bt-accent-color, rgba(var(--color-foreground), 0.32));
+}
+
+.bt-card--bordered .bt-card__media {
+    border-radius: 0;
+}
+
+.bt-card--bordered .bt-card__info {
+    padding: 1.3rem;
+}
+
+.bt-card--shadow {
+    background: rgb(var(--color-background));
+    border: var(--bt-panel-border-width, 0px) solid var(--bt-border-color, transparent);
+    box-shadow: var(--bt-card-shadow, 0 2px 12px rgba(var(--color-shadow), 0.08));
+    overflow: hidden;
+}
+
+.bt-card--shadow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(var(--color-shadow), 0.14);
+}
+
+.bt-card--shadow .bt-card__media {
+    border-radius: 0;
+}
+
+.bt-card--shadow .bt-card__info {
+    padding: 1.3rem;
+}
+
+.bt-card--minimal .bt-card__info {
+    padding-top: 1.2rem;
+    align-items: center;
+    text-align: center;
+}
+
+.bt-card--minimal .bt-card__price {
+    justify-content: center;
+}
+
+.bt-card--minimal .bt-card__type {
+    display: none;
+}
+
+.bt-card--overlay {
+    overflow: hidden;
+    background: rgb(var(--color-background));
+}
+
+@media (hover: hover) and (min-width: 750px) {
+    .bt-card--overlay .bt-card__info {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 2;
+        padding: 4.2rem 1.4rem 1.4rem;
+        background: linear-gradient(180deg, transparent 0%, rgba(12, 12, 14, 0.72) 52%, rgba(12, 12, 14, 0.9) 100%);
+        color: #ffffff;
+        pointer-events: none;
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .bt-card--overlay .bt-card__title a {
+        pointer-events: auto;
+    }
+
+    .bt-card--overlay .bt-card__title a:hover,
+    .bt-card--overlay .bt-card__price,
+    .bt-card--overlay .bt-price--sale {
+        color: #ffffff;
+    }
+
+    .bt-card--overlay .bt-card__type,
+    .bt-card--overlay .bt-price--compare {
+        color: rgba(255, 255, 255, 0.76);
+        opacity: 1;
+    }
+
+    .bt-card--overlay .bt-card__actions {
+        background: rgba(12, 12, 14, 0.94);
+        border-top-color: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+    }
+
+    .bt-card--overlay:has(.bt-card__actions):hover .bt-card__info,
+    .bt-card--overlay:has(.bt-card__actions):focus-within .bt-card__info {
+        transform: translateY(-5.8rem);
+    }
+}
+
+@media (hover: none),
+screen and (max-width: 749px) {
+    .bt-card--overlay .bt-card__info {
+        padding: 1.2rem;
+    }
+}
+
+
+/* Wishlist & Product Page Actions */
+.bt-card__tool-btn[aria-pressed='true'] svg,
+.bt-wishlist-toggle[aria-pressed='true'] svg {
+    fill: currentColor;
+}
+
+.bt-card__excerpt {
+    display: none;
+    margin: 0.4rem 0 0;
+    font-size: 1.35rem;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+html[data-bt-shadow-style='hard'] .bt-card--bordered,
+html[data-bt-shadow-style='hard'] .bt-card--standard,
+html[data-bt-shadow-style='hard'] .bt-card--overlay {
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, currentColor);
+    background: rgb(var(--color-background));
+    box-shadow: var(--bt-card-shadow, var(--bt-shadow-md));
+}
+
+html[data-bt-shadow-style='hard'] .bt-card--standard .bt-card__media,
+html[data-bt-shadow-style='hard'] .bt-card--bordered .bt-card__media,
+html[data-bt-shadow-style='hard'] .bt-card--shadow .bt-card__media {
+    border-radius: 0;
+    border-bottom: var(--bt-border-width, 1px) solid var(--bt-border-color, currentColor);
+}
+
+html[data-bt-shadow-style='hard'] .bt-card--standard .bt-card__info {
+    padding: 1.3rem;
+}

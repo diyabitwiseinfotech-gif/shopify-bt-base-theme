@@ -1,0 +1,85 @@
+/* Tabbed Products */
+.bt-tabs__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    margin-bottom: 2.4rem;
+}
+
+@media (min-width: 750px) {
+    .bt-tabs__header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+}
+
+.bt-tabs__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scrollbar-width: thin;
+}
+
+@media (max-width: 749px) {
+    .bt-tabs__nav {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-bottom: 0;
+        gap: 0.7rem;
+    }
+
+    .bt-tabs__nav .bt-tabs__tab {
+        padding: 0.65rem 1.2rem;
+        font-size: 1.3rem;
+    }
+}
+
+.bt-tabs__tab {
+    flex: 0 0 auto;
+    padding: 0.8rem 1.6rem;
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+    border-radius: var(--bt-button-radius);
+    background: transparent;
+    color: rgb(var(--color-foreground));
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: 500;
+    box-shadow: var(--bt-shadow-ui-input, none);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.bt-tabs__tab:hover {
+    border-color: rgb(var(--color-foreground));
+}
+
+.bt-tabs__tab.is-active,
+.bt-tabs__tab[aria-selected='true'] {
+    background: rgb(var(--color-button));
+    border-color: rgb(var(--color-button));
+    color: rgb(var(--color-button-text));
+}
+
+.bt-tabs__tab:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.bt-tabs__panel[hidden] {
+    display: none;
+}
+
+.bt-tabs__footer {
+    margin-top: 2.4rem;
+    text-align: center;
+}
+
+
+html[data-bt-shadow-style='hard'] .bt-tabs__tab.is-active,
+html[data-bt-shadow-style='hard'] .bt-tabs__tab[aria-selected='true'] {
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, currentColor);
+    box-shadow: var(--bt-shadow-sm);
+}

@@ -1,0 +1,93 @@
+/* Niche Section: BT Testimonials */
+.bt-testimonials__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media screen and (min-width: 750px) {
+    .bt-testimonials__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (min-width: 990px) {
+    .bt-testimonials__grid--cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bt-testimonials__grid--cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .bt-testimonials__grid--cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.bt-testimonial-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+    padding: 2.4rem;
+    background: rgb(var(--color-background));
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+    border-radius: var(--bt-card-radius, 4px);
+    box-shadow: var(--bt-card-shadow, none);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.bt-testimonial-card__stars {
+    display: inline-flex;
+    gap: 0.3rem;
+}
+
+.bt-testimonial-card__star {
+    width: 1.6rem;
+    height: 1.6rem;
+    fill: var(--bt-border-color, #e5e5e5);
+}
+
+.bt-testimonial-card__star.is-filled {
+    fill: var(--bt-accent-color, #111111);
+}
+
+.bt-testimonial-card__quote {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.6;
+}
+
+.bt-testimonial-card__footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bt-testimonial-card__avatar {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.bt-testimonial-card__author {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+.bt-testimonial-card__meta {
+    margin: 0;
+    font-size: 1.25rem;
+    opacity: 0.72;
+}
+
+.bt-testimonial-card__product {
+    font-size: 1.3rem;
+    color: var(--bt-accent-color, inherit);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+}
+

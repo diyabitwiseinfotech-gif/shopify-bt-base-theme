@@ -1,0 +1,31 @@
+{%- comment -%}
+  Games Loadout Drawer Extras (Quick Cable / Pad Add-on or Bonus Loot Toggle).
+{%- endcomment -%}
+{%- assign loadout_addon = settings.bt_loadout_drawer_cross_sell_product -%}
+<div class="bt-cart-loadout-extras">
+  {%- if loadout_addon != blank and loadout_addon.available -%}
+    {%- assign la_variant = loadout_addon.selected_or_first_available_variant -%}
+    <div class="bt-cart-loadout-upsell">
+      <div>
+        <strong>{{ loadout_addon.title | escape }}</strong>
+        <span> · {{ la_variant.price | money }}</span>
+      </div>
+      <form action="{{ routes.cart_add_url }}" method="post" data-bt-atc-form>
+        <input type="hidden" name="id" value="{{ la_variant.id }}">
+        <button type="submit" class="bt-btn bt-btn--small" data-bt-add-to-cart>+ Equip</button>
+      </form>
+    </div>
+  {%- else -%}
+    <label class="bt-cart-loadout-loot">
+      <input
+        id="BtLoadoutLootToggle"
+        name="attributes[Bonus Loot]"
+        type="checkbox"
+        data-bt-loadout-loot-toggle
+        value="Bonus Sticker & Cable Tie Pack"
+        {% if cart.attributes['Bonus Loot'] != blank %}checked{% endif %}
+      >
+      <span>Equip complimentary Esports Cable Tie &amp; Hologram Sticker Pack</span>
+    </label>
+  {%- endif -%}
+</div>

@@ -1,0 +1,45 @@
+{% comment %}theme-check-disable UndefinedObject{% endcomment %}
+{%- comment -%}
+  Horizontal quick-filter category pills above the collection product grid.
+  Parameters: section, collection
+{%- endcomment -%}
+
+{%- if section.settings.bt_show_quick_pills and section.settings.bt_quick_pills_list != blank -%}
+  {%- assign pills_raw = section.settings.bt_quick_pills_list | split: ',' -%}
+  <nav class="bt-quick-pills page-width" aria-label="Quick collections">
+    <div class="bt-quick-pills__track">
+      {%- for raw_pill in pills_raw -%}
+        {%- assign clean_pill = raw_pill | strip -%}
+        {%- if clean_pill != blank -%}
+          {%- assign p_parts = clean_pill | split: '|' -%}
+          {%- assign p_label = p_parts[0] | strip -%}
+          {%- assign p_url = p_parts[1] | default: routes.all_products_collection_url | strip -%}
+          {%- liquid
+            assign show_pill = true
+            if p_url contains '/collections/'
+              assign c_slug = p_url | split: '/collections/' | last | split: '?' | first | strip
+              if c_slug != 'all' and collections[c_slug] == blank
+                assign show_pill = false
+              endif
+            endif
+            assign is_active_pill = false
+            if p_url == collection.url
+              assign is_active_pill = true
+            elsif collection.handle == 'all' and p_url == routes.all_products_collection_url
+              assign is_active_pill = true
+            endif
+          -%}
+          {%- if show_pill -%}
+            <a
+              href="{{ p_url }}"
+              class="bt-quick-pill{% if is_active_pill %} is-active{% endif %}"
+              {% if is_active_pill %}aria-current="page"{% endif %}
+            >
+              {{ p_label | escape }}
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </nav>
+{%- endif -%}

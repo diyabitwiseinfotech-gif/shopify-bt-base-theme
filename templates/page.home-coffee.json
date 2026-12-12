@@ -1,0 +1,334 @@
+{
+  "sections": {
+    "bt_hero_slider": {
+      "type": "bt-hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Roasted Weekly",
+            "large_heading": "Single-Origin & Espresso Craft",
+            "text": "Traceable micro-lots roasted in small batches and dispatched fresh from our roastery.",
+            "button_label": "Shop coffee",
+            "button_link": "shopify://collections/single-origin",
+            "text_alignment": "left",
+            "overlay_opacity": 35
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Home Barista",
+            "large_heading": "Precision Grinders & Dripware",
+            "text": "Manual burr grinders, stoneware drippers, and dialing-in tools for morning rituals.",
+            "button_label": "Explore gear",
+            "button_link": "shopify://collections/equipment",
+            "text_alignment": "left",
+            "overlay_opacity": 35
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {
+        "hero_style": "split",
+        "full_width": false,
+        "slide_height": "medium",
+        "mobile_height": "compact",
+        "effect": "slide",
+        "transition_speed": 600,
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "text_color": "#ffffff",
+        "overlay_color": "#2c221e",
+        "accessibility_label": "Roastery highlights"
+      }
+    },
+    "bt_benefits": {
+      "type": "bt-benefits",
+      "blocks": {
+        "b_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkles",
+            "title": "Roasted Weekly",
+            "text": "Beans leave our drum roaster every Tuesday and Friday."
+          }
+        },
+        "b_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Direct-Trade Lots",
+            "text": "Seasonal harvests sourced directly with washing stations."
+          }
+        },
+        "b_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Carbon-Neutral Shipping",
+            "text": "Complimentary climate-neutral dispatch on orders over $65."
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "layout_style": "cards",
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_scroll_path_coffee": {
+      "type": "bt-scroll-path",
+      "blocks": {
+        "char": {
+          "type": "character",
+          "settings": {
+            "svg_preset": "auto"
+          }
+        }
+      },
+      "block_order": [
+        "char"
+      ],
+      "settings": {
+        "placement_mode": "full_page_vertical",
+        "path_preset": "coffee-pour",
+        "follow_rotation": true,
+        "rotation_offset": 0,
+        "draw_line": true,
+        "show_guide_track": true,
+        "show_end_marker": true,
+        "line_style": "solid",
+        "line_color_token": "accent",
+        "line_width": 3,
+        "line_opacity": 65,
+        "character_size": 56,
+        "mobile_behavior": "simplified"
+      }
+    },
+    "bt_category_carousel": {
+      "type": "bt-category-carousel",
+      "blocks": {
+        "c_1": {
+          "type": "category",
+          "settings": {
+            "title": "Single Origin",
+            "collection": "single-origin"
+          }
+        },
+        "c_2": {
+          "type": "category",
+          "settings": {
+            "title": "Espresso Blends",
+            "collection": "espresso"
+          }
+        },
+        "c_3": {
+          "type": "category",
+          "settings": {
+            "title": "Pour-Over Gear",
+            "collection": "equipment"
+          }
+        },
+        "c_4": {
+          "type": "category",
+          "settings": {
+            "title": "Decaf",
+            "collection": "decaf"
+          }
+        }
+      },
+      "block_order": [
+        "c_1",
+        "c_2",
+        "c_3",
+        "c_4"
+      ],
+      "settings": {
+        "heading": "Browse by Brew Style",
+        "subheading": "Find the roast profile or brewer built for your cup",
+        "image_shape": "circle",
+        "show_count": true,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "autoplay": false,
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "bt_roast_finder": {
+      "type": "bt-roast-finder",
+      "blocks": {
+        "r_1": {
+          "type": "roast_lot",
+          "settings": {
+            "title": "Single Origin",
+            "collection": "single-origin",
+            "roast_level": 2,
+            "show_roast_dots": true,
+            "brew_ratio": "1:16 Filter",
+            "brew_note": "94°C pour over · Floral bergamot, stone fruit, and crisp finish."
+          }
+        },
+        "r_2": {
+          "type": "roast_lot",
+          "settings": {
+            "title": "Espresso",
+            "collection": "espresso",
+            "roast_level": 4,
+            "show_roast_dots": true,
+            "brew_ratio": "1:2 Espresso",
+            "brew_note": "28s pull · Syrupy dark cocoa, toasted hazelnut, and caramelized sugar."
+          }
+        },
+        "r_3": {
+          "type": "roast_lot",
+          "settings": {
+            "title": "Brew Equipment",
+            "collection": "equipment",
+            "roast_level": 3,
+            "show_roast_dots": false,
+            "brew_ratio": "Hand Brew",
+            "brew_note": "Spiral ceramic drippers, stepped burr grinders, and tasting carafes."
+          }
+        }
+      },
+      "block_order": [
+        "r_1",
+        "r_2",
+        "r_3"
+      ],
+      "settings": {
+        "heading": "Fresh Harvest & Roast Finder",
+        "subheading": "Switch roast profiles to inspect tasting notes and extraction ratios",
+        "heading_alignment": "center",
+        "products_to_show": 3,
+        "columns_desktop": 3,
+        "columns_tablet": 2,
+        "columns_mobile": "2",
+        "card_style": "bag-label",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "Explore full roastery",
+        "use_custom_spacing": false,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "bt_testimonials": {
+      "type": "bt-testimonials",
+      "blocks": {
+        "r_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Best washed Ethiopia lot I've brewed all year—super bright bergamot notes.",
+            "author": "Liam V.",
+            "author_meta": "Pour-over subscriber"
+          }
+        },
+        "r_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "The Copper Kettle blend pulls syrupy espresso shots effortlessly every morning.",
+            "author": "Nora C.",
+            "author_meta": "Home barista"
+          }
+        },
+        "r_3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Ceramic dripper arrived well-packed and holds temperature noticeably better.",
+            "author": "Owen B.",
+            "author_meta": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "r_1",
+        "r_2",
+        "r_3"
+      ],
+      "settings": {
+        "heading": "Subscriber Tasting Notes",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "show_stars": true,
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "bt_faq": {
+      "type": "bt-faq",
+      "blocks": {
+        "f_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How fresh are the beans when shipped?",
+            "answer": "<p>All whole bean and ground orders are roasted in small batches every Tuesday and Friday and shipped within 48 hours of roasting.</p>"
+          }
+        },
+        "f_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Should I order whole bean or custom pre-ground?",
+            "answer": "<p>Whole bean preserves aromatics longest, while custom grinds are dialed directly on commercial roller burrs for Pour Over, Espresso, or French Press.</p>"
+          }
+        },
+        "f_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I pause, skip, or change my subscription cadence?",
+            "answer": "<p>Yes—switch between weekly, bi-weekly, or monthly roast deliveries, or pause anytime before your next Tuesday/Friday roast cycle.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f_1",
+        "f_2",
+        "f_3"
+      ],
+      "settings": {
+        "heading": "Roastery & Brewing FAQ",
+        "intro": "<p>Quick answers on roast freshness, grind sizing, and flexible deliveries.</p>",
+        "use_custom_spacing": false,
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "bt_hero_slider",
+    "bt_benefits",
+    "bt_scroll_path_coffee",
+    "bt_category_carousel",
+    "bt_roast_finder",
+    "bt_testimonials",
+    "bt_faq"
+  ]
+}

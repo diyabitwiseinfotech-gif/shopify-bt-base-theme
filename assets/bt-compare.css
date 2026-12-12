@@ -1,0 +1,240 @@
+/* Product Compare Modal & Floating Launcher */
+.bt-compare-toggle svg,
+.bt-compare-fab svg {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+.bt-compare-toggle[aria-pressed='true'] {
+    background: rgb(var(--color-button));
+    border-color: rgb(var(--color-button));
+    color: rgb(var(--color-button-text));
+}
+
+.bt-compare-fab[hidden],
+.bt-compare-modal[hidden],
+.bt-compare-modal__notice[hidden],
+.bt-compare-table-wrap[hidden] {
+    display: none;
+}
+
+.bt-compare-fab {
+    position: fixed;
+    inset-inline-end: 2rem;
+    bottom: 2rem;
+    z-index: 950;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.8rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(var(--color-button));
+    color: rgb(var(--color-button-text));
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.bt-compare-fab:hover {
+    transform: translateY(-2px);
+}
+
+.bt-compare-fab:focus-visible {
+    outline: 2px solid rgb(var(--color-foreground));
+    outline-offset: 3px;
+}
+
+.bt-compare-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+}
+
+.bt-compare-modal__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+}
+
+.bt-compare-modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 104rem;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    border: var(--bt-panel-border-width, 0px) solid var(--bt-border-color, transparent);
+    border-radius: var(--bt-card-radius, 6px);
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    box-shadow: var(--bt-shadow-ui-overlay, 0 18px 48px rgba(0, 0, 0, 0.25));
+    overflow: hidden;
+}
+
+.bt-compare-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding: 1.6rem 2rem;
+    border-bottom: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+}
+
+.bt-compare-modal__title {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.bt-compare-modal__header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bt-compare-modal__close {
+    position: static;
+}
+
+.bt-compare-modal__notice {
+    padding: 1rem 2rem;
+    background: var(--bt-sale-badge-bg);
+    color: var(--bt-sale-badge-text);
+    font-size: 1.3rem;
+}
+
+.bt-compare-modal__body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.bt-compare-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.bt-compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.4rem;
+}
+
+.bt-compare-table__cell {
+    min-width: 17rem;
+}
+
+.bt-compare-table th,
+.bt-compare-table td {
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
+    vertical-align: top;
+    text-align: start;
+}
+
+.bt-compare-table__label {
+    width: 12rem;
+    font-weight: 600;
+    background: rgba(var(--color-foreground), 0.03);
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+}
+
+@media (max-width: 749px) {
+    .bt-compare-modal__body {
+        padding: 1.2rem;
+    }
+
+    .bt-compare-table__label {
+        width: 10rem;
+        background: rgb(var(--color-background));
+    }
+
+    .bt-compare-fab {
+        inset-inline-end: 1.2rem;
+        bottom: 1.2rem;
+        padding: 0.9rem 1.4rem;
+        font-size: 1.3rem;
+    }
+}
+
+.bt-compare-table__product-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.bt-compare-table__remove {
+    align-self: flex-end;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.2rem;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.bt-compare-table__remove:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.bt-compare-table__media {
+    display: block;
+    aspect-ratio: 4 / 5;
+    max-width: 15rem;
+    overflow: hidden;
+    border-radius: var(--bt-card-radius, 4px);
+    background: rgba(var(--color-foreground), 0.04);
+}
+
+.bt-compare-table__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bt-compare-table__title {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bt-compare-table__title:hover {
+    text-decoration: underline;
+}
+
+.bt-compare-status {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: var(--bt-button-radius);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.bt-compare-status--in {
+    background: var(--bt-new-badge-bg);
+    color: var(--bt-new-badge-text);
+}
+
+.bt-compare-status--out {
+    background: var(--bt-soldout-badge-bg);
+    color: var(--bt-soldout-badge-text);
+}
+
+.bt-compare-table__atc {
+    width: 100%;
+}
+

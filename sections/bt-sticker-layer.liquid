@@ -1,0 +1,362 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-sticker-layer.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-sticker-layer.js' | asset_url }}" defer="defer"></script>
+
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
+
+<div
+  class="bt-sticker-layer bt-sticker-layer--mode-{{ section.settings.placement_mode }} bt-sticker-layer--surface-{{ section.settings.surface_style }}{% if section.settings.hide_on_mobile %} bt-sticker-layer--hide-mobile{% endif %}"
+  id="bt-section-{{ section.id }}"
+  style="--bt-sticker-py: {{ section.settings.padding_y }}px; --bt-sticker-zone-h: {{ section.settings.overlay_height }}px;"
+  {{ bt_reveal }}
+>
+  <div class="bt-sticker-layer__stage">
+    {%- if section.settings.placement_mode == 'band' -%}
+      {%- if section.settings.heading != blank or section.settings.subheading != blank or section.settings.button_label != blank -%}
+        <div class="bt-container bt-sticker-layer__content">
+          {%- render 'bt-section-heading',
+            title: section.settings.heading,
+            subtitle: section.settings.subheading,
+            alignment: 'center',
+            headline_animation: section.settings.headline_animation
+          -%}
+          {%- if section.settings.button_label != blank -%}
+            <a
+              href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+              class="bt-btn"
+            >
+              {{ section.settings.button_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    <div class="bt-sticker-layer__stickers" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        {%- assign anim_type = block.settings.animation | default: 'float' -%}
+        <div
+          class="bt-sticker bt-sticker--{{ anim_type }}{% if block.settings.hide_mobile %} bt-sticker--hide-mobile{% endif %}"
+          style="--bt-sx: {{ block.settings.pos_x }}%; --bt-sy: {{ block.settings.pos_y }}%; --bt-ssize: {{ block.settings.size }}px; --bt-rot: {{ block.settings.rotation }}deg; --bt-sspeed: {{ block.settings.speed }}s;"
+          {% if anim_type == 'peek' %}data-bt-sticker-peek{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image != blank -%}
+            {%- assign sticker_w = block.settings.size | times: 2 -%}
+            {{
+              block.settings.image
+              | image_url: width: sticker_w
+              | image_tag:
+                loading: 'lazy',
+                widths: '96, 160, 240, 360, 480',
+                sizes: '(max-width: 749px) 120px, 240px',
+                alt: ''
+            }}
+          {%- else -%}
+            <span class="bt-sticker__placeholder">Sticker {{ forloop.index }}</span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BT Sticker Layer",
+  "tag": "section",
+  "class": "bt-sticker-layer-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "select",
+      "id": "placement_mode",
+      "label": "Placement around section",
+      "options": [
+        {
+          "value": "overlay_above",
+          "label": "Float over section above"
+        },
+        {
+          "value": "overlay_below",
+          "label": "Float over section below"
+        },
+        {
+          "value": "band",
+          "label": "Standalone sticker banner band"
+        }
+      ],
+      "default": "overlay_above",
+      "info": "Place directly above or below any section to float stickers around it, or choose Standalone band to render optional centered heading + stickers."
+    },
+    {
+      "type": "range",
+      "id": "overlay_height",
+      "label": "Overlay target height (for float modes)",
+      "min": 160,
+      "max": 640,
+      "step": 20,
+      "unit": "px",
+      "default": 340
+    },
+    {
+      "type": "select",
+      "id": "surface_style",
+      "label": "Surface color (standalone band only)",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme background"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "range",
+      "id": "padding_y",
+      "label": "Vertical padding (standalone band)",
+      "min": 24,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "Hide all stickers on mobile",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Optional Callout (Standalone band mode)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "words",
+          "label": "Split by words"
+        },
+        {
+          "value": "letters",
+          "label": "Split by letters"
+        }
+      ],
+      "default": "theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "sticker",
+      "name": "Sticker",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Sticker image or SVG"
+        },
+        {
+          "type": "range",
+          "id": "pos_x",
+          "label": "Horizontal position",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "pos_y",
+          "label": "Vertical position",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "size",
+          "label": "Sticker size",
+          "min": 32,
+          "max": 240,
+          "step": 4,
+          "unit": "px",
+          "default": 96
+        },
+        {
+          "type": "range",
+          "id": "rotation",
+          "label": "Base rotation",
+          "min": -45,
+          "max": 45,
+          "step": 1,
+          "unit": "deg",
+          "default": -8
+        },
+        {
+          "type": "select",
+          "id": "animation",
+          "label": "Animation type",
+          "options": [
+            {
+              "value": "none",
+              "label": "Static"
+            },
+            {
+              "value": "float",
+              "label": "Float"
+            },
+            {
+              "value": "wiggle",
+              "label": "Wiggle"
+            },
+            {
+              "value": "spin",
+              "label": "Spin"
+            },
+            {
+              "value": "peek",
+              "label": "Peek-in on scroll"
+            }
+          ],
+          "default": "float"
+        },
+        {
+          "type": "range",
+          "id": "speed",
+          "label": "Animation duration",
+          "min": 2,
+          "max": 16,
+          "step": 1,
+          "unit": "s",
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_mobile",
+          "label": "Hide this sticker on mobile",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Sticker Layer",
+      "blocks": [
+        {
+          "type": "sticker",
+          "settings": {
+            "pos_x": 8,
+            "pos_y": 24,
+            "size": 92,
+            "rotation": -10,
+            "animation": "float"
+          }
+        },
+        {
+          "type": "sticker",
+          "settings": {
+            "pos_x": 92,
+            "pos_y": 72,
+            "size": 84,
+            "rotation": 12,
+            "animation": "wiggle"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

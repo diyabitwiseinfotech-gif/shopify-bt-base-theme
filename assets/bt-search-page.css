@@ -1,0 +1,9 @@
+/* Search Page */
+.template-search__search .field {
+    border-radius: var(--bt-button-radius);
+}
+
+.template-search__results .bt-collection-grid {
+    margin-top: 2rem;
+}
+

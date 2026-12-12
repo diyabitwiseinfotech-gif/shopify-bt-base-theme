@@ -1,0 +1,54 @@
+{%- comment -%}
+  1-Click Upsell Strip rendered inside Cart Drawer.
+  Suggests up to 2 available products from bt_cart_upsell_collection (or collections.all) not already in cart.
+{%- endcomment -%}
+
+{%- liquid
+  assign upsell_col = settings.bt_cart_upsell_collection | default: collections.all
+  assign cart_product_ids = ','
+  for item in cart.items
+    assign cart_product_ids = cart_product_ids | append: item.product_id | append: ','
+  endfor
+  assign rendered_upsells = 0
+-%}
+
+{%- if settings.bt_cart_upsell_enable and upsell_col != blank and upsell_col.products_count > 0 -%}
+  <div class="bt-cart-upsell" data-bt-cart-upsell>
+    <p class="bt-cart-upsell__heading">{{ settings.bt_cart_upsell_heading | default: 'Complete Your Order' | escape }}</p>
+    <div class="bt-cart-upsell__list">
+      {%- for prod in upsell_col.products limit: 10 -%}
+        {%- assign pid_probe = ',' | append: prod.id | append: ',' -%}
+        {%- if prod.available and rendered_upsells < 2 -%}
+          {%- unless cart_product_ids contains pid_probe -%}
+            {%- assign up_var = prod.selected_or_first_available_variant -%}
+            {%- assign up_alt = prod.title | escape -%}
+            {%- assign rendered_upsells = rendered_upsells | plus: 1 -%}
+            <div class="bt-cart-upsell__item">
+              <a href="{{ prod.url }}" class="bt-cart-upsell__media" aria-label="{{ up_alt }}">
+                {%- if prod.featured_image -%}
+                  {{
+                    prod.featured_image
+                    | image_url: width: 120
+                    | image_tag: loading: 'lazy', width: 48, height: 58, alt: up_alt, class: 'bt-cart-upsell__img'
+                  }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'bt-cart-upsell__img' }}
+                {%- endif -%}
+              </a>
+              <div class="bt-cart-upsell__info">
+                <a href="{{ prod.url }}" class="bt-cart-upsell__title">{{ prod.title | escape }}</a>
+                <span class="bt-cart-upsell__price">{{ up_var.price | money }}</span>
+              </div>
+              <form action="{{ routes.cart_add_url }}" method="post" data-bt-atc-form>
+                <input type="hidden" name="id" value="{{ up_var.id }}">
+                <button type="submit" class="bt-btn bt-btn--small bt-cart-upsell__btn" data-bt-add-to-cart>
+                  + Add
+                </button>
+              </form>
+            </div>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}

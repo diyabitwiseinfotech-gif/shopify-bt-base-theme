@@ -1,0 +1,24 @@
+{
+  "name": "games",
+  "defaultStyle": "bold-dark",
+  "defaultMotion": "expressive",
+  "structure": {
+    "bt_card_style": "hud-stat",
+    "bt_cart_style": "loadout-xp-drawer",
+    "bt_header_layout": "hud-pill-center",
+    "bt_footer_layout": "3-columns",
+    "bt_footer_tone": "dark",
+    "bt_free_shipping_threshold": 100,
+    "bt_free_shipping_text": "Load [amount] more XP for LVL 2 Free Express",
+    "bt_free_shipping_unlocked_text": "MAX TIER UNLOCKED · Free Express Dispatch!",
+    "bt_kit_menu_handle": "games-menu",
+    "bt_kit_fallback_links": "Platforms|/collections/all :: PC|/collections/pc; PlayStation|/collections/playstation; Xbox|/collections/xbox; Nintendo|/collections/nintendo\nTop Sellers|/collections/best-sellers\nPre-Orders|/collections/pre-orders\nGear & Audio|/collections/all\nNews|/blogs/news"
+  },
+  "templates": [
+    "index.json",
+    "collection.json",
+    "product.json",
+    "blog.json",
+    "article.json"
+  ]
+}

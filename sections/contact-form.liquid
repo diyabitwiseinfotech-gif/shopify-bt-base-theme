@@ -1,3 +1,6 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-contact.css', blocking: bt_above_fold -%}
 {{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}

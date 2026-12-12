@@ -3,13 +3,23 @@
 {%- endcomment -%}
 
 <div class="bt-faq">
+  {%- liquid
+    assign faq_title = heading_text | default: page.title | default: 'Frequently Asked Questions'
+    assign faq_tag = 'h1'
+    if template.name == 'index' or template.suffix contains 'home'
+      assign faq_tag = 'h2'
+    endif
+    assign faq_rich_sub = intro_text
+    if faq_rich_sub == blank and page.content != blank
+      assign faq_rich_sub = page.content
+    endif
+  -%}
   <div class="bt-faq__header">
-    <h1 class="bt-section-title">{{ heading_text | default: page.title | default: 'Frequently Asked Questions' | escape }}</h1>
-    {%- if intro_text != blank -%}
-      <div class="bt-faq__intro rte">{{ intro_text }}</div>
-    {%- elsif page.content != blank -%}
-      <div class="bt-faq__intro rte">{{ page.content }}</div>
-    {%- endif -%}
+    {%- render 'bt-section-heading',
+      title: faq_title,
+      richtext_subtitle: faq_rich_sub,
+      heading_tag: faq_tag
+    -%}
   </div>
 
   <div class="bt-faq__list">

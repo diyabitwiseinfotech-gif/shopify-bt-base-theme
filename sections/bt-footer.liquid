@@ -1,4 +1,5 @@
-{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+{%- render 'bt-stylesheet', asset: 'bt-footer.css', blocking: false -%}
+{%- render 'bt-stylesheet', asset: 'component-list-social.css', blocking: false -%}
 
 {%- liquid
   assign footer_logo = section.settings.logo | default: settings.logo
@@ -13,14 +14,29 @@
   if settings.social_facebook_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_tiktok_link != blank or settings.social_twitter_link != blank or settings.social_pinterest_link != blank or settings.social_snapchat_link != blank or settings.social_tumblr_link != blank or settings.social_vimeo_link != blank
     assign has_social_icons = true
   endif
+  capture bt_demo_key
+    render 'bt-demo-home-key'
+  endcapture
+  assign bt_demo_key = bt_demo_key | strip
+
   assign footer_layout = section.settings.bt_footer_layout | default: 'theme'
   if footer_layout == 'theme'
-    assign footer_layout = settings.bt_footer_layout | default: '4-columns'
+    if bt_demo_key != blank
+      assign k_fl = 'bt_demo_' | append: bt_demo_key | append: '_footer_layout'
+      assign footer_layout = settings[k_fl] | default: settings.bt_footer_layout | default: '4-columns'
+    else
+      assign footer_layout = settings.bt_footer_layout | default: '4-columns'
+    endif
   endif
 
   assign footer_tone = section.settings.bt_footer_tone | default: 'theme'
   if footer_tone == 'theme'
-    assign footer_tone = settings.bt_footer_tone | default: 'light'
+    if bt_demo_key != blank
+      assign k_ft = 'bt_demo_' | append: bt_demo_key | append: '_footer_tone'
+      assign footer_tone = settings[k_ft] | default: settings.bt_footer_tone | default: 'light'
+    else
+      assign footer_tone = settings.bt_footer_tone | default: 'light'
+    endif
   endif
 
   assign resolved_scheme = section.settings.color_scheme
@@ -31,10 +47,11 @@
   endif
 -%}
 
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
 <footer
   class="bt-footer bt-footer--layout-{{ footer_layout }} bt-footer--tone-{{ footer_tone }} color-{{ resolved_scheme }} gradient"
   id="bt-section-{{ section.id }}"
->
+  {{ bt_reveal }}>
   <div class="bt-container">
     <div
       class="bt-footer__grid"
@@ -251,7 +268,9 @@
   "tag": "div",
   "class": "bt-footer-section",
   "enabled_on": {
-    "groups": ["footer"]
+    "groups": [
+      "footer"
+    ]
   },
   "max_blocks": 4,
   "settings": [
@@ -260,10 +279,22 @@
       "id": "bt_footer_layout",
       "label": "Footer layout override",
       "options": [
-        { "value": "theme", "label": "Use theme setting" },
-        { "value": "4-columns", "label": "4-column classic" },
-        { "value": "3-columns", "label": "3-column compact" },
-        { "value": "centered", "label": "Centered stacked" }
+        {
+          "value": "theme",
+          "label": "Use theme setting"
+        },
+        {
+          "value": "4-columns",
+          "label": "4-column classic"
+        },
+        {
+          "value": "3-columns",
+          "label": "3-column compact"
+        },
+        {
+          "value": "centered",
+          "label": "Centered stacked"
+        }
       ],
       "default": "theme"
     },
@@ -272,10 +303,22 @@
       "id": "bt_footer_tone",
       "label": "Footer tone override",
       "options": [
-        { "value": "theme", "label": "Use theme setting" },
-        { "value": "light", "label": "Light surface" },
-        { "value": "dark", "label": "Dark surface" },
-        { "value": "accent", "label": "Accent surface" }
+        {
+          "value": "theme",
+          "label": "Use theme setting"
+        },
+        {
+          "value": "light",
+          "label": "Light surface"
+        },
+        {
+          "value": "dark",
+          "label": "Dark surface"
+        },
+        {
+          "value": "accent",
+          "label": "Accent surface"
+        }
       ],
       "default": "theme"
     },
@@ -418,6 +461,54 @@
       "step": 4,
       "unit": "px",
       "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
     }
   ],
   "blocks": [

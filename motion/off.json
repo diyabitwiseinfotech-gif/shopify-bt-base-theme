@@ -1,0 +1,19 @@
+{
+  "name": "Off",
+  "slug": "off",
+  "description": "No site-wide automatic animations. bt-motion.css and bt-motion.js do not load at all (0 KB overhead). Standalone sections added in the editor still work independently.",
+  "settings": {
+    "bt_motion_level": "off",
+    "bt_motion_speed": "normal",
+    "bt_motion_easing": "smooth",
+    "bt_motion_headline": "none",
+    "bt_motion_parallax": "off",
+    "bt_motion_parallax_mobile": false,
+    "bt_motion_magnetic": "off",
+    "bt_motion_card_tilt": "off",
+    "bt_motion_fly_to_cart": "off",
+    "bt_motion_page_transitions": "off",
+    "bt_motion_vt_style": "fade",
+    "bt_entry_mode": "off"
+  }
+}

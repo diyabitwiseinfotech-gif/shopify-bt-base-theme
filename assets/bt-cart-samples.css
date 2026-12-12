@@ -1,0 +1,47 @@
+/* Cart Variant: Botanical Sample Picker Drawer */
+.bt-drawer--sample-picker-drawer .bt-drawer__panel {
+  border-radius: var(--bt-border-radius, 16px) 0 0 var(--bt-border-radius, 16px);
+}
+
+.bt-cart-samples {
+  padding: 1.2rem 2rem;
+  border-top: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+}
+
+.bt-cart-samples__title {
+  margin: 0 0 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bt-cart-samples__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.bt-cart-sample {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(var(--color-background));
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.bt-cart-gift-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  font-size: 1.15rem;
+  cursor: pointer;
+}

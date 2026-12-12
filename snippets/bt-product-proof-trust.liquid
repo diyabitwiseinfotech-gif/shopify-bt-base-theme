@@ -1,0 +1,70 @@
+{% comment %}theme-check-disable UndefinedObject{% endcomment %}
+{%- comment -%}
+  Product social proof + stock urgency ('proof') and checkout trust bar ('trust') blocks for main-product.
+  Parameters: mode ('proof'|'trust'), block, product
+{%- endcomment -%}
+
+{%- if mode == 'proof' -%}
+  {%- liquid
+    assign meta_rating = product.metafields.reviews.rating.value.rating | default: block.settings.rating_value | default: '4.9'
+    assign meta_count = product.metafields.reviews.rating_count | default: block.settings.review_count | default: 128
+    assign inv_qty = product.selected_or_first_available_variant.inventory_quantity | default: 0
+    assign inv_mgmt = product.selected_or_first_available_variant.inventory_management
+    assign stock_text = block.settings.in_stock_label | default: 'In stock · Ships in 24h'
+    assign is_low_stock = false
+    if product.available == false
+      assign stock_text = block.settings.sold_out_label | default: 'Restocking soon'
+    elsif inv_mgmt == 'shopify' and inv_qty > 0 and inv_qty <= 5
+      assign is_low_stock = true
+      assign stock_text = 'Only ' | append: inv_qty | append: ' left in stock'
+    endif
+  -%}
+  <div class="bt-social-proof" {{ block.shopify_attributes }}>
+    {%- if block.settings.show_rating -%}
+      <div class="bt-social-proof__rating" aria-label="{{ meta_rating }} out of 5 stars based on {{ meta_count }} reviews">
+        <span class="bt-social-proof__stars" aria-hidden="true">
+          {%- for i in (1..5) -%}
+            <svg viewBox="0 0 20 20" fill="currentColor" focusable="false">
+              <path d="M10 1.5l2.57 5.2 5.74.84-4.15 4.05.98 5.72L10 14.6l-5.14 2.71.98-5.72L1.69 7.54l5.74-.84L10 1.5z"/>
+            </svg>
+          {%- endfor -%}
+        </span>
+        <span class="bt-social-proof__score">{{ meta_rating }}</span>
+        <span class="bt-social-proof__count">({{ meta_count }} reviews)</span>
+      </div>
+    {%- endif -%}
+    {%- if block.settings.show_stock -%}
+      <span class="bt-stock-pill{% unless product.available %} bt-stock-pill--out{% endunless %}{% if is_low_stock %} bt-stock-pill--low{% endif %}">
+        <span class="bt-stock-pill__dot" aria-hidden="true"></span>
+        <span>{{ stock_text | escape }}</span>
+      </span>
+    {%- endif -%}
+  </div>
+{%- elsif mode == 'trust' -%}
+  <div class="bt-trust-bar" role="list" {{ block.shopify_attributes }}>
+    {%- if block.settings.item_1 != blank -%}
+      <div class="bt-trust-bar__item" role="listitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false">
+          <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+        <span>{{ block.settings.item_1 | escape }}</span>
+      </div>
+    {%- endif -%}
+    {%- if block.settings.item_2 != blank -%}
+      <div class="bt-trust-bar__item" role="listitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+        </svg>
+        <span>{{ block.settings.item_2 | escape }}</span>
+      </div>
+    {%- endif -%}
+    {%- if block.settings.item_3 != blank -%}
+      <div class="bt-trust-bar__item" role="listitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span>{{ block.settings.item_3 | escape }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

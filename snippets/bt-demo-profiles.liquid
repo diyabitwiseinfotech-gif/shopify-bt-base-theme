@@ -1,0 +1,178 @@
+{% comment %}theme-check-disable UndefinedObject{% endcomment %}
+{%- comment -%}
+  Outputs active demo profiles and applies persisted active demo attributes synchronously in <head>.
+  Parameters: bt_demo_key - Explicit demo key resolved from a page.home-* template.
+{%- endcomment -%}
+
+{%- if settings.bt_enable_demo_home_themes -%}
+  {%- liquid
+    assign bt_root_kit_key = settings.bt_kit_menu_handle | remove: '-menu' | strip
+    if bt_root_kit_key == 'automobiles'
+      assign bt_root_kit_key = 'auto'
+    endif
+    if bt_root_kit_key == blank
+      assign bt_root_kit_key = 'beauty'
+    endif
+    assign bt_current_ssr_key = bt_demo_key | default: bt_root_kit_key | strip
+  -%}
+  <script id="bt-demo-profiles-data" type="application/json">
+    {
+      "ssrKey": {{ bt_current_ssr_key | json }},
+      "rootKey": {{ bt_root_kit_key | json }},
+      "isExplicitPage": {% if bt_demo_key != blank or template.name == 'index' %}true{% else %}false{% endif %},
+      "isHomeIndex": {% if template.name == 'index' %}true{% else %}false{% endif %},
+      "explicitKey": {{ bt_demo_key | json }},
+      "profiles": {
+        "beauty": {
+          "buttonStyle": {{ settings.bt_demo_beauty_button_style | default: 'filled' | json }},
+          "cardStyle": "editorial-swatch",
+          "collectionLayout": "editorial-rail",
+          "productLayout": "sticky-routine",
+          "cartStyle": "sample-picker-drawer",
+          "headerLayout": {{ settings.bt_demo_beauty_header_layout | default: 'stacked-editorial' | json }},
+          "footerLayout": {{ settings.bt_demo_beauty_footer_layout | default: 'centered' | json }},
+          "footerTone": {{ settings.bt_demo_beauty_footer_tone | default: 'light' | json }},
+          "motionLevel": "subtle",
+          "magnetic": "false",
+          "tilt": "false",
+          "flyCart": "false",
+          "viewTransitions": "false"
+        },
+        "auto": {
+          "buttonStyle": {{ settings.bt_demo_auto_button_style | default: 'filled' | json }},
+          "cardStyle": "spec-sheet",
+          "collectionLayout": "parts-catalog",
+          "productLayout": "garage-spec",
+          "cartStyle": "parts-po-table",
+          "headerLayout": {{ settings.bt_demo_auto_header_layout | default: 'vehicle-bar-header' | json }},
+          "footerLayout": {{ settings.bt_demo_auto_footer_layout | default: '4-columns' | json }},
+          "footerTone": {{ settings.bt_demo_auto_footer_tone | default: 'dark' | json }},
+          "motionLevel": "playful",
+          "magnetic": "true",
+          "tilt": "true",
+          "flyCart": "true",
+          "viewTransitions": "false"
+        },
+        "games": {
+          "buttonStyle": {{ settings.bt_demo_games_button_style | default: 'outline' | json }},
+          "cardStyle": "hud-stat",
+          "collectionLayout": "arcade-rows",
+          "productLayout": "hud-showcase",
+          "cartStyle": "loadout-xp-drawer",
+          "headerLayout": {{ settings.bt_demo_games_header_layout | default: 'hud-pill-center' | json }},
+          "footerLayout": {{ settings.bt_demo_games_footer_layout | default: '3-columns' | json }},
+          "footerTone": {{ settings.bt_demo_games_footer_tone | default: 'dark' | json }},
+          "motionLevel": "expressive",
+          "magnetic": "true",
+          "tilt": "true",
+          "flyCart": "true",
+          "viewTransitions": "true"
+        },
+        "fashion": {
+          "buttonStyle": {{ settings.bt_demo_fashion_button_style | default: 'filled' | json }},
+          "cardStyle": "lookbook-hover",
+          "collectionLayout": "lookbook-feed",
+          "productLayout": "stacked-atelier",
+          "cartStyle": "minimal-editorial-page",
+          "headerLayout": {{ settings.bt_demo_fashion_header_layout | default: 'minimal-editorial-bar' | json }},
+          "footerLayout": {{ settings.bt_demo_fashion_footer_layout | default: '4-columns' | json }},
+          "footerTone": {{ settings.bt_demo_fashion_footer_tone | default: 'light' | json }},
+          "motionLevel": "subtle",
+          "magnetic": "false",
+          "tilt": "false",
+          "flyCart": "false",
+          "viewTransitions": "false"
+        },
+        "coffee": {
+          "buttonStyle": {{ settings.bt_demo_coffee_button_style | default: 'outline' | json }},
+          "cardStyle": "bag-label",
+          "collectionLayout": "roast-shelf",
+          "productLayout": "roastery",
+          "cartStyle": "sub-roast-drawer",
+          "headerLayout": {{ settings.bt_demo_coffee_header_layout | default: 'logo-centered' | json }},
+          "footerLayout": {{ settings.bt_demo_coffee_footer_layout | default: '3-columns' | json }},
+          "footerTone": {{ settings.bt_demo_coffee_footer_tone | default: 'dark' | json }},
+          "motionLevel": "playful",
+          "magnetic": "true",
+          "tilt": "true",
+          "flyCart": "true",
+          "viewTransitions": "false"
+        }
+      },
+      "cssMap": {
+        "stacked-editorial": {{ 'bt-header-stacked.css' | asset_url | json }},
+        "hud-pill-center": {{ 'bt-header-hud.css' | asset_url | json }},
+        "vehicle-bar-header": {{ 'bt-header-vehicle.css' | asset_url | json }},
+        "minimal-editorial-bar": {{ 'bt-header-minimal.css' | asset_url | json }},
+        "bag-label": {{ 'bt-card-bag-label.css' | asset_url | json }},
+        "editorial-swatch": {{ 'bt-card-editorial-swatch.css' | asset_url | json }},
+        "hud-stat": {{ 'bt-card-hud-stat.css' | asset_url | json }},
+        "spec-sheet": {{ 'bt-card-spec-sheet.css' | asset_url | json }},
+        "lookbook-hover": {{ 'bt-card-lookbook-hover.css' | asset_url | json }},
+        "roast-shelf": {{ 'bt-collection-roast.css' | asset_url | json }},
+        "arcade-rows": {{ 'bt-collection-arcade.css' | asset_url | json }},
+        "parts-catalog": {{ 'bt-collection-parts.css' | asset_url | json }},
+        "editorial-rail": {{ 'bt-collection-lookbook.css' | asset_url | json }},
+        "lookbook-feed": {{ 'bt-collection-lookbook.css' | asset_url | json }},
+        "roastery": {{ 'bt-product-roastery.css' | asset_url | json }},
+        "sticky-routine": {{ 'bt-product-routine.css' | asset_url | json }},
+        "hud-showcase": {{ 'bt-product-hud.css' | asset_url | json }},
+        "garage-spec": {{ 'bt-product-garage.css' | asset_url | json }},
+        "stacked-atelier": {{ 'bt-product-stacked.css' | asset_url | json }},
+        "sub-roast-drawer": {{ 'bt-cart-roastery.css' | asset_url | json }},
+        "sample-picker-drawer": {{ 'bt-cart-samples.css' | asset_url | json }},
+        "loadout-xp-drawer": {{ 'bt-cart-loadout.css' | asset_url | json }},
+        "parts-po-table": {{ 'bt-cart-parts.css' | asset_url | json }},
+        "minimal-editorial-page": {{ 'bt-cart-minimal.css' | asset_url | json }}
+      }
+    }
+  </script>
+  <script>
+    (function () {
+      try {
+        var el = document.getElementById('bt-demo-profiles-data');
+        if (!el) return;
+        var cfg = JSON.parse(el.textContent);
+        var params = new URLSearchParams(window.location.search);
+        var qDemo = params.get('demo');
+        var active = cfg.explicitKey || '';
+        if (qDemo && cfg.profiles[qDemo]) {
+          active = qDemo;
+          sessionStorage.setItem('btActiveDemo', active);
+        } else if (cfg.explicitKey && cfg.profiles[cfg.explicitKey]) {
+          active = cfg.explicitKey;
+          sessionStorage.setItem('btActiveDemo', active);
+        } else if (cfg.isHomeIndex) {
+          active = cfg.rootKey;
+          sessionStorage.setItem('btActiveDemo', active);
+        } else {
+          var saved = sessionStorage.getItem('btActiveDemo');
+          if (saved && cfg.profiles[saved]) {
+            active = saved;
+          } else {
+            active = cfg.rootKey;
+          }
+        }
+        cfg.activeKey = active;
+        window.__btDemoConfig = cfg;
+        var root = document.documentElement;
+        if (active && active !== cfg.explicitKey && active !== cfg.rootKey) {
+          root.setAttribute('data-bt-demo', active);
+        } else if (cfg.explicitKey) {
+          root.setAttribute('data-bt-demo', cfg.explicitKey);
+        } else if (active === cfg.rootKey && active) {
+          root.setAttribute('data-bt-demo', active);
+        }
+        var p = cfg.profiles[active];
+        if (p) {
+          root.setAttribute('data-bt-button-style', p.buttonStyle);
+          root.setAttribute('data-bt-motion', p.motionLevel);
+          root.setAttribute('data-bt-magnetic', p.magnetic);
+          root.setAttribute('data-bt-tilt', p.tilt);
+          root.setAttribute('data-bt-fly-cart', p.flyCart);
+          root.setAttribute('data-bt-view-transitions', p.viewTransitions);
+        }
+      } catch (e) {}
+    })();
+  </script>
+{%- endif -%}

@@ -1,3 +1,6 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-vehicle-finder.css', blocking: bt_above_fold -%}
 <script src="{{ 'bt-niche.js' | asset_url }}" defer="defer"></script>
 
 {%- capture vehicle_rules_json -%}
@@ -14,10 +17,11 @@
 ]
 {%- endcapture -%}
 
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
 <div
   class="bt-vehicle-finder bt-surface--{{ section.settings.surface_style }}"
   id="bt-section-{{ section.id }}"
->
+  {{ bt_reveal }}>
   <div class="bt-container">
     <bt-vehicle-finder
       class="bt-vehicle-finder__box bt-vehicle-finder__box--{{ section.settings.layout }}"
@@ -26,12 +30,11 @@
     >
       {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
         <div class="bt-vehicle-finder__header">
-          {%- if section.settings.heading != blank -%}
-            <h2 class="bt-section-title">{{ section.settings.heading | escape }}</h2>
-          {%- endif -%}
-          {%- if section.settings.subheading != blank -%}
-            <p class="bt-section-subtitle">{{ section.settings.subheading | escape }}</p>
-          {%- endif -%}
+          {%- render 'bt-section-heading',
+            title: section.settings.heading,
+            subtitle: section.settings.subheading,
+            headline_animation: section.settings.headline_animation
+          -%}
         </div>
       {%- endif -%}
 
@@ -117,20 +120,60 @@
   "class": "bt-vehicle-finder-section",
   "max_blocks": 50,
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Find Parts For Your Vehicle" },
-    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Select make, model, and year to jump straight to compatible parts." },
-    { "type": "text", "id": "make_label", "label": "Make label", "default": "Make" },
-    { "type": "text", "id": "model_label", "label": "Model label", "default": "Model" },
-    { "type": "text", "id": "year_label", "label": "Year label", "default": "Year" },
-    { "type": "text", "id": "button_label", "label": "Submit button label", "default": "Find Parts" },
-    { "type": "url", "id": "fallback_url", "label": "Fallback URL when no match" },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find Parts For Your Vehicle"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Select make, model, and year to jump straight to compatible parts."
+    },
+    {
+      "type": "text",
+      "id": "make_label",
+      "label": "Make label",
+      "default": "Make"
+    },
+    {
+      "type": "text",
+      "id": "model_label",
+      "label": "Model label",
+      "default": "Model"
+    },
+    {
+      "type": "text",
+      "id": "year_label",
+      "label": "Year label",
+      "default": "Year"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Submit button label",
+      "default": "Find Parts"
+    },
+    {
+      "type": "url",
+      "id": "fallback_url",
+      "label": "Fallback URL when no match"
+    },
     {
       "type": "select",
       "id": "layout",
       "label": "Finder box layout",
       "options": [
-        { "value": "horizontal", "label": "Horizontal bar" },
-        { "value": "card", "label": "Centered card" }
+        {
+          "value": "horizontal",
+          "label": "Horizontal bar"
+        },
+        {
+          "value": "card",
+          "label": "Centered card"
+        }
       ],
       "default": "horizontal"
     },
@@ -139,27 +182,157 @@
       "id": "surface_style",
       "label": "Background surface",
       "options": [
-        { "value": "secondary", "label": "Secondary surface" },
-        { "value": "accent", "label": "Accent surface" },
-        { "value": "default", "label": "Page background" }
+        {
+          "value": "secondary",
+          "label": "Secondary surface"
+        },
+        {
+          "value": "accent",
+          "label": "Accent surface"
+        },
+        {
+          "value": "default",
+          "label": "Page background"
+        }
       ],
       "default": "secondary"
     },
-    { "type": "header", "content": "Section spacing" },
-    { "type": "checkbox", "id": "use_custom_spacing", "label": "Override global section spacing", "default": false },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_spacing",
+      "label": "Override global section spacing",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "words",
+          "label": "Split by words"
+        },
+        {
+          "value": "letters",
+          "label": "Split by letters"
+        }
+      ],
+      "default": "theme"
+    }
   ],
   "blocks": [
     {
       "type": "vehicle_rule",
       "name": "Vehicle option",
       "settings": [
-        { "type": "text", "id": "make", "label": "Make", "default": "Toyota" },
-        { "type": "text", "id": "model", "label": "Model", "default": "Camry" },
-        { "type": "text", "id": "year", "label": "Year / Range", "default": "2020-2024" },
-        { "type": "collection", "id": "collection", "label": "Target collection" },
-        { "type": "url", "id": "custom_url", "label": "Custom URL override (optional)" }
+        {
+          "type": "text",
+          "id": "make",
+          "label": "Make",
+          "default": "Toyota"
+        },
+        {
+          "type": "text",
+          "id": "model",
+          "label": "Model",
+          "default": "Camry"
+        },
+        {
+          "type": "text",
+          "id": "year",
+          "label": "Year / Range",
+          "default": "2020-2024"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Target collection"
+        },
+        {
+          "type": "url",
+          "id": "custom_url",
+          "label": "Custom URL override (optional)"
+        }
       ]
     }
   ],
@@ -167,10 +340,38 @@
     {
       "name": "BT Vehicle finder",
       "blocks": [
-        { "type": "vehicle_rule", "settings": { "make": "Toyota", "model": "Camry", "year": "2020-2024" } },
-        { "type": "vehicle_rule", "settings": { "make": "Toyota", "model": "RAV4", "year": "2019-2024" } },
-        { "type": "vehicle_rule", "settings": { "make": "Ford", "model": "F-150", "year": "2021-2024" } },
-        { "type": "vehicle_rule", "settings": { "make": "Honda", "model": "Civic", "year": "2022-2025" } }
+        {
+          "type": "vehicle_rule",
+          "settings": {
+            "make": "Toyota",
+            "model": "Camry",
+            "year": "2020-2024"
+          }
+        },
+        {
+          "type": "vehicle_rule",
+          "settings": {
+            "make": "Toyota",
+            "model": "RAV4",
+            "year": "2019-2024"
+          }
+        },
+        {
+          "type": "vehicle_rule",
+          "settings": {
+            "make": "Ford",
+            "model": "F-150",
+            "year": "2021-2024"
+          }
+        },
+        {
+          "type": "vehicle_rule",
+          "settings": {
+            "make": "Honda",
+            "model": "Civic",
+            "year": "2022-2025"
+          }
+        }
       ]
     }
   ]

@@ -1,0 +1,75 @@
+{%- liquid
+  assign entry_mode = settings.bt_entry_mode | default: 'off'
+  assign min_age_str = settings.bt_age_gate_min_age | default: 18 | append: ''
+  assign msg_text = settings.bt_entry_message | default: 'Welcome' | replace: '[age]', min_age_str
+  assign confirm_text = settings.bt_age_gate_confirm_label | default: 'I am [age]+ — Enter' | replace: '[age]', min_age_str
+  assign preloader_ms = settings.bt_preloader_duration | default: 600 | at_most: 900
+-%}
+{%- if entry_mode != 'off' -%}
+  <div
+    class="bt-entry bt-entry--{{ entry_mode }}"
+    data-bt-entry-screen
+    data-entry-mode="{{ entry_mode }}"
+    data-preloader-ms="{{ preloader_ms }}"
+    data-cookie-days="{{ settings.bt_entry_cookie_days | default: 30 }}"
+    data-decline-msg="{{ settings.bt_age_gate_decline_msg | escape }}"
+    style="--bt-preloader-ms: {{ preloader_ms }}ms;"
+    {% if entry_mode == 'age_gate' %}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="BtEntryHeading"
+      hidden
+    {% else %}
+      aria-hidden="true"
+    {% endif %}
+  >
+    {%- if entry_mode == 'preloader' -%}
+      <script>
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('bt_preloader_seen') === '1') {
+          document.currentScript.parentElement.setAttribute('hidden', '');
+        }
+      </script>
+    {%- endif -%}
+
+    <div class="bt-entry__card">
+      {%- if settings.bt_entry_logo != blank -%}
+        {{
+          settings.bt_entry_logo
+          | image_url: width: 320
+          | image_tag:
+            loading: 'eager',
+            widths: '160, 320',
+            alt: shop.name,
+            class: 'bt-entry__logo'
+        }}
+      {%- endif -%}
+
+      {%- if settings.bt_entry_heading != blank -%}
+        <h2 id="BtEntryHeading" class="bt-entry__heading">{{ settings.bt_entry_heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if entry_mode == 'preloader' -%}
+        <div class="bt-entry__bar" aria-hidden="true">
+          <span class="bt-entry__bar-fill"></span>
+        </div>
+      {%- else -%}
+        {%- if msg_text != blank -%}
+          <p class="bt-entry__msg">{{ msg_text | escape }}</p>
+        {%- endif -%}
+
+        <div class="bt-entry__actions">
+          <button type="button" class="bt-btn" data-bt-entry-confirm>
+            {{ confirm_text | escape }}
+          </button>
+          {%- if settings.bt_age_gate_decline_label != blank -%}
+            <button type="button" class="bt-btn bt-entry__decline-btn" data-bt-entry-decline>
+              {{ settings.bt_age_gate_decline_label | escape }}
+            </button>
+          {%- endif -%}
+        </div>
+
+        <p class="bt-entry__notice" data-bt-entry-notice aria-live="polite"></p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

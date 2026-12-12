@@ -1,3 +1,7 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-slider.css', blocking: bt_above_fold -%}
+{%- render 'bt-stylesheet', asset: 'bt-category-carousel.css', blocking: bt_above_fold -%}
 <script src="{{ 'bt-slider.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
@@ -24,17 +28,15 @@
 }
 {%- endcapture -%}
 
-<div class="bt-category-carousel" id="bt-section-{{ section.id }}">
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'stagger' -%}{%- endcapture -%}
+<div class="bt-category-carousel" id="bt-section-{{ section.id }}" {{ bt_reveal }}>
   <div class="bt-container">
-    {%- if section.settings.heading != blank -%}
-      <div class="bt-section-header">
-        <div>
-          <h2 class="bt-section-title">{{ section.settings.heading | escape }}</h2>
-          {%- if section.settings.subheading != blank -%}
-            <p class="bt-section-subtitle">{{ section.settings.subheading | escape }}</p>
-          {%- endif -%}
-        </div>
-      </div>
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.heading,
+        subtitle: section.settings.subheading,
+        headline_animation: section.settings.headline_animation
+      -%}
     {%- endif -%}
 
     <bt-swiper
@@ -154,9 +156,18 @@
       "id": "image_shape",
       "label": "Image shape",
       "options": [
-        { "value": "circle", "label": "Circle" },
-        { "value": "square", "label": "Square" },
-        { "value": "portrait", "label": "Portrait (4:5)" }
+        {
+          "value": "circle",
+          "label": "Circle"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        }
       ],
       "default": "circle"
     },
@@ -189,9 +200,18 @@
       "id": "items_mobile",
       "label": "Items per view (mobile)",
       "options": [
-        { "value": "2", "label": "2" },
-        { "value": "2.3", "label": "2.3 (peek)" },
-        { "value": "3", "label": "3" }
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "2.3",
+          "label": "2.3 (peek)"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
       ],
       "default": "2"
     },
@@ -236,6 +256,78 @@
       "step": 4,
       "unit": "px",
       "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "words",
+          "label": "Split by words"
+        },
+        {
+          "value": "letters",
+          "label": "Split by letters"
+        }
+      ],
+      "default": "theme"
     }
   ],
   "blocks": [
@@ -270,11 +362,36 @@
     {
       "name": "BT Category carousel",
       "blocks": [
-        { "type": "category", "settings": { "title": "Category 1" } },
-        { "type": "category", "settings": { "title": "Category 2" } },
-        { "type": "category", "settings": { "title": "Category 3" } },
-        { "type": "category", "settings": { "title": "Category 4" } },
-        { "type": "category", "settings": { "title": "Category 5" } }
+        {
+          "type": "category",
+          "settings": {
+            "title": "Category 1"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Category 2"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Category 3"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Category 4"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Category 5"
+          }
+        }
       ]
     }
   ]

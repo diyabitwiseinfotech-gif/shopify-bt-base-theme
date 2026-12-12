@@ -1,0 +1,16 @@
+{%- comment -%}
+  Product tabs, size chart modals, and sticky ATC bar for main-product.
+  Params: section, product
+{%- endcomment -%}
+{%- if section.settings.bt_enable_tabs -%}
+  {% render 'bt-product-tabs', section: section, product: product %}
+{%- endif -%}
+
+{%- assign bt_size_charts = section.blocks | where: 'type', 'bt_size_chart' -%}
+{%- for block in bt_size_charts -%}
+  {% render 'bt-product-size-chart-modal', block: block, section: section %}
+{%- endfor -%}
+
+{%- if section.settings.bt_enable_sticky_atc -%}
+  {% render 'bt-product-sticky-atc', section: section, product: product %}
+{%- endif -%}

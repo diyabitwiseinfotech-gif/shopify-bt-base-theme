@@ -1,22 +1,24 @@
-<div class="bt-blog-posts" id="bt-section-{{ section.id }}">
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-blog-posts.css', blocking: bt_above_fold -%}
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'stagger' -%}{%- endcapture -%}
+<div class="bt-blog-posts" id="bt-section-{{ section.id }}" {{ bt_reveal }}>
   <div class="bt-container">
     {%- if section.settings.heading != blank or section.settings.show_view_all -%}
-      <div class="bt-section-header">
-        <div>
-          {%- if section.settings.heading != blank -%}
-            <h2 class="bt-section-title">{{ section.settings.heading | escape }}</h2>
-          {%- endif -%}
-          {%- if section.settings.subheading != blank -%}
-            <p class="bt-section-subtitle">{{ section.settings.subheading | escape }}</p>
-          {%- endif -%}
-        </div>
-
-        {%- if section.settings.show_view_all and section.settings.blog != blank -%}
-          <a href="{{ section.settings.blog.url }}" class="bt-section-link">
-            {{ section.settings.view_all_label | default: 'View all' | escape }}
-          </a>
-        {%- endif -%}
-      </div>
+      {%- liquid
+        assign blog_view_url = blank
+        if section.settings.show_view_all and section.settings.blog != blank
+          assign blog_view_url = section.settings.blog.url
+        endif
+        assign blog_view_label = section.settings.view_all_label | default: 'View all'
+      -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.heading,
+        subtitle: section.settings.subheading,
+        view_all_url: blog_view_url,
+        view_all_label: blog_view_label,
+        headline_animation: section.settings.headline_animation
+      -%}
     {%- endif -%}
 
     <div
@@ -238,6 +240,78 @@
       "step": 4,
       "unit": "px",
       "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "words",
+          "label": "Split by words"
+        },
+        {
+          "value": "letters",
+          "label": "Split by letters"
+        }
+      ],
+      "default": "theme"
     }
   ],
   "presets": [

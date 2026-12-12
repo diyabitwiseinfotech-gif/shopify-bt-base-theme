@@ -29,11 +29,17 @@ npm install
 
 ---
 
-## 3. Apply a Style Preset
+## 3. Apply a Store Kit, Style & Motion Preset
 
-1. Open [config/settings_data.json](../config/settings_data.json).
-2. Set `"current"` to `"Minimal"`, `"Bold"`, or `"Warm"` (see [README.md](../README.md#style-presets-minimal-bold-warm) for font/color pairings).
-3. Link Shopify CLI to the new store and start local preview:
+1. Ensure your working tree is clean and apply a kit (or override style/motion independently):
+   ```powershell
+   npm run use-kit <beauty|automobiles|games|fashion|coffee>
+   # Optional overrides:
+   npm run use-style <minimal|bold|warm|soft|bold-dark|neubrutalist>
+   npm run use-motion <off|subtle|playful|expressive>
+   ```
+   See [README.md](../README.md) and [docs/NEW-STORE-GUIDE.md](NEW-STORE-GUIDE.md) for all kit pairings, style presets, motion presets, and home/page variants.
+2. Link Shopify CLI to the new store and start local preview:
    ```bash
    shopify theme dev --store <new-store>.myshopify.com
    ```

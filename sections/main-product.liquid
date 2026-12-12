@@ -1,3 +1,5 @@
+{%- assign bt_prod_layout = section.settings.bt_product_layout | default: 'classic' -%}
+{%- render 'bt-product-layout-assets', bt_prod_layout: bt_prod_layout, section: section -%}
 <product-info
   id="MainProduct-{{ section.id }}"
   class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
@@ -41,14 +43,6 @@
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
-  <script src="{{ 'bt-product.js' | asset_url }}" defer="defer"></script>
-  {%- if section.settings.bt_enable_tabs -%}
-    <script src="{{ 'bt-tabs.js' | asset_url }}" defer="defer"></script>
-  {%- endif -%}
-  {%- assign bt_countdown_blocks = section.blocks | where: 'type', 'bt_countdown' -%}
-  {%- if bt_countdown_blocks.size > 0 -%}
-    <script src="{{ 'bt-countdown.js' | asset_url }}" defer="defer"></script>
-  {%- endif -%}
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -83,8 +77,12 @@
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
-      <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+      <div class="product bt-product-layout--{{ bt_prod_layout }} product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
+          {%- assign brew_ratio_val = product.metafields.custom.brew_ratio.value | default: section.settings.bt_roastery_brew_ratio | default: '1:16 Filter' -%}
+          {%- if bt_prod_layout == 'roastery' and brew_ratio_val != blank -%}
+            <span class="bt-roastery-gallery-pill">{{ brew_ratio_val | escape }}</span>
+          {%- endif -%}
           {% render 'product-media-gallery', variant_images: variant_images %}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
@@ -201,11 +199,13 @@
                     {%- endif -%}
                   </p>
                 {%- when 'description' -%}
-                  {%- if product.description != blank -%}
-                    <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                      {{ product.description }}
-                    </div>
-                  {%- endif -%}
+                  {%- unless section.settings.bt_enable_tabs -%}
+                    {%- if product.description != blank -%}
+                      <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                        {{ product.description }}
+                      </div>
+                    {%- endif -%}
+                  {%- endunless -%}
                 {%- when 'sku' -%}
                   <p
                     class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -695,6 +695,18 @@
                   {% render 'icon-with-text', block: block %}
                 {%- when 'bt_countdown' -%}
                   {% render 'bt-product-countdown', block: block, product: product %}
+                {%- when 'bt_subscription_builder' -%}
+                  {% render 'bt-subscription-builder', block: block, product: product, product_form_id: product_form_id %}
+                {%- when 'bt_routine_builder' -%}
+                  {% render 'bt-routine-builder', block: block, product: product %}
+                {%- when 'bt_fitment_badge' -%}
+                  {% render 'bt-fitment-badge', block: block, product: product %}
+                {%- when 'bt_hud_specs' -%}
+                  {% render 'bt-hud-specs', block: block, product: product %}
+                {%- when 'bt_social_proof' -%}
+                  {% render 'bt-product-proof-trust', mode: 'proof', block: block, product: product %}
+                {%- when 'bt_trust_badges' -%}
+                  {% render 'bt-product-proof-trust', mode: 'trust', block: block, product: product %}
                 {%- when 'bt_size_chart' -%}
                   <div class="bt-size-chart-wrap" {{ block.shopify_attributes }}>
                     <button
@@ -718,18 +730,7 @@
         </div>
       </div>
 
-      {%- if section.settings.bt_enable_tabs -%}
-        {% render 'bt-product-tabs', section: section, product: product %}
-      {%- endif -%}
-
-      {%- assign bt_size_charts = section.blocks | where: 'type', 'bt_size_chart' -%}
-      {%- for block in bt_size_charts -%}
-        {% render 'bt-product-size-chart-modal', block: block, section: section %}
-      {%- endfor -%}
-
-      {%- if section.settings.bt_enable_sticky_atc -%}
-        {% render 'bt-product-sticky-atc', section: section, product: product %}
-      {%- endif -%}
+      {%- render 'bt-product-extras', section: section, product: product -%}
 
       {% render 'product-media-modal', variant_images: variant_images %}
 
@@ -770,14 +771,6 @@
         </script>
         <script src="{{ 'product-model.js' | asset_url }}" defer></script>
       {%- endif -%}
-
-      {%- liquid
-        if product.selected_or_first_available_variant.featured_media
-          assign seo_media = product.selected_or_first_available_variant.featured_media
-        else
-          assign seo_media = product.featured_media
-        endif
-      -%}
 
       <script type="application/ld+json">
         {{ product | structured_data }}
@@ -2246,9 +2239,101 @@
           "default": "<p>Use standard measurements to select your preferred fit. Contact support if you need sizing assistance.</p>"
         }
       ]
+    },
+    {
+      "type": "bt_subscription_builder",
+      "name": "BT Subscription builder",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Purchase Frequency" },
+        { "type": "range", "id": "roast_level", "label": "Default roast level (fallback)", "min": 1, "max": 5, "step": 1, "default": 3 },
+        { "type": "text", "id": "tasting_notes", "label": "Fallback tasting notes (comma-separated)", "default": "Dark Cocoa, Toasted Hazelnut, Caramel" },
+        { "type": "text", "id": "cadence_1", "label": "Cadence option 1", "default": "Subscribe — Weekly" },
+        { "type": "text", "id": "discount_label_1", "label": "Cadence 1 tag", "default": "Save 10%" },
+        { "type": "text", "id": "cadence_2", "label": "Cadence option 2", "default": "Subscribe — Bi-Weekly" },
+        { "type": "text", "id": "discount_label", "label": "Cadence 2 tag", "default": "Fresh Roast" },
+        { "type": "text", "id": "cadence_3", "label": "Cadence option 3", "default": "Subscribe — Monthly" },
+        { "type": "text", "id": "discount_label_2", "label": "Cadence 3 tag", "default": "Auto-Ship" }
+      ]
+    },
+    {
+      "type": "bt_routine_builder",
+      "name": "BT Routine builder",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Complete Your 3-Step Routine" },
+        { "type": "text", "id": "key_ingredients", "label": "Fallback active ingredients (comma-separated)", "default": "Ceramides, Squalane, Niacinamide" },
+        { "type": "product", "id": "step_1_product", "label": "Step 1 product" },
+        { "type": "text", "id": "step_1_label", "label": "Step 1 label", "default": "Step 1" },
+        { "type": "product", "id": "step_2_product", "label": "Step 2 product" },
+        { "type": "text", "id": "step_2_label", "label": "Step 2 label", "default": "Step 2" },
+        { "type": "product", "id": "step_3_product", "label": "Step 3 product" },
+        { "type": "text", "id": "step_3_label", "label": "Step 3 label", "default": "Step 3" },
+        { "type": "text", "id": "button_label", "label": "Add button label", "default": "Add selected routine steps" }
+      ]
+    },
+    {
+      "type": "bt_fitment_badge",
+      "name": "BT Vehicle fitment check",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "empty_text", "label": "Prompt when no vehicle is selected", "default": "Select your vehicle in the header garage bar to check fitment" }
+      ]
+    },
+    {
+      "type": "bt_hud_specs",
+      "name": "BT HUD hardware specs",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Hardware Telemetry & Specs" },
+        { "type": "textarea", "id": "specs_list", "label": "Fallback specs (Key: Value|...)", "default": "Polling: 1000Hz Ultra-Low Latency|Connection: 2.4GHz + USB-C|Compatibility: PC / Console|Warranty: 2-Year Pro Swap" }
+      ]
+    },
+    {
+      "type": "bt_social_proof",
+      "name": "BT Rating & stock urgency",
+      "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_rating", "label": "Show rating stars", "default": true },
+        { "type": "text", "id": "rating_value", "label": "Fallback rating score", "default": "4.9" },
+        { "type": "number", "id": "review_count", "label": "Fallback review count", "default": 128 },
+        { "type": "checkbox", "id": "show_stock", "label": "Show stock availability pill", "default": true },
+        { "type": "text", "id": "in_stock_label", "label": "In-stock text", "default": "In stock · Ships in 24h" },
+        { "type": "text", "id": "sold_out_label", "label": "Sold-out text", "default": "Restocking soon" }
+      ]
+    },
+    {
+      "type": "bt_trust_badges",
+      "name": "BT Checkout trust badges",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "item_1", "label": "Badge 1 text", "default": "Free Express Shipping" },
+        { "type": "text", "id": "item_2", "label": "Badge 2 text", "default": "30-Day Returns" },
+        { "type": "text", "id": "item_3", "label": "Badge 3 text", "default": "Secure Checkout" }
+      ]
     }
   ],
   "settings": [
+    {
+      "type": "select",
+      "id": "bt_product_layout",
+      "label": "Product page structure",
+      "options": [
+        { "value": "classic", "label": "Classic" },
+        { "value": "roastery", "label": "Roastery tasting & subscription" },
+        { "value": "sticky-routine", "label": "Sticky editorial & routine builder" },
+        { "value": "hud-showcase", "label": "HUD showcase & telemetry specs" },
+        { "value": "garage-spec", "label": "Technical parts & vehicle fitment" },
+        { "value": "stacked-atelier", "label": "Stacked lookbook atelier" }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "text",
+      "id": "bt_roastery_brew_ratio",
+      "label": "Roastery brew ratio badge (fallback)",
+      "default": "1:16 Filter"
+    },
     {
       "type": "checkbox",
       "id": "enable_sticky_info",

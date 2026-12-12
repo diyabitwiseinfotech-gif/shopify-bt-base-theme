@@ -1,0 +1,105 @@
+/* Shared Slider Controls */
+bt-swiper {
+    display: block;
+    position: relative;
+}
+
+bt-swiper .swiper-slide,
+bt-swiper .swiper-slide *,
+bt-swiper .swiper-slide *::before,
+bt-swiper .swiper-slide *::after {
+    box-sizing: border-box;
+}
+
+.bt-slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    padding: 0;
+    border: 1px solid rgba(var(--color-foreground), 0.15);
+    border-radius: 50%;
+    background: rgba(var(--color-background), 0.88);
+    color: rgb(var(--color-foreground));
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.bt-slider-arrow svg {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+
+.bt-slider-arrow:hover {
+    background: rgb(var(--color-button));
+    border-color: rgb(var(--color-button));
+    color: rgb(var(--color-button-text));
+}
+
+.bt-slider-arrow:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.bt-slider-arrow--prev {
+    inset-inline-start: 1.2rem;
+}
+
+.bt-slider-arrow--next {
+    inset-inline-end: 1.2rem;
+}
+
+[dir='rtl'] .bt-slider-arrow svg {
+    transform: scaleX(-1);
+}
+
+.bt-slider-arrow.swiper-button-disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.bt-slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.2rem 0 0;
+}
+
+.bt-slider-dots .swiper-pagination-bullet {
+    width: 0.9rem;
+    height: 0.9rem;
+    margin: 0;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.35;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bt-slider-dots .swiper-pagination-bullet-active {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+
+@media (max-width: 749px) {
+    .bt-carousel__slider .bt-slider-arrow {
+        width: 2.8rem;
+        height: 2.8rem;
+        top: 1.4rem;
+        transform: none;
+    }
+
+    .bt-carousel__slider .bt-slider-arrow--prev {
+        inset-inline-start: 0.4rem;
+    }
+
+    .bt-carousel__slider .bt-slider-arrow--next {
+        inset-inline-end: 0.4rem;
+    }
+}

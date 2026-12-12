@@ -1,0 +1,32 @@
+/* Collection Layout: Editorial Routine Rail & Lookbook Feed */
+.bt-collection-layout--editorial-rail .bt-collection-editorial-callout {
+  padding: 2rem 2.4rem;
+  margin-bottom: 2.2rem;
+  border-radius: var(--bt-border-radius, 14px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.bt-collection-layout--lookbook-feed .bt-collection-grid {
+  gap: 3.2rem 2.4rem;
+}
+
+@media screen and (min-width: 990px) {
+  .bt-collection-layout--lookbook-feed .bt-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bt-collection-layout--lookbook-feed .bt-collection-grid__item:nth-child(5n + 1) {
+    grid-column: span 2;
+  }
+  .bt-collection-layout--lookbook-feed .bt-collection-grid__item:nth-child(5n + 1) .bt-card__link {
+    aspect-ratio: 16 / 10;
+    background: rgba(var(--color-foreground), 0.03);
+  }
+  .bt-collection-layout--lookbook-feed .bt-collection-grid__item:nth-child(5n + 1) .bt-card__img {
+    object-fit: contain;
+  }
+}

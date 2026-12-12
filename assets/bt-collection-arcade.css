@@ -1,0 +1,18 @@
+/* Collection Layout: Cyber Arcade Rows */
+.bt-collection-layout--arcade-rows .facets-container {
+  padding: 1rem 1.4rem;
+  border-radius: var(--bt-border-radius, 4px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+  margin-bottom: 2rem;
+}
+
+.bt-collection-layout--arcade-rows .bt-collection-toolbar {
+  border-bottom: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.bt-collection-layout--arcade-rows .bt-collection-grid {
+  gap: 1.6rem;
+}

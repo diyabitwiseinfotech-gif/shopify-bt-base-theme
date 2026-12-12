@@ -1,0 +1,38 @@
+/* Niche Section: BT Deals Countdown */
+.bt-deals-countdown__banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.2rem 2.4rem;
+    margin-bottom: 2.4rem;
+    border-radius: var(--bt-border-radius, 4px);
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
+    background: var(--bt-secondary-color, #f5f5f5);
+    box-shadow: var(--bt-card-shadow, none);
+}
+
+.bt-deals-countdown__eyebrow {
+    margin: 0 0 0.4rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--bt-accent-color, inherit);
+}
+
+.bt-deals-countdown__timer-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.6rem;
+}
+
+.bt-deals-countdown .bt-countdown__unit,
+.bt-release-countdown--split .bt-countdown__unit {
+    background: rgb(var(--color-background));
+    border-color: var(--bt-border-color, rgba(var(--color-foreground), 0.15));
+    color: rgb(var(--color-foreground));
+}
+

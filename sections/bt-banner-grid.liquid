@@ -1,11 +1,15 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-banner-grid.css', blocking: bt_above_fold -%}
 {%- liquid
   assign block_count = section.blocks.size | at_least: 1 | at_most: 4
 -%}
 
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'stagger' -%}{%- endcapture -%}
 <div
   class="bt-banner-grid-wrap{% if section.settings.hover_zoom %} bt-banner-grid--zoom{% endif %}"
   id="bt-section-{{ section.id }}"
->
+  {{ bt_reveal }}>
   <div class="{% if section.settings.full_width %}bt-banner-grid--full{% else %}bt-container{% endif %}">
     <div
       class="bt-banner-grid bt-banner-grid--{{ section.settings.layout }}"
@@ -27,7 +31,10 @@
           style="--bt-banner-overlay-opacity: {{ overlay_alpha }};"
           {{ block.shopify_attributes }}
         >
-          <div class="bt-banner-card__media">
+          <div
+            class="bt-banner-card__media"
+            {% render 'bt-parallax-attr', mode: section.settings.enable_parallax, depth: section.settings.parallax_depth %}
+          >
             {%- if block.settings.image != blank -%}
               {%- assign banner_alt = block.settings.image.alt | default: block.settings.heading | default: shop.name | escape -%}
               {{
@@ -98,8 +105,14 @@
       "id": "layout",
       "label": "Grid layout",
       "options": [
-        { "value": "equal", "label": "Equal columns (1-4)" },
-        { "value": "1_large_2_small", "label": "1 large + 2 small" }
+        {
+          "value": "equal",
+          "label": "Equal columns (1-4)"
+        },
+        {
+          "value": "1_large_2_small",
+          "label": "1 large + 2 small"
+        }
       ],
       "default": "equal"
     },
@@ -180,6 +193,84 @@
       "step": 4,
       "unit": "px",
       "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "enable_parallax",
+      "label": "Image parallax (desktop by default)",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "on",
+          "label": "On"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "range",
+      "id": "parallax_depth",
+      "label": "Parallax depth",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 24
     }
   ],
   "blocks": [
@@ -220,9 +311,18 @@
           "id": "text_alignment",
           "label": "Text position",
           "options": [
-            { "value": "bottom-left", "label": "Bottom left" },
-            { "value": "bottom-center", "label": "Bottom center" },
-            { "value": "center", "label": "Center" }
+            {
+              "value": "bottom-left",
+              "label": "Bottom left"
+            },
+            {
+              "value": "bottom-center",
+              "label": "Bottom center"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
           ],
           "default": "bottom-left"
         },

@@ -1,0 +1,27 @@
+{
+  "store": "beauty",
+  "kit": "beauty",
+  "style": "soft",
+  "motion": "subtle",
+  "home": "beauty",
+  "locales": ["en"],
+  "pages": {
+    "collection": "collection.sidebar",
+    "product": "product.sticky",
+    "blog": "blog",
+    "article": "article",
+    "extra": ["about", "contact", "faq"]
+  },
+  "extraSections": [],
+  "features": {
+    "wishlist": true,
+    "compare": true,
+    "cartDrawer": true,
+    "atcPopup": true,
+    "newsletterPopup": true,
+    "quickView": true,
+    "demoHomeSwitcher": false,
+    "entryScreen": false
+  },
+  "keep": []
+}

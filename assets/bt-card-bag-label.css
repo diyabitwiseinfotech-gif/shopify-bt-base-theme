@@ -1,0 +1,94 @@
+/* Product Card Variant: Roastery Bag Label */
+.bt-card--bag-label {
+  background: var(--bt-bg-color, rgb(var(--color-background)));
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  border-radius: var(--bt-card-radius, 10px);
+  overflow: hidden;
+  padding: 1.2rem;
+  gap: 1rem;
+}
+
+.bt-card__bag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px dashed var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.bt-card--bag-label .bt-card__media {
+  border-radius: calc(var(--bt-card-radius, 10px) * 0.6);
+}
+
+.bt-card--bag-label .bt-card__link {
+  aspect-ratio: 1 / 1;
+}
+
+.bt-card__roast-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-size: 1.15rem;
+  color: rgba(var(--color-foreground), 0.72);
+}
+
+.bt-roast-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bt-roast-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--bt-accent-color, #8C4A27);
+  background: transparent;
+}
+
+.bt-roast-dot.is-filled {
+  background: var(--bt-accent-color, #8C4A27);
+}
+
+.bt-card__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.bt-card__note-pill {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.06));
+  color: rgb(var(--color-foreground));
+}
+
+.bt-card--bag-label .bt-card__info {
+  padding: 0;
+  gap: 0.65rem;
+}
+
+.bt-card--bag-label .bt-card__bag-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+}
+
+.bt-card--bag-label .bt-card__actions {
+  position: static;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  padding: 0;
+}

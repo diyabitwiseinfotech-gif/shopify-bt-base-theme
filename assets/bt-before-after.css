@@ -1,0 +1,136 @@
+/* Niche Section: BT Before & After */
+.bt-before-after__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.8rem;
+    align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+    .bt-before-after--split .bt-before-after__inner {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 4rem;
+    }
+}
+
+.bt-before-after--stacked .bt-before-after__inner {
+    max-width: 82rem;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.bt-before-after__text {
+    margin: 1.2rem 0 2rem;
+    line-height: 1.6;
+}
+
+.bt-before-after__widget {
+    display: block;
+    width: 100%;
+}
+
+.bt-before-after__stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--bt-card-radius, 4px);
+    box-shadow: var(--bt-card-shadow, none);
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+    aspect-ratio: 4 / 3;
+    user-select: none;
+    touch-action: pan-y;
+    background: var(--bt-secondary-color, #f5f5f5);
+}
+
+.bt-before-after__stage--landscape {
+    aspect-ratio: 16 / 9;
+}
+
+.bt-before-after__stage--square {
+    aspect-ratio: 1 / 1;
+}
+
+.bt-before-after__layer {
+    position: absolute;
+    inset: 0;
+}
+
+.bt-before-after__layer--before {
+    clip-path: inset(0 calc(100% - var(--bt-ba-pos, 50%)) 0 0);
+}
+
+.bt-before-after__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bt-before-after__badge {
+    position: absolute;
+    bottom: 1.2rem;
+    padding: 0.4rem 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: var(--bt-border-radius, 4px);
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+}
+
+.bt-before-after__badge--before {
+    left: 1.2rem;
+}
+
+.bt-before-after__badge--after {
+    right: 1.2rem;
+}
+
+.bt-before-after__divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--bt-ba-pos, 50%);
+    width: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.bt-before-after__handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    background: var(--bt-accent-color, #111111);
+    color: var(--bt-accent-text-color, #ffffff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.bt-before-after__handle svg {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+
+.bt-before-after__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 4;
+}
+
+
+html[data-bt-shadow-style='hard'] .bt-before-after__badge {
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, currentColor);
+    box-shadow: var(--bt-shadow-sm);
+}

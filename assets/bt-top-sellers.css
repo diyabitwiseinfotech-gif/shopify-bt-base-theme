@@ -1,0 +1,43 @@
+/* Niche Section: BT Top Sellers */
+.bt-top-sellers__item {
+    position: relative;
+}
+
+.bt-top-sellers__item:has(.bt-top-sellers__rank) .bt-card__tools {
+    top: 4.4rem;
+}
+
+@media (max-width: 749px) {
+    .bt-top-sellers__item:has(.bt-top-sellers__rank) .bt-card__tools {
+        top: 3.8rem;
+    }
+}
+
+.bt-top-sellers__rank {
+    position: absolute;
+    top: 1rem;
+    inset-inline-end: 1rem;
+    z-index: 3;
+    padding: 0.3rem 0.9rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: var(--bt-button-radius);
+    pointer-events: none;
+}
+
+.bt-top-sellers__rank--accent-pill {
+    background: var(--bt-accent-color, #111111);
+    color: var(--bt-accent-text-color, #ffffff);
+}
+
+.bt-top-sellers__rank--minimal-number {
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.2));
+}
+
+
+html[data-bt-shadow-style='hard'] .bt-top-sellers__rank {
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, currentColor);
+    box-shadow: var(--bt-shadow-sm);
+}

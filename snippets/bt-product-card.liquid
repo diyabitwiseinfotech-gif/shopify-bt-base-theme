@@ -6,7 +6,16 @@
 {%- liquid
   assign resolved_style = card_style | default: settings.bt_card_style | default: 'standard'
   if resolved_style == 'default'
-    assign resolved_style = settings.bt_card_style | default: 'standard'
+    capture bt_demo_key
+      render 'bt-demo-home-key'
+    endcapture
+    assign bt_demo_key = bt_demo_key | strip
+    if bt_demo_key != blank
+      assign k_cs = 'bt_demo_' | append: bt_demo_key | append: '_card_style'
+      assign resolved_style = settings[k_cs] | default: settings.bt_card_style | default: 'standard'
+    else
+      assign resolved_style = settings.bt_card_style | default: 'standard'
+    endif
   endif
 
   assign display_type = show_type
@@ -37,17 +46,56 @@
   assign featured_alt = card_product.featured_media.alt | default: card_product.title | escape
 -%}
 
+{%- case resolved_style -%}
+  {%- when 'bag-label' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-card-bag-label.css', blocking: false -%}
+  {%- when 'editorial-swatch' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-card-editorial-swatch.css', blocking: false -%}
+    <script src="{{ 'bt-card-variants.js' | asset_url }}" defer="defer"></script>
+  {%- when 'hud-stat' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-card-hud-stat.css', blocking: false -%}
+  {%- when 'spec-sheet' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-card-spec-sheet.css', blocking: false -%}
+    <script src="{{ 'bt-card-variants.js' | asset_url }}" defer="defer"></script>
+  {%- when 'lookbook-hover' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-card-lookbook-hover.css', blocking: false -%}
+    <script src="{{ 'bt-card-variants.js' | asset_url }}" defer="defer"></script>
+{%- endcase -%}
+
 <article class="bt-card bt-card--{{ resolved_style }}" data-product-handle="{{ card_product.handle | escape }}">
+  {%- if resolved_style == 'bag-label' -%}
+    <div class="bt-card__bag-header">
+      <span>{{ card_product.metafields.custom.origin.value | default: card_product.type | default: 'Small Batch' | escape }}</span>
+      <span>{{ display_variant.weight_in_unit | default: display_variant.title | replace: 'Default Title', '250g' | escape }}</span>
+    </div>
+  {%- elsif resolved_style == 'hud-stat' -%}
+    <div class="bt-card__hud-top">
+      <span class="bt-hud-status{% unless card_product.available %} bt-hud-status--out{% endunless %}">
+        <span class="bt-hud-status__dot" aria-hidden="true"></span>
+        <span>{% if card_product.available %}In Stock{% else %}Offline{% endif %}</span>
+      </span>
+      <span>{{ card_product.vendor | default: card_product.type | escape }}</span>
+    </div>
+  {%- elsif resolved_style == 'spec-sheet' -%}
+    <div class="bt-card__sku-row">
+      <span>SKU: {{ display_variant.sku | default: card_product.id | escape }}</span>
+      <span class="bt-card__fit-pill">Direct Fit</span>
+    </div>
+  {%- endif -%}
+
   <div class="bt-card__media">
     <a href="{{ card_product.url }}" class="bt-card__link" aria-label="{{ card_product.title | escape }}">
       {%- if card_product.featured_media -%}
+        {%- assign feat_img = card_product.featured_media.preview_image -%}
         {{
-          card_product.featured_media.preview_image
-          | image_url: width: 600
+          feat_img
+          | image_url: width: 1000
           | image_tag:
             loading: 'lazy',
-            widths: '300, 450, 600',
-            sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+            width: feat_img.width,
+            height: feat_img.height,
+            widths: '300, 450, 700, 1000',
+            sizes: '(min-width: 990px) 45vw, (min-width: 750px) 33vw, 50vw',
             class: 'bt-card__img',
             alt: featured_alt
         }}
@@ -56,13 +104,16 @@
       {%- endif -%}
 
       {%- if hover_media -%}
+        {%- assign hov_img = hover_media.preview_image -%}
         {{
-          hover_media.preview_image
-          | image_url: width: 600
+          hov_img
+          | image_url: width: 1000
           | image_tag:
             loading: 'lazy',
-            widths: '300, 450, 600',
-            sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+            width: hov_img.width,
+            height: hov_img.height,
+            widths: '300, 450, 700, 1000',
+            sizes: '(min-width: 990px) 45vw, (min-width: 750px) 33vw, 50vw',
             class: 'bt-card__img bt-card__img--hover',
             alt: ''
         }}
@@ -133,24 +184,44 @@
       </button>
     </div>
 
-    <div class="bt-card__actions">
-      {%- if card_product.available -%}
-        {%- if card_product.has_only_default_variant -%}
-          <form action="{{ routes.cart_add_url }}" method="post" data-bt-atc-form>
-            <input type="hidden" name="id" value="{{ display_variant.id }}">
-            <button type="submit" class="bt-btn bt-btn--small bt-card__atc" data-bt-add-to-cart>Add to cart</button>
-          </form>
+    {%- if resolved_style == 'lookbook-hover' and card_product.available -%}
+      {%- unless card_product.has_only_default_variant -%}
+        <div class="bt-card__quick-sizes" role="group" aria-label="Quick size add for {{ card_product.title | escape }}">
+          {%- for v in card_product.variants limit: 5 -%}
+            <button
+              type="button"
+              class="bt-card__size-btn"
+              data-bt-quick-size-id="{{ v.id }}"
+              {% unless v.available %}disabled{% endunless %}
+              aria-label="Add size {{ v.title | escape }} of {{ card_product.title | escape }}"
+            >
+              {{ v.option1 | default: v.title | truncate: 6, '' | escape }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endunless -%}
+    {%- endif -%}
+
+    {%- unless resolved_style == 'bag-label' or resolved_style == 'spec-sheet' or resolved_style == 'lookbook-hover' -%}
+      <div class="bt-card__actions">
+        {%- if card_product.available -%}
+          {%- if card_product.has_only_default_variant -%}
+            <form action="{{ routes.cart_add_url }}" method="post" data-bt-atc-form>
+              <input type="hidden" name="id" value="{{ display_variant.id }}">
+              <button type="submit" class="bt-btn bt-btn--small bt-card__atc" data-bt-add-to-cart>Add to cart</button>
+            </form>
+          {%- else -%}
+            <a href="{{ card_product.url }}" class="bt-btn bt-btn--small bt-card__atc">Select options</a>
+          {%- endif -%}
         {%- else -%}
-          <a href="{{ card_product.url }}" class="bt-btn bt-btn--small bt-card__atc">Select options</a>
+          <span class="bt-btn bt-btn--small bt-btn--disabled" aria-disabled="true">Sold out</span>
         {%- endif -%}
-      {%- else -%}
-        <span class="bt-btn bt-btn--small bt-btn--disabled" aria-disabled="true">Sold out</span>
-      {%- endif -%}
-    </div>
+      </div>
+    {%- endunless -%}
   </div>
 
   <div class="bt-card__info">
-    {%- if display_type and card_product.type != blank -%}
+    {%- if display_type and card_product.type != blank and resolved_style != 'lookbook-hover' -%}
       <p class="bt-card__type">{{ card_product.type }}</p>
     {%- endif -%}
 
@@ -158,19 +229,146 @@
       <a href="{{ card_product.url }}">{{ card_product.title }}</a>
     </h3>
 
+    {%- if resolved_style == 'bag-label' -%}
+      {%- assign roast_val = card_product.metafields.custom.roast_level.value | default: 3 | plus: 0 | at_least: 1 | at_most: 5 -%}
+      <div class="bt-card__roast-row">
+        <span>Roast level</span>
+        <span class="bt-roast-dots" aria-label="Roast level {{ roast_val }} of 5">
+          {%- for dot in (1..5) -%}
+            <span class="bt-roast-dot{% if dot <= roast_val %} is-filled{% endif %}" aria-hidden="true"></span>
+          {%- endfor -%}
+        </span>
+      </div>
+      {%- if card_product.metafields.custom.tasting_notes.value != blank -%}
+        {%- assign notes = card_product.metafields.custom.tasting_notes.value | split: ',' -%}
+        <div class="bt-card__notes">
+          {%- for n in notes limit: 3 -%}
+            <span class="bt-card__note-pill">{{ n | strip | escape }}</span>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- elsif resolved_style == 'editorial-swatch' -%}
+      {%- assign swatch_option = nil -%}
+      {%- for opt in card_product.options_with_values -%}
+        {%- assign opt_name = opt.name | downcase -%}
+        {%- if opt_name contains 'color' or opt_name contains 'colour' or opt_name contains 'shade' or opt_name contains 'finish' -%}
+          {%- assign swatch_option = opt -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if swatch_option != nil -%}
+        <div class="bt-card__swatches" role="group" aria-label="Available shades">
+          {%- for val in swatch_option.values limit: 5 -%}
+            <button
+              type="button"
+              class="bt-card__swatch-btn{% if forloop.first %} is-active{% endif %}"
+              data-bt-swatch-btn
+              {% if val.variant.featured_media %}
+                data-bt-swatch-img="{{ val.variant.featured_media.preview_image | image_url: width: 600 }}"
+              {% endif %}
+              style="--bt-swatch-color: {{ val.swatch.color | default: val | downcase | escape }};"
+              aria-label="Preview {{ val | escape }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- assign skin_concern = card_product.metafields.custom.skin_concern.value | default: card_product.metafields.custom.key_ingredients.value -%}
+      {%- if skin_concern != blank -%}
+        <span class="bt-card__concern-pill">{{ skin_concern | truncate: 28 | escape }}</span>
+      {%- endif -%}
+    {%- elsif resolved_style == 'hud-stat' -%}
+      <div class="bt-card__hud-specs">
+        {%- if card_product.metafields.custom.platform.value != blank -%}
+          <span class="bt-card__hud-chip">{{ card_product.metafields.custom.platform.value | escape }}</span>
+        {%- endif -%}
+        {%- for tag in card_product.tags limit: 3 -%}
+          {%- unless tag == 'new' -%}
+            <span class="bt-card__hud-chip">{{ tag | escape }}</span>
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+    {%- elsif resolved_style == 'spec-sheet' -%}
+      <dl class="bt-card__spec-table">
+        <dt>Fitment</dt>
+        <dd>{{ card_product.metafields.custom.fitment_notes.value | default: 'Universal / Multi-Fit' | truncate: 24 | escape }}</dd>
+        <dt>Category</dt>
+        <dd>{{ card_product.type | default: 'OEM Grade' | escape }}</dd>
+      </dl>
+    {%- endif -%}
+
     {%- if show_excerpt and card_product.description != blank -%}
       <p class="bt-card__excerpt">{{ card_product.description | strip_html | truncatewords: 24 }}</p>
     {%- endif -%}
 
-    <div class="bt-card__price">
-      {%- if on_sale -%}
-        <span class="bt-price bt-price--sale">{{ current_price | money }}</span>
-        <s class="bt-price bt-price--compare">{{ compare_price | money }}</s>
-      {%- elsif card_product.price_varies -%}
-        <span class="bt-price">From {{ card_product.price_min | money }}</span>
-      {%- else -%}
-        <span class="bt-price">{{ current_price | money }}</span>
-      {%- endif -%}
-    </div>
+    {%- if resolved_style == 'bag-label' -%}
+      <div class="bt-card__bag-footer">
+        <div class="bt-card__price">
+          {%- if on_sale -%}
+            <span class="bt-price bt-price--sale">{{ current_price | money }}</span>
+            <s class="bt-price bt-price--compare">{{ compare_price | money }}</s>
+          {%- elsif card_product.price_varies -%}
+            <span class="bt-price">From {{ card_product.price_min | money }}</span>
+          {%- else -%}
+            <span class="bt-price">{{ current_price | money }}</span>
+          {%- endif -%}
+        </div>
+        <div class="bt-card__actions">
+          {%- if card_product.available -%}
+            {%- if card_product.has_only_default_variant -%}
+              <form action="{{ routes.cart_add_url }}" method="post" data-bt-atc-form>
+                <input type="hidden" name="id" value="{{ display_variant.id }}">
+                <button type="submit" class="bt-btn bt-btn--small bt-card__atc" data-bt-add-to-cart>Add</button>
+              </form>
+            {%- else -%}
+              <a href="{{ card_product.url }}" class="bt-btn bt-btn--small bt-card__atc">Options</a>
+            {%- endif -%}
+          {%- else -%}
+            <span class="bt-btn bt-btn--small bt-btn--disabled" aria-disabled="true">Sold out</span>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- elsif resolved_style == 'spec-sheet' -%}
+      <div class="bt-card__price">
+        {%- if on_sale -%}
+          <span class="bt-price bt-price--sale">{{ current_price | money }}</span>
+          <s class="bt-price bt-price--compare">{{ compare_price | money }}</s>
+        {%- elsif card_product.price_varies -%}
+          <span class="bt-price">From {{ card_product.price_min | money }}</span>
+        {%- else -%}
+          <span class="bt-price">{{ current_price | money }}</span>
+        {%- endif -%}
+      </div>
+      <div class="bt-card__spec-buy">
+        {%- if card_product.available -%}
+          {%- if card_product.has_only_default_variant -%}
+            <form action="{{ routes.cart_add_url }}" method="post" data-bt-atc-form>
+              <input type="hidden" name="id" value="{{ display_variant.id }}">
+              <div class="bt-card__spec-qty">
+                <button type="button" data-bt-card-qty-delta="-1" aria-label="Decrease quantity">&minus;</button>
+                <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+                <button type="button" data-bt-card-qty-delta="1" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="submit" class="bt-btn bt-btn--small bt-card__atc" data-bt-add-to-cart>Add part</button>
+            </form>
+          {%- else -%}
+            <a href="{{ card_product.url }}" class="bt-btn bt-btn--small bt-card__atc">Select fitment</a>
+          {%- endif -%}
+        {%- else -%}
+          <span class="bt-btn bt-btn--small bt-btn--disabled" aria-disabled="true">Out of stock</span>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="bt-card__price">
+        {%- if on_sale -%}
+          <span class="bt-price bt-price--sale">{{ current_price | money }}</span>
+          <s class="bt-price bt-price--compare">{{ compare_price | money }}</s>
+        {%- elsif card_product.price_varies -%}
+          <span class="bt-price">From {{ card_product.price_min | money }}</span>
+        {%- else -%}
+          <span class="bt-price">{{ current_price | money }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </article>

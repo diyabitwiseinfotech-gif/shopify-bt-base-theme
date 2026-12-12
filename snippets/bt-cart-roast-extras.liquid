@@ -1,0 +1,29 @@
+{%- comment -%}
+  Coffee Roastery Cart Drawer Cross-Sell / Filter & Sample Request.
+{%- endcomment -%}
+{%- assign cross_sell = settings.bt_roast_drawer_cross_sell_product -%}
+<div class="bt-cart-roast-extras">
+  {%- if cross_sell != blank and cross_sell.available -%}
+    {%- assign cs_variant = cross_sell.selected_or_first_available_variant -%}
+    <div class="bt-cart-roast-upsell">
+      <div class="bt-cart-roast-upsell__info">
+        <strong>{{ cross_sell.title | escape }}</strong>
+        <span>{{ cs_variant.price | money }}</span>
+      </div>
+      <form action="{{ routes.cart_add_url }}" method="post" data-bt-atc-form>
+        <input type="hidden" name="id" value="{{ cs_variant.id }}">
+        <button type="submit" class="bt-btn bt-btn--small" data-bt-add-to-cart>+ Add</button>
+      </form>
+    </div>
+  {%- else -%}
+    <label class="bt-cart-roast-sample">
+      <input
+        type="checkbox"
+        data-bt-roast-sample-toggle
+        value="Paper Filters + Sample Tin"
+        {% if cart.attributes['Roastery Sample'] != blank %}checked{% endif %}
+      >
+      <span>Include complimentary Paper Filters / Roast Sample Tin</span>
+    </label>
+  {%- endif -%}
+</div>

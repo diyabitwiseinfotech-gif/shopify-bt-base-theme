@@ -4,13 +4,107 @@
   if settings.bt_enable_rtl or bt_lang_code == 'ar' or bt_lang_code == 'he' or bt_lang_code == 'iw' or bt_lang_code == 'fa' or bt_lang_code == 'ur' or bt_lang_code == 'ps' or bt_lang_code == 'sd' or bt_lang_code == 'ug' or bt_lang_code == 'yi' or bt_lang_code == 'ckb' or bt_lang_code == 'dv'
     assign bt_is_rtl = true
   endif
+
+  capture bt_demo_key
+    render 'bt-demo-home-key'
+  endcapture
+  assign bt_demo_key = bt_demo_key | strip
+  assign resolved_button_style = settings.bt_button_style | default: 'filled'
+  if bt_demo_key != blank
+    assign k_btn = 'bt_demo_' | append: bt_demo_key | append: '_button_style'
+    assign resolved_button_style = settings[k_btn] | default: resolved_button_style
+  endif
+  assign resolved_shadow_style = settings.bt_shadow_style | default: 'soft'
+  assign resolved_button_hover = settings.bt_button_hover_style | default: 'none'
+  assign resolved_button_press = settings.bt_button_press_style | default: 'none'
+  assign resolved_card_hover = settings.bt_card_hover_style | default: 'none'
+  assign resolved_motion_level = settings.bt_motion_level | default: 'off'
+
+  assign bt_is_playful = false
+  if resolved_motion_level == 'playful' or resolved_motion_level == 'expressive'
+    assign bt_is_playful = true
+  endif
+
+  assign bt_magnetic_on = false
+  assign bt_tilt_on = false
+  assign bt_fly_cart_on = false
+  if resolved_motion_level != 'off'
+    assign m_mag = settings.bt_motion_magnetic | default: 'auto'
+    if m_mag == 'on'
+      assign bt_magnetic_on = true
+    elsif m_mag == 'auto' and bt_is_playful
+      assign bt_magnetic_on = true
+    endif
+
+    assign m_tilt = settings.bt_motion_card_tilt | default: 'auto'
+    if m_tilt == 'on'
+      assign bt_tilt_on = true
+    elsif m_tilt == 'auto' and bt_is_playful
+      assign bt_tilt_on = true
+    endif
+
+    assign m_fly = settings.bt_motion_fly_to_cart | default: 'auto'
+    if m_fly == 'on'
+      assign bt_fly_cart_on = true
+    elsif m_fly == 'auto' and bt_is_playful
+      assign bt_fly_cart_on = true
+    endif
+  endif
+
+  assign bt_vt_on = false
+  if resolved_motion_level != 'off'
+    assign m_vt = settings.bt_motion_page_transitions | default: 'auto'
+    if m_vt == 'on'
+      assign bt_vt_on = true
+    elsif m_vt == 'auto' and resolved_motion_level == 'expressive'
+      assign bt_vt_on = true
+    endif
+  endif
+
+  assign bt_split_on = false
+  assign bt_parallax_on = false
+  if resolved_motion_level != 'off'
+    assign m_head = settings.bt_motion_headline | default: 'auto'
+    if m_head == 'words' or m_head == 'letters'
+      assign bt_split_on = true
+    elsif m_head == 'auto' and resolved_motion_level == 'expressive'
+      assign bt_split_on = true
+    endif
+
+    assign m_par = settings.bt_motion_parallax | default: 'auto'
+    if m_par == 'on'
+      assign bt_parallax_on = true
+    elsif m_par == 'auto' and resolved_motion_level == 'expressive'
+      assign bt_parallax_on = true
+    endif
+  endif
+
+  assign bt_is_transactional = false
+  if template.name == 'cart' or template.directory == 'customers' or request.page_type == 'cart' or request.page_type contains 'customers'
+    assign bt_is_transactional = true
+  endif
+  assign bt_calm_page = false
+  if settings.bt_reduce_transactional_intensity and bt_is_transactional
+    assign bt_calm_page = true
+  endif
 -%}
 <!doctype html>
 <html
   class="js"
   lang="{{ request.locale.iso_code }}"
   dir="{% if bt_is_rtl %}rtl{% else %}ltr{% endif %}"
-  data-bt-button-style="{{ settings.bt_button_style | default: 'filled' }}"
+  data-bt-button-style="{{ resolved_button_style }}"
+  data-bt-shadow-style="{{ resolved_shadow_style }}"
+  data-bt-button-hover="{{ resolved_button_hover }}"
+  data-bt-button-press="{{ resolved_button_press }}"
+  data-bt-card-hover="{{ resolved_card_hover }}"
+  data-bt-motion="{{ resolved_motion_level }}"
+  data-bt-parallax-mobile="{{ settings.bt_motion_parallax_mobile | default: false }}"
+  data-bt-magnetic="{{ bt_magnetic_on }}"
+  data-bt-tilt="{{ bt_tilt_on }}"
+  data-bt-fly-cart="{{ bt_fly_cart_on }}"
+  data-bt-view-transitions="{{ bt_vt_on }}"
+  data-bt-vt-style="{{ settings.bt_motion_vt_style | default: 'fade' }}"
 >
   <head>
     <meta charset="utf-8">
@@ -23,7 +117,11 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    {%- unless settings.type_header_font.system? and settings.type_body_font.system? and settings.bt_heading_font.system? and settings.bt_body_font.system? -%}
+    {%- unless settings.type_header_font.system?
+      and settings.type_body_font.system?
+      and settings.bt_heading_font.system?
+      and settings.bt_body_font.system?
+    -%}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
@@ -94,6 +192,7 @@
       {{ body_font_bold_italic | font_face: font_display: 'swap' }}
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
 
+      {% assign scheme_classes = '' %}
       {% for scheme in settings.color_schemes -%}
         {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
         {% if forloop.index == 1 -%}
@@ -335,14 +434,52 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+    {%- if settings.bt_enable_demo_home_themes -%}
+      {%- render 'bt-demo-profiles', bt_demo_key: bt_demo_key -%}
+    {%- endif -%}
     {% render 'bt-settings-css' %}
-    {{ 'bt-base.css' | asset_url | stylesheet_tag }}
+    {{ 'bt-core.css' | asset_url | stylesheet_tag }}
+    {%- if settings.bt_entry_mode != blank and settings.bt_entry_mode != 'off' -%}
+      {{ 'bt-entry-screen.css' | asset_url | stylesheet_tag }}
+      <noscript><style>.bt-entry { display: none !important; }</style></noscript>
+    {%- endif -%}
+    {%- if resolved_motion_level != 'off' or settings.bt_enable_demo_home_themes -%}
+      {%- render 'bt-stylesheet', asset: 'bt-motion-reveals.css', blocking: false -%}
+      {%- if bt_split_on or settings.bt_enable_demo_home_themes -%}
+        {%- render 'bt-stylesheet', asset: 'bt-motion-split-text.css', blocking: false -%}
+      {%- endif -%}
+      {%- if bt_parallax_on or settings.bt_enable_demo_home_themes -%}
+        {%- render 'bt-stylesheet', asset: 'bt-motion-parallax.css', blocking: false -%}
+      {%- endif -%}
+      {%- if bt_magnetic_on or bt_tilt_on or bt_fly_cart_on or settings.bt_enable_demo_home_themes -%}
+        {%- render 'bt-stylesheet', asset: 'bt-motion-micro.css', blocking: false -%}
+      {%- endif -%}
+      {%- if bt_vt_on -%}
+        {%- render 'bt-stylesheet', asset: 'bt-motion-vt.css', blocking: false -%}
+        <style>
+          @media (prefers-reduced-motion: no-preference) {
+            @view-transition {
+              navigation: auto;
+            }
+          }
+        </style>
+      {%- endif -%}
+      <script>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('bt-motion-ready');
+        }
+      </script>
+    {%- endif -%}
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
+
+    {%- if settings.bt_entry_mode != blank and settings.bt_entry_mode != 'off' -%}
+      {%- render 'bt-entry-screen' -%}
+    {%- endif -%}
 
     {%- if settings.bt_enable_cart_drawer -%}
       {%- render 'bt-cart-drawer' -%}
@@ -362,7 +499,7 @@
 
     <main
       id="MainContent"
-      class="content-for-layout focus-none"
+      class="content-for-layout focus-none{% if bt_calm_page %} bt-calm-transactional{% endif %}"
       role="main"
       tabindex="-1"
       data-template="{{ template.name }}"
@@ -436,6 +573,24 @@
       <script src="{{ 'bt-cart.js' | asset_url }}" defer="defer"></script>
     {%- elsif settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    {%- if resolved_motion_level != 'off' or settings.bt_enable_demo_home_themes -%}
+      {%- if bt_split_on or settings.bt_enable_demo_home_themes -%}
+        <script src="{{ 'bt-motion-split-text.js' | asset_url }}" defer="defer"></script>
+      {%- endif -%}
+      <script src="{{ 'bt-motion-reveals.js' | asset_url }}" defer="defer"></script>
+      {%- if bt_parallax_on or settings.bt_enable_demo_home_themes -%}
+        <script src="{{ 'bt-motion-parallax.js' | asset_url }}" defer="defer"></script>
+      {%- endif -%}
+      {%- if bt_magnetic_on or bt_tilt_on or bt_fly_cart_on or settings.bt_enable_demo_home_themes -%}
+        <script src="{{ 'bt-motion-micro.js' | asset_url }}" defer="defer"></script>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if settings.bt_enable_demo_home_themes -%}
+      <script src="{{ 'bt-demo-persist.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    {%- if settings.bt_entry_mode != blank and settings.bt_entry_mode != 'off' -%}
+      <script src="{{ 'bt-entry-screen.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
   </body>
 </html>

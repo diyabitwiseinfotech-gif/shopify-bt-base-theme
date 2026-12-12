@@ -1,17 +1,38 @@
-{% doc %}
+{% comment %}theme-check-disable UndefinedObject{% endcomment %}
+{%- comment -%}
   Renders the header menu in the mega menu style.
 
-  @param {object} [section] - The current header section context, supplied implicitly when rendered from that section and used for menu settings.
+  Parameters:
+    section - Current header section context.
+    menu_override - Optional linklist override for kit or demo page menus.
+    shop_menu_override - Optional store-specific Shopify linklist shown inside Shop.
+    shop_niche_key - Optional active store/demo key used to scope Shop.
+    shop_fallback_links - Optional fallback link spec for Shop.
+{%- endcomment -%}
 
-  @example
-  {% render 'header-mega-menu' %}
-{% enddoc %}
-
+{%- assign active_menu = menu_override | default: section.settings.menu -%}
 <nav class="header__inline-menu">
   <ul class="list-menu list-menu--inline" role="list">
-    {%- for link in section.settings.menu.links -%}
+    {%- for link in active_menu.links -%}
       <li>
-        {%- if link.links != blank -%}
+        {%- liquid
+          assign link_title_lc = link.title | downcase | strip
+          assign is_shop_link = false
+          if shop_niche_key != blank
+            if link.handle == 'shop' or link_title_lc == 'shop'
+              assign is_shop_link = true
+            endif
+          endif
+          assign link_has_submenu = false
+          if link.links != blank
+            assign link_has_submenu = true
+          elsif is_shop_link
+            if shop_menu_override != blank or shop_fallback_links != blank
+              assign link_has_submenu = true
+            endif
+          endif
+        -%}
+        {%- if link_has_submenu -%}
           <header-menu>
             <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
               <summary
@@ -49,38 +70,7 @@
                     class="mega-menu__list{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
                     role="list"
                   >
-                    {%- for childlink in link.links -%}
-                      <li>
-                        <a
-                          id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                          href="{{ childlink.url }}"
-                          class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
-                          {% if childlink.current %}
-                            aria-current="page"
-                          {% endif %}
-                        >
-                          {{ childlink.title | escape }}
-                        </a>
-                        {%- if childlink.links != blank -%}
-                          <ul class="list-unstyled" role="list">
-                            {%- for grandchildlink in childlink.links -%}
-                              <li>
-                                <a
-                                  id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                  href="{{ grandchildlink.url }}"
-                                  class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
-                                  {% if grandchildlink.current %}
-                                    aria-current="page"
-                                  {% endif %}
-                                >
-                                  {{ grandchildlink.title | escape }}
-                                </a>
-                              </li>
-                            {%- endfor -%}
-                          </ul>
-                        {%- endif -%}
-                      </li>
-                    {%- endfor -%}
+                    {%- render 'bt-shop-submenu-items', link: link, mode: 'mega', shop_menu_override: shop_menu_override, shop_niche_key: shop_niche_key, shop_fallback_links: shop_fallback_links -%}
                   </ul>
 
                   {%- if promo_count > 0 -%}

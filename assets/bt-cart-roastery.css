@@ -1,0 +1,55 @@
+/* Cart Variant: Roastery Subscription Drawer */
+.bt-drawer--sub-roast-drawer .bt-drawer__panel {
+  border-inline-start: 2px solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+}
+
+.bt-drawer--sub-roast-drawer .bt-shipping-bar {
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.05));
+  border-bottom: 1px dashed var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+}
+
+.bt-drawer--sub-roast-drawer .bt-cart-item {
+  border-bottom: 1px dashed var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  padding-bottom: 1.4rem;
+}
+
+.bt-cart-roast-prop {
+  display: inline-block;
+  margin-top: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.06));
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+  font-weight: 600;
+}
+
+.bt-cart-roast-extras {
+  margin-bottom: 1.2rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--bt-border-radius, 10px);
+  border: 1px dashed var(--bt-border-color, rgba(var(--color-foreground), 0.2));
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+}
+
+.bt-cart-roast-upsell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.25rem;
+}
+
+.bt-cart-roast-upsell__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.bt-cart-roast-sample {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+}

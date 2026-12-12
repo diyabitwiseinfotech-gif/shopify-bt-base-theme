@@ -1,5 +1,7 @@
+{{ 'bt-topbar.css' | asset_url | stylesheet_tag }}
 {%- if section.settings.show_topbar -%}
-  <div class="bt-topbar{% unless section.settings.show_on_mobile %} bt-topbar--hide-mobile{% endunless %}">
+  {%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'none' -%}{%- endcapture -%}
+  <div class="bt-topbar{% unless section.settings.show_on_mobile %} bt-topbar--hide-mobile{% endunless %}" {{ bt_reveal }}>
     <div class="bt-container bt-topbar__inner">
       <div class="bt-topbar__left">
         {%- if section.settings.welcome_text != blank -%}
@@ -62,33 +64,159 @@
   "name": "BT Top bar",
   "tag": "section",
   "class": "bt-topbar-section",
-  "enabled_on": { "groups": ["header"] },
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
   "settings": [
-    { "type": "checkbox", "id": "show_topbar", "label": "Show top bar", "default": true },
-    { "type": "checkbox", "id": "show_on_mobile", "label": "Show on mobile", "default": true },
-    { "type": "text", "id": "welcome_text", "label": "Welcome text", "default": "Welcome to our store!" },
-    { "type": "text", "id": "phone_label", "label": "Phone label", "default": "Customer Support" },
-    { "type": "text", "id": "phone", "label": "Phone number", "default": "(08) 1234 5678" },
-    { "type": "text", "id": "promo_link_label", "label": "Extra link label" },
-    { "type": "url", "id": "promo_link_url", "label": "Extra link URL" },
-    { "type": "checkbox", "id": "show_wishlist_link", "label": "Show wishlist link", "default": true },
-    { "type": "url", "id": "wishlist_url", "label": "Wishlist page link" },
-    { "type": "checkbox", "id": "show_account_link", "label": "Show account link", "default": true },
-    { "type": "checkbox", "id": "show_currency", "label": "Show currency selector", "default": true },
-    { "type": "header", "content": "Colors" },
+    {
+      "type": "checkbox",
+      "id": "show_topbar",
+      "label": "Show top bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on mobile",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "welcome_text",
+      "label": "Welcome text",
+      "default": "Welcome to our store!"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone label",
+      "default": "Customer Support"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone number",
+      "default": "(08) 1234 5678"
+    },
+    {
+      "type": "text",
+      "id": "promo_link_label",
+      "label": "Extra link label"
+    },
+    {
+      "type": "url",
+      "id": "promo_link_url",
+      "label": "Extra link URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist_link",
+      "label": "Show wishlist link",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "wishlist_url",
+      "label": "Wishlist page link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account_link",
+      "label": "Show account link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_currency",
+      "label": "Show currency selector",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
     {
       "type": "select",
       "id": "color_mode",
       "label": "Color source",
       "options": [
-        { "value": "secondary", "label": "Theme secondary surface" },
-        { "value": "accent", "label": "Theme accent surface" },
-        { "value": "custom", "label": "Custom colors below" }
+        {
+          "value": "secondary",
+          "label": "Theme secondary surface"
+        },
+        {
+          "value": "accent",
+          "label": "Theme accent surface"
+        },
+        {
+          "value": "custom",
+          "label": "Custom colors below"
+        }
       ],
       "default": "secondary"
     },
-    { "type": "color", "id": "bg", "label": "Custom background", "default": "#f5f5f5" },
-    { "type": "color", "id": "text", "label": "Custom text", "default": "#333333" }
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Custom background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "Custom text",
+      "default": "#333333"
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    }
   ]
 }
 {% endschema %}

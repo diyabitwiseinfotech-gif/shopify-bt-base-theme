@@ -1,3 +1,12 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-cart-page.css', blocking: bt_above_fold -%}
+{%- assign bt_cart_style = settings.bt_cart_style | default: 'standard' -%}
+{%- if bt_cart_style == 'parts-po-table' -%}
+  {%- render 'bt-stylesheet', asset: 'bt-cart-parts.css', blocking: bt_above_fold -%}
+{%- elsif bt_cart_style == 'minimal-editorial-page' -%}
+  {%- render 'bt-stylesheet', asset: 'bt-cart-minimal.css', blocking: bt_above_fold -%}
+{%- endif -%}
 {{ 'component-cart.css' | asset_url | stylesheet_tag }}
 {{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
 {{ 'component-totals.css' | asset_url | stylesheet_tag }}
@@ -26,7 +35,7 @@
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 
 <cart-items
-  class="gradient color-{{ section.settings.color_scheme }} isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}"
+  class="gradient color-{{ section.settings.color_scheme }} isolate bt-cart-page--{{ bt_cart_style }}{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}"
   view-event-payload="{{ cart | standard_event_data: 'view', context: 'page' | escape }}"
 >
   <div class="page-width">
@@ -36,6 +45,12 @@
         {{- 'general.continue_shopping' | t -}}
       </a>
     </div>
+    {%- if bt_cart_style == 'parts-po-table' and cart != empty -%}
+      <div class="bt-cart-parts-banner">
+        <strong>Parts Requisition &amp; Fitment Check</strong>
+        <span>Verify SKUs and include your workshop / PO reference in Order Notes below before checkout.</span>
+      </div>
+    {%- endif -%}
 
     <div class="cart__warnings">
       <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
@@ -113,6 +128,15 @@
 
                       <div class="cart-item__title">
                         <a href="{{ item.url }}" class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
+                        {%- if bt_cart_style == 'parts-po-table' -%}
+                          <div class="bt-cart-parts-meta">
+                            {%- assign part_sku = item.sku | default: item.variant.sku -%}
+                            {%- if part_sku != blank -%}
+                              <span class="bt-cart-parts-sku">SKU: {{ part_sku | escape }}</span>
+                            {%- endif -%}
+                            <span class="bt-cart-parts-fit">{{ item.product.metafields.custom.fitment_notes.value | default: item.product.type | default: 'OEM Direct Fit' | truncate: 36 | escape }}</span>
+                          </div>
+                        {%- endif -%}
                         {%- assign cart_disclosure_modal_id = 'CartDisclosureModal-cart-' | append: item.key | replace: ':', '-' -%}
                         {%- render 'cart-disclosure-indicator',
                           product: item.product,

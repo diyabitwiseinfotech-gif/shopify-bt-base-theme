@@ -1,14 +1,23 @@
-<div class="bt-featured-products" id="bt-section-{{ section.id }}">
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-product-card.css', blocking: bt_above_fold -%}
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'stagger' -%}{%- endcapture -%}
+<div class="bt-featured-products" id="bt-section-{{ section.id }}" {{ bt_reveal }}>
   <div class="bt-container">
     {%- if section.settings.title != blank -%}
-      <div class="bt-section-header">
-        <h2 class="bt-section-title">{{ section.settings.title }}</h2>
-        {%- if section.settings.show_view_all and section.settings.collection != blank -%}
-          <a href="{{ section.settings.collection.url }}" class="bt-section-link">
-            {{ section.settings.view_all_label | default: 'View all' }}
-          </a>
-        {%- endif -%}
-      </div>
+      {%- liquid
+        assign featured_view_url = blank
+        if section.settings.show_view_all and section.settings.collection != blank
+          assign featured_view_url = section.settings.collection.url
+        endif
+        assign featured_view_label = section.settings.view_all_label | default: 'View all'
+      -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.title,
+        view_all_url: featured_view_url,
+        view_all_label: featured_view_label,
+        headline_animation: section.settings.headline_animation
+      -%}
     {%- endif -%}
 
     {%- if section.settings.collection != blank and section.settings.collection.products_count > 0 -%}
@@ -101,11 +110,50 @@
       "id": "card_style",
       "label": "Product card style",
       "options": [
-        { "value": "default", "label": "Use theme setting" },
-        { "value": "standard", "label": "Standard" },
-        { "value": "bordered", "label": "Bordered" },
-        { "value": "shadow", "label": "Shadow" },
-        { "value": "minimal", "label": "Minimal" }
+        {
+          "value": "default",
+          "label": "Use theme setting"
+        },
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "bordered",
+          "label": "Bordered"
+        },
+        {
+          "value": "shadow",
+          "label": "Shadow"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        },
+        {
+          "value": "overlay",
+          "label": "Overlay on hover"
+        },
+        {
+          "value": "bag-label",
+          "label": "Bag label & roast scale"
+        },
+        {
+          "value": "editorial-swatch",
+          "label": "Editorial portrait with swatches"
+        },
+        {
+          "value": "hud-stat",
+          "label": "HUD telemetry stat card"
+        },
+        {
+          "value": "spec-sheet",
+          "label": "Technical spec-sheet card"
+        },
+        {
+          "value": "lookbook-hover",
+          "label": "Lookbook hover swap & quick size"
+        }
       ],
       "default": "default"
     },
@@ -141,8 +189,14 @@
       "id": "columns_mobile",
       "label": "Columns on mobile",
       "options": [
-        { "value": "1", "label": "1 column" },
-        { "value": "2", "label": "2 columns" }
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
       ],
       "default": "2"
     },
@@ -175,6 +229,78 @@
       "step": 4,
       "unit": "px",
       "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "words",
+          "label": "Split by words"
+        },
+        {
+          "value": "letters",
+          "label": "Split by letters"
+        }
+      ],
+      "default": "theme"
     }
   ],
   "presets": [

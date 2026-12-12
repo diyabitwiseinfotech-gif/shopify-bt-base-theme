@@ -1,0 +1,26 @@
+/* 404 Page */
+.bt-404 {
+    padding-block: 6rem 8rem;
+    text-align: center;
+}
+
+.bt-404__code {
+    margin: 0;
+    font-size: clamp(5rem, 12vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.2;
+}
+
+.bt-404__title {
+    margin: 1rem 0 2.4rem;
+}
+
+.bt-404__search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    max-width: 46rem;
+    margin: 0 auto 2.4rem;
+}
+

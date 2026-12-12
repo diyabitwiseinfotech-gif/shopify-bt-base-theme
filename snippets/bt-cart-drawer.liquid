@@ -1,3 +1,15 @@
+{%- render 'bt-stylesheet', asset: 'bt-cart-drawer.css', blocking: false -%}
+{%- assign bt_cart_style = settings.bt_cart_style | default: 'standard' -%}
+{%- case bt_cart_style -%}
+  {%- when 'sub-roast-drawer' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-cart-roastery.css', blocking: false -%}
+  {%- when 'sample-picker-drawer' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-cart-samples.css', blocking: false -%}
+  {%- when 'loadout-xp-drawer' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-cart-loadout.css', blocking: false -%}
+  {%- when 'minimal-editorial-page' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-cart-minimal.css', blocking: false -%}
+{%- endcase -%}
 {%- liquid
   assign threshold_amount = settings.bt_free_shipping_threshold | default: 100 | plus: 0
   assign threshold_cents = threshold_amount | times: 100
@@ -17,7 +29,7 @@
 -%}
 
 <bt-cart-drawer
-  class="bt-drawer"
+  class="bt-drawer bt-drawer--{{ bt_cart_style }}"
   hidden
   data-money-format="{{ shop.money_format | escape }}"
   data-free-shipping-enabled="{{ settings.bt_free_shipping_enable }}"
@@ -37,7 +49,11 @@
   >
     <div class="bt-drawer__header">
       <h2 class="bt-drawer__title" id="BtCartDrawerTitle">
-        Shopping Cart (<span data-bt-drawer-count>{{ cart.item_count }}</span>)
+        {%- if bt_cart_style == 'loadout-xp-drawer' -%}
+          Active Loadout (<span data-bt-drawer-count>{{ cart.item_count }}</span>)
+        {%- else -%}
+          Shopping Cart (<span data-bt-drawer-count>{{ cart.item_count }}</span>)
+        {%- endif -%}
       </h2>
       <button
         type="button"
@@ -63,6 +79,13 @@
         <div class="bt-shipping-bar__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_pct }}" data-bt-shipping-progressbar>
           <div class="bt-shipping-bar__fill" data-bt-shipping-fill style="width: {{ progress_pct }}%;"></div>
         </div>
+        {%- if bt_cart_style == 'loadout-xp-drawer' -%}
+          <div class="bt-xp-tiers" aria-hidden="true">
+            <span>LVL 1 · Starter</span>
+            <span>LVL 2 · Free Ship</span>
+            <span>MAX · Bonus Loot</span>
+          </div>
+        {%- endif -%}
       </div>
     {%- endif -%}
 
@@ -98,9 +121,15 @@
 
               <div class="bt-cart-item__details">
                 <a href="{{ item.url }}" class="bt-cart-item__title">{{ item.product.title | escape }}</a>
+                {%- if bt_cart_style == 'loadout-xp-drawer' and item.product.type != blank -%}
+                  <span class="bt-cart-loadout-badge">{{ item.product.type | escape }}</span>
+                {%- endif -%}
                 {%- unless item.product.has_only_default_variant -%}
                   <p class="bt-cart-item__variant">{{ item.variant.title | escape }}</p>
                 {%- endunless -%}
+                {%- if item.properties.Delivery != blank -%}
+                  <span class="bt-cart-roast-prop">{{ item.properties.Delivery | escape }}</span>
+                {%- endif -%}
                 <p class="bt-cart-item__price">{{ item.final_line_price | money }}</p>
 
                 <div class="bt-cart-item__controls">
@@ -154,7 +183,16 @@
       {%- endif -%}
     </div>
 
+    {%- render 'bt-cart-upsell' -%}
+
     <div class="bt-drawer__footer" data-bt-cart-footer{% if cart.item_count == 0 %} hidden{% endif %}>
+      {%- if bt_cart_style == 'sub-roast-drawer' -%}
+        {%- render 'bt-cart-roast-extras' -%}
+      {%- elsif bt_cart_style == 'sample-picker-drawer' -%}
+        {%- render 'bt-cart-samples' -%}
+      {%- elsif bt_cart_style == 'loadout-xp-drawer' -%}
+        {%- render 'bt-cart-loadout-extras' -%}
+      {%- endif -%}
       <div class="bt-drawer__subtotal">
         <span>Subtotal</span>
         <strong data-bt-cart-subtotal>{{ cart.total_price | money }}</strong>

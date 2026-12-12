@@ -1,0 +1,54 @@
+bt-countdown {
+    display: block;
+    margin: 0 0 2.2rem;
+}
+
+.bt-countdown__grid {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.bt-countdown__unit {
+    min-width: 6.4rem;
+    padding: 0.95rem 1.05rem;
+    border: 1px solid currentColor;
+    border-radius: var(--bt-button-radius);
+    background: rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(4px);
+    text-align: center;
+}
+
+.bt-countdown__num {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.bt-countdown__label {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.bt-countdown__expired {
+    margin: 0;
+    font-weight: 600;
+}
+
+@media (max-width: 749px) {
+    .bt-countdown__unit {
+        min-width: 5.4rem;
+        padding: 0.7rem 0.8rem;
+    }
+
+    .bt-countdown__num {
+        font-size: 1.8rem;
+    }
+}
+

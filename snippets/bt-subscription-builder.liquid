@@ -1,0 +1,57 @@
+{%- comment -%}
+  Coffee Roastery Roast Scale + Native Line-Item Subscription Cadence Builder.
+  Params: block, product, product_form_id
+{%- endcomment -%}
+{%- assign roast_val = product.metafields.custom.roast_level.value | default: block.settings.roast_level | default: 3 | plus: 0 | at_least: 1 | at_most: 5 -%}
+{%- assign notes_raw = product.metafields.custom.tasting_notes.value | default: block.settings.tasting_notes | default: 'Dark Cocoa, Toasted Hazelnut, Caramel' -%}
+{%- assign notes = notes_raw | split: ',' -%}
+
+<div class="bt-sub-builder" data-bt-sub-builder {{ block.shopify_attributes }}>
+  <div class="bt-sub-builder__roast">
+    <div class="bt-sub-builder__row">
+      <span class="bt-sub-builder__label">Roast Intensity</span>
+      <span class="bt-roast-dots" aria-label="Roast level {{ roast_val }} of 5">
+        {%- for dot in (1..5) -%}
+          <span class="bt-roast-dot{% if dot <= roast_val %} is-filled{% endif %}" aria-hidden="true"></span>
+        {%- endfor -%}
+      </span>
+    </div>
+    <div class="bt-sub-builder__notes">
+      {%- for n in notes limit: 4 -%}
+        <span class="bt-sub-builder__note">{{ n | strip | escape }}</span>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <fieldset class="bt-sub-builder__cadence">
+    <legend class="bt-sub-builder__label">{{ block.settings.heading | default: 'Purchase Frequency' | escape }}</legend>
+    <label class="bt-sub-option is-selected" data-bt-sub-option>
+      <input type="radio" name="bt_sub_mode_{{ section.id }}" value="One-time purchase" checked>
+      <span>One-time purchase</span>
+      <span class="bt-sub-option__tag">Standard</span>
+    </label>
+    <label class="bt-sub-option" data-bt-sub-option>
+      <input type="radio" name="bt_sub_mode_{{ section.id }}" value="{{ block.settings.cadence_1 | default: 'Weekly delivery (-10%)' | escape }}">
+      <span>{{ block.settings.cadence_1 | default: 'Subscribe — Weekly' | escape }}</span>
+      <span class="bt-sub-option__tag bt-sub-option__tag--accent">{{ block.settings.discount_label_1 | default: 'Save 10%' | escape }}</span>
+    </label>
+    <label class="bt-sub-option" data-bt-sub-option>
+      <input type="radio" name="bt_sub_mode_{{ section.id }}" value="{{ block.settings.cadence_2 | default: 'Every 2 weeks (-10%)' | escape }}">
+      <span>{{ block.settings.cadence_2 | default: 'Subscribe — Bi-Weekly' | escape }}</span>
+      <span class="bt-sub-option__tag bt-sub-option__tag--accent">{{ block.settings.discount_label | default: 'Fresh Roast' | escape }}</span>
+    </label>
+    <label class="bt-sub-option" data-bt-sub-option>
+      <input type="radio" name="bt_sub_mode_{{ section.id }}" value="{{ block.settings.cadence_3 | default: 'Monthly delivery (-5%)' | escape }}">
+      <span>{{ block.settings.cadence_3 | default: 'Subscribe — Monthly' | escape }}</span>
+      <span class="bt-sub-option__tag bt-sub-option__tag--accent">{{ block.settings.discount_label_2 | default: 'Auto-Ship' | escape }}</span>
+    </label>
+  </fieldset>
+
+  <input
+    type="hidden"
+    name="properties[Delivery]"
+    form="{{ product_form_id }}"
+    value="One-time purchase"
+    data-bt-sub-input
+  >
+</div>

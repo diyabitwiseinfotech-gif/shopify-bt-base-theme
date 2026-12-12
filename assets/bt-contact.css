@@ -1,0 +1,6 @@
+/* Contact Page */
+.contact .field__input,
+.contact .text-area {
+    border-radius: var(--bt-button-radius);
+}
+

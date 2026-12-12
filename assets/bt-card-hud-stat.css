@@ -1,0 +1,106 @@
+/* Product Card Variant: Cyber HUD Stat Card */
+.bt-card--hud-stat {
+  position: relative;
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  border-radius: var(--bt-card-radius, 4px);
+  padding: 1rem;
+}
+
+.bt-card--hud-stat::before,
+.bt-card--hud-stat::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--bt-accent-color, #06B6D4);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.bt-card--hud-stat::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.bt-card--hud-stat::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.bt-card--hud-stat .bt-card__link {
+  aspect-ratio: 16 / 10;
+}
+
+.bt-card__hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.bt-hud-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 749px) {
+  .bt-card__hud-top {
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+  }
+}
+
+.bt-hud-status__dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--bt-accent-color, #06B6D4);
+  box-shadow: 0 0 8px var(--bt-accent-color, #06B6D4);
+}
+
+.bt-hud-status--out .bt-hud-status__dot {
+  background: #ef4444;
+  box-shadow: none;
+}
+
+.bt-card__hud-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.bt-card__hud-chip {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.2));
+  border-radius: 2px;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.88;
+}
+
+.bt-card--hud-stat .bt-card__info {
+  padding: 1rem 0 0;
+  gap: 0.6rem;
+}
+
+.bt-card--hud-stat .bt-card__actions {
+  position: static;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  margin-top: 0.4rem;
+}
+
+.bt-card--hud-stat .bt-card__atc {
+  width: 100%;
+}

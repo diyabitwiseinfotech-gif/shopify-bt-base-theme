@@ -1,0 +1,28 @@
+{
+  "name": "automobiles",
+  "defaultStyle": "bold",
+  "defaultMotion": "playful",
+  "structure": {
+    "bt_card_style": "spec-sheet",
+    "bt_cart_style": "parts-po-table",
+    "bt_enable_cart_drawer": false,
+    "bt_enable_atc_popup": false,
+    "cart_type": "page",
+    "show_cart_note": true,
+    "bt_header_layout": "vehicle-bar-header",
+    "bt_footer_layout": "4-columns",
+    "bt_footer_tone": "dark",
+    "bt_free_shipping_threshold": 150,
+    "bt_free_shipping_text": "Add [amount] more for free garage freight shipping",
+    "bt_free_shipping_unlocked_text": "Free garage freight shipping unlocked!",
+    "bt_kit_menu_handle": "auto-menu",
+    "bt_kit_fallback_links": "Shop Parts|/collections/all :: Brakes & Rotors|/collections/brakes-rotors; LED Lighting|/collections/led-lighting; Intake & Exhaust|/collections/intake-exhaust; Tools|/collections/tools\nFlash Deals|/collections/hot-deals\nFitment FAQ|/pages/faq\nWorkshop Guides|/blogs/news"
+  },
+  "templates": [
+    "index.json",
+    "collection.json",
+    "product.json",
+    "blog.json",
+    "article.json"
+  ]
+}

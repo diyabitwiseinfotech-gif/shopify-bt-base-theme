@@ -1,0 +1,34 @@
+/* Cart Variant: Minimal Editorial Monochrome Cart & Toast */
+.bt-cart-page--minimal-editorial-page .title-wrapper-with-link h1 {
+  font-size: clamp(2.8rem, 4vw, 4.4rem);
+  letter-spacing: -0.025em;
+}
+
+.bt-cart-page--minimal-editorial-page .cart-items th,
+.bt-cart-page--minimal-editorial-page .cart-items td {
+  border-radius: 0;
+}
+
+.bt-drawer--minimal-editorial-page .bt-drawer__panel,
+.bt-atc-popup--minimal .bt-popup__dialog {
+  border-radius: 0;
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+}
+
+.bt-popup.bt-atc-popup--minimal {
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 2rem;
+  pointer-events: none;
+}
+
+.bt-popup.bt-atc-popup--minimal .bt-popup__overlay {
+  display: none;
+}
+
+.bt-popup.bt-atc-popup--minimal .bt-popup__dialog {
+  pointer-events: auto;
+  max-width: 36rem;
+  margin-top: 4.8rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}

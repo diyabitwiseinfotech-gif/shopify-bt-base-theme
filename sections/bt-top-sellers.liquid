@@ -1,25 +1,20 @@
-<div class="bt-top-sellers" id="bt-section-{{ section.id }}">
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-product-card.css', blocking: bt_above_fold -%}
+{%- render 'bt-stylesheet', asset: 'bt-top-sellers.css', blocking: bt_above_fold -%}
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'stagger' -%}{%- endcapture -%}
+<div class="bt-top-sellers" id="bt-section-{{ section.id }}" {{ bt_reveal }}>
   <div class="bt-container">
     {%- if section.settings.heading != blank or section.settings.subheading != blank or section.settings.view_all_label != blank -%}
-      <div class="bt-section-header bt-section-header--row">
-        <div>
-          {%- if section.settings.heading != blank -%}
-            <h2 class="bt-section-title">{{ section.settings.heading | escape }}</h2>
-          {%- endif -%}
-          {%- if section.settings.subheading != blank -%}
-            <p class="bt-section-subtitle">{{ section.settings.subheading | escape }}</p>
-          {%- endif -%}
-        </div>
-
-        {%- if section.settings.view_all_label != blank -%}
-          <a
-            href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}"
-            class="bt-btn bt-btn--small"
-          >
-            {{ section.settings.view_all_label | escape }}
-          </a>
-        {%- endif -%}
-      </div>
+      {%- assign top_view_url = section.settings.collection.url | default: routes.all_products_collection_url -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.heading,
+        subtitle: section.settings.subheading,
+        view_all_url: top_view_url,
+        view_all_label: section.settings.view_all_label,
+        view_all_style: 'button',
+        headline_animation: section.settings.headline_animation
+      -%}
     {%- endif -%}
 
     {%- assign top_collection = section.settings.collection -%}
@@ -97,29 +92,76 @@
   "tag": "section",
   "class": "bt-top-sellers-section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Top Sellers" },
-    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Most popular picks ranked by customer demand." },
-    { "type": "collection", "id": "collection", "label": "Collection" },
-    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
-    { "type": "range", "id": "columns_desktop", "label": "Desktop columns", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Top Sellers"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Most popular picks ranked by customer demand."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
     {
       "type": "select",
       "id": "columns_mobile",
       "label": "Mobile columns",
       "options": [
-        { "value": "1", "label": "1 column" },
-        { "value": "2", "label": "2 columns" }
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
       ],
       "default": "2"
     },
-    { "type": "checkbox", "id": "show_rank_badge", "label": "Show rank badges (#1, #2...)", "default": true },
+    {
+      "type": "checkbox",
+      "id": "show_rank_badge",
+      "label": "Show rank badges (#1, #2...)",
+      "default": true
+    },
     {
       "type": "select",
       "id": "rank_style",
       "label": "Rank badge style",
       "options": [
-        { "value": "accent-pill", "label": "Accent badge" },
-        { "value": "minimal-number", "label": "Minimal tag" }
+        {
+          "value": "accent-pill",
+          "label": "Accent badge"
+        },
+        {
+          "value": "minimal-number",
+          "label": "Minimal tag"
+        }
       ],
       "default": "accent-pill"
     },
@@ -128,21 +170,167 @@
       "id": "card_style",
       "label": "Product card style",
       "options": [
-        { "value": "default", "label": "Use theme setting" },
-        { "value": "minimal", "label": "Minimal" },
-        { "value": "standard", "label": "Standard" },
-        { "value": "bordered", "label": "Bordered" },
-        { "value": "shadow", "label": "Shadow" },
-        { "value": "overlay", "label": "Overlay on hover" }
+        {
+          "value": "default",
+          "label": "Use theme setting"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        },
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "bordered",
+          "label": "Bordered"
+        },
+        {
+          "value": "shadow",
+          "label": "Shadow"
+        },
+        {
+          "value": "overlay",
+          "label": "Overlay on hover"
+        },
+        {
+          "value": "bag-label",
+          "label": "Bag label & roast scale"
+        },
+        {
+          "value": "editorial-swatch",
+          "label": "Editorial portrait with swatches"
+        },
+        {
+          "value": "hud-stat",
+          "label": "HUD telemetry stat card"
+        },
+        {
+          "value": "spec-sheet",
+          "label": "Technical spec-sheet card"
+        },
+        {
+          "value": "lookbook-hover",
+          "label": "Lookbook hover swap & quick size"
+        }
       ],
       "default": "default"
     },
-    { "type": "checkbox", "id": "show_type", "label": "Show product type", "default": true },
-    { "type": "text", "id": "view_all_label", "label": "View all link label", "default": "View all" },
-    { "type": "header", "content": "Section spacing" },
-    { "type": "checkbox", "id": "use_custom_spacing", "label": "Override global section spacing", "default": false },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
+    {
+      "type": "checkbox",
+      "id": "show_type",
+      "label": "Show product type",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all link label",
+      "default": "View all"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_spacing",
+      "label": "Override global section spacing",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "words",
+          "label": "Split by words"
+        },
+        {
+          "value": "letters",
+          "label": "Split by letters"
+        }
+      ],
+      "default": "theme"
+    }
   ],
   "presets": [
     {

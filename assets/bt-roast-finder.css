@@ -1,0 +1,128 @@
+/* Signature Section: Coffee Roastery Harvest & Roast Finder */
+.bt-roast-finder {
+  position: relative;
+}
+
+.bt-roast-finder__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+  padding: 1.2rem 1.4rem;
+  border: var(--bt-border-width, 1px) dashed var(--bt-border-color, rgba(var(--color-foreground), 0.2));
+  border-radius: var(--bt-border-radius, 10px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+}
+
+.bt-roast-finder__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.bt-roast-finder__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: 999px;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.2));
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.bt-roast-finder__tab:hover {
+  border-color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-roast-finder__tab:focus-visible {
+  outline: 2px solid var(--bt-accent-color, rgb(var(--color-foreground)));
+  outline-offset: 2px;
+}
+
+.bt-roast-finder__tab.is-active {
+  background: var(--bt-accent-color, #8C4A27);
+  border-color: var(--bt-accent-color, #8C4A27);
+  color: var(--bt-accent-text-color, #ffffff);
+}
+
+.bt-roast-finder__tab-dots {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.bt-roast-finder__tab-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.45;
+}
+
+.bt-roast-finder__tab-dot.is-filled {
+  background: currentColor;
+  opacity: 1;
+}
+
+.bt-roast-finder__note {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.25rem;
+  color: rgba(var(--color-foreground), 0.84);
+}
+
+.bt-roast-finder__ratio {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--bt-accent-color, #8C4A27);
+  color: var(--bt-accent-text-color, #ffffff);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bt-roast-finder__panel[hidden] {
+  display: none;
+}
+
+.bt-roast-finder__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--bt-rf-cols-mobile, 2), minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+@media screen and (min-width: 750px) {
+  .bt-roast-finder__grid {
+    grid-template-columns: repeat(var(--bt-rf-cols-tablet, 2), minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .bt-roast-finder__grid {
+    grid-template-columns: repeat(var(--bt-rf-cols-desktop, 3), minmax(0, 1fr));
+    gap: 2.2rem;
+  }
+}
+
+.bt-roast-finder__footer {
+  margin-top: 2.2rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-roast-finder__tab {
+    transition: none;
+  }
+}

@@ -1,0 +1,144 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 2 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-lookbook-hotspots.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-lookbook-hotspots.js' | asset_url }}" defer="defer"></script>
+
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
+<section
+  class="bt-lookbook"
+  id="bt-section-{{ section.id }}"
+  style="--bt-lb-py: {{ section.settings.padding_y }}px;"
+  data-bt-lookbook-root
+  {{ bt_reveal }}
+>
+  <div class="bt-container">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      {%- render 'bt-section-heading', title: section.settings.heading, subtitle: section.settings.subheading, alignment: 'left' -%}
+    {%- endif -%}
+
+    <div class="bt-lookbook__grid">
+      <div class="bt-lookbook__frame">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              widths: '500, 800, 1200',
+              sizes: '(min-width: 990px) 50vw, 100vw',
+              class: 'bt-lookbook__img',
+              alt: section.settings.image.alt | default: section.settings.heading | escape
+          }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'bt-lookbook__img' }}
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="bt-lookbook__dot{% if forloop.first %} is-active{% endif %}"
+            style="--bt-lb-x: {{ block.settings.pos_x }}%; --bt-lb-y: {{ block.settings.pos_y }}%;"
+            data-bt-lookbook-dot="{{ block.id }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-label="Highlight look piece {{ forloop.index }}: {{ block.settings.product.title | default: block.settings.label | escape }}"
+            {{ block.shopify_attributes }}
+          >
+            {{ forloop.index }}
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <div class="bt-lookbook__list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign prod = block.settings.product
+            if prod == blank and collections.all.products.size > forloop.index0
+              assign prod = collections.all.products[forloop.index0]
+            endif
+          -%}
+          <div class="bt-lookbook__item{% if forloop.first %} is-active{% endif %}" data-bt-lookbook-item="{{ block.id }}">
+            {%- if prod != blank and prod.featured_media != blank -%}
+              {{
+                prod.featured_media.preview_image
+                | image_url: width: 200
+                | image_tag: loading: 'lazy', width: 72, height: 90, class: 'bt-lookbook__thumb', alt: prod.title | escape
+              }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'bt-lookbook__thumb' }}
+            {%- endif -%}
+
+            <div class="bt-lookbook__meta">
+              <span class="bt-lookbook__num">Piece 0{{ forloop.index }}</span>
+              {%- if prod != blank -%}
+                <a href="{{ prod.url }}" class="bt-lookbook__title">{{ prod.title | escape }}</a>
+                <span>{{ prod.price | money }}</span>
+              {%- else -%}
+                <span class="bt-lookbook__title">{{ block.settings.label | default: 'Featured Piece' | escape }}</span>
+                <span>Select product in editor</span>
+              {%- endif -%}
+            </div>
+
+            {%- if prod != blank -%}
+              {%- if prod.available and prod.has_only_default_variant -%}
+                <form action="{{ routes.cart_add_url }}" method="post" data-bt-atc-form>
+                  <input type="hidden" name="id" value="{{ prod.selected_or_first_available_variant.id }}">
+                  <button type="submit" class="bt-btn bt-btn--small" data-bt-add-to-cart>Add</button>
+                </form>
+              {%- else -%}
+                <a href="{{ prod.url }}" class="bt-btn bt-btn--small">View</a>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BT Shop the Look",
+  "tag": "section",
+  "class": "bt-lookbook-section",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop the Look" },
+    { "type": "text", "id": "subheading", "label": "Subtitle", "default": "Select a numbered pin to highlight the garment." },
+    { "type": "image_picker", "id": "image", "label": "Lookbook editorial photo" },
+    { "type": "range", "id": "padding_y", "label": "Vertical padding", "min": 24, "max": 96, "step": 8, "unit": "px", "default": 56 },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        { "value": "theme", "label": "Use motion preset" },
+        { "value": "none", "label": "None" },
+        { "value": "fade-up", "label": "Fade up" }
+      ],
+      "default": "theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look_item",
+      "name": "Garment pin",
+      "settings": [
+        { "type": "range", "id": "pos_x", "label": "Horizontal position", "min": 5, "max": 95, "step": 1, "unit": "%", "default": 48 },
+        { "type": "range", "id": "pos_y", "label": "Vertical position", "min": 5, "max": 95, "step": 1, "unit": "%", "default": 42 },
+        { "type": "text", "id": "label", "label": "Fallback label", "default": "Tailored Wool Overcoat" },
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Shop the Look",
+      "blocks": [
+        { "type": "look_item", "settings": { "pos_x": 48, "pos_y": 38, "label": "Double-Faced Wool Overcoat" } },
+        { "type": "look_item", "settings": { "pos_x": 52, "pos_y": 68, "label": "Relaxed Pleated Trouser" } },
+        { "type": "look_item", "settings": { "pos_x": 34, "pos_y": 56, "label": "Minimalist Calfskin Tote" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,3 +1,8 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-product-card.css', blocking: bt_above_fold -%}
+{%- if section.settings.bt_use_carousel -%}{%- render 'bt-stylesheet', asset: 'bt-slider.css', blocking: bt_above_fold -%}{%- endif -%}
+{%- if section.settings.bt_use_carousel -%}{%- render 'bt-stylesheet', asset: 'bt-product-carousel.css', blocking: bt_above_fold -%}{%- endif -%}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'section-related-products.css' | asset_url | stylesheet_tag }}
@@ -96,27 +101,18 @@
           </div>
         </bt-swiper>
       {%- else -%}
-        <ul
-          class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
-          role="list"
+        <div
+          class="bt-grid"
+          style="--bt-cols-desktop: {{ section.settings.columns_desktop }}; --bt-cols-mobile: {{ section.settings.columns_mobile }};"
         >
-          {% assign skip_card_product_styles = false %}
-          {% for recommendation in recommendations.products %}
-            <li class="grid__item">
-              {% render 'card-product',
-                card_product: recommendation,
-                media_aspect_ratio: section.settings.image_ratio,
-                image_shape: section.settings.image_shape,
-                show_secondary_image: section.settings.show_secondary_image,
-                show_vendor: section.settings.show_vendor,
-                show_rating: section.settings.show_rating,
-                skip_styles: skip_card_product_styles,
-                product_view_context: 'recommendation'
-              %}
-            </li>
-            {%- assign skip_card_product_styles = true -%}
-          {% endfor %}
-        </ul>
+          {%- for recommendation in recommendations.products -%}
+            {% render 'bt-product-card',
+              card_product: recommendation,
+              card_style: section.settings.bt_card_style,
+              show_type: true
+            %}
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     {% endif %}
   </product-recommendations>
@@ -193,7 +189,13 @@
         { "value": "standard", "label": "Standard" },
         { "value": "bordered", "label": "Bordered" },
         { "value": "shadow", "label": "Shadow" },
-        { "value": "minimal", "label": "Minimal" }
+        { "value": "minimal", "label": "Minimal" },
+        { "value": "overlay", "label": "Overlay on hover" },
+        { "value": "bag-label", "label": "Bag label & roast scale" },
+        { "value": "editorial-swatch", "label": "Editorial portrait with swatches" },
+        { "value": "hud-stat", "label": "HUD telemetry stat card" },
+        { "value": "spec-sheet", "label": "Technical spec-sheet card" },
+        { "value": "lookbook-hover", "label": "Lookbook hover swap & quick size" }
       ],
       "default": "default"
     },

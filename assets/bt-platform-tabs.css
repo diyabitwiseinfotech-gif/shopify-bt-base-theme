@@ -1,0 +1,41 @@
+/* Niche Section: BT Platform Tabs */
+.bt-platform-tabs__badge {
+    display: inline-block;
+    margin-inline-start: 0.4rem;
+    padding: 0.1rem 0.6rem;
+    font-size: 1.1rem;
+    border-radius: 999px;
+    background: var(--bt-accent-color, #111111);
+    color: var(--bt-accent-text-color, #ffffff);
+}
+
+.bt-platform-tabs__tab.is-active .bt-platform-tabs__badge {
+    background: var(--bt-accent-text-color, #ffffff);
+    color: var(--bt-accent-color, #111111);
+}
+
+.bt-platform-tabs--underline .bt-tabs__tab {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    padding: 0.8rem 0.4rem;
+    color: inherit;
+}
+
+.bt-platform-tabs--underline .bt-tabs__tab.is-active {
+    background: transparent;
+    color: var(--bt-accent-color, rgb(var(--color-foreground)));
+    border-bottom-color: var(--bt-accent-color, currentColor);
+}
+
+.bt-platform-tabs--underline .bt-tabs__tab.is-active .bt-platform-tabs__badge {
+    background: var(--bt-accent-color, #111111);
+    color: var(--bt-accent-text-color, #ffffff);
+}
+
+.bt-platform-tabs__footer {
+    margin-top: 2.4rem;
+    text-align: center;
+}
+

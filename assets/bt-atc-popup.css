@@ -1,0 +1,94 @@
+/* Added to Cart Popup */
+
+.bt-popup__close {
+    position: absolute;
+    top: 1.2rem;
+    inset-inline-end: 1.2rem;
+}
+
+.bt-popup__status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    padding-inline-end: 3rem;
+    color: var(--bt-new-badge-bg);
+}
+
+.bt-popup__status svg {
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-shrink: 0;
+}
+
+.bt-popup__heading {
+    margin: 0;
+    color: rgb(var(--color-foreground));
+    font-size: 1.7rem;
+}
+
+.bt-popup__product {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1.2rem;
+    margin-bottom: 1.8rem;
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+    border-radius: var(--bt-border-radius, 4px);
+}
+
+.bt-popup__img {
+    width: 6.8rem;
+    height: 8.2rem;
+    object-fit: cover;
+    border-radius: var(--bt-card-radius, 4px);
+    flex-shrink: 0;
+}
+
+.bt-popup__info {
+    min-width: 0;
+}
+
+.bt-popup__title {
+    display: block;
+    color: inherit;
+    font-weight: 600;
+    font-size: 1.4rem;
+    text-decoration: none;
+}
+
+.bt-popup__title:hover {
+    text-decoration: underline;
+}
+
+.bt-popup__variant {
+    margin: 0.2rem 0 0;
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
+
+.bt-popup__meta {
+    display: flex;
+    gap: 1rem;
+    margin: 0.5rem 0 0;
+    font-size: 1.3rem;
+}
+
+.bt-popup__drawer-link {
+    display: block;
+    width: 100%;
+    margin-top: 1.2rem;
+    padding: 0.4rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.3rem;
+    text-decoration: underline;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.bt-popup__drawer-link:hover {
+    opacity: 1;
+}
+

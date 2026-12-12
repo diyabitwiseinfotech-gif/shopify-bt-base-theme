@@ -1,3 +1,7 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- if section.settings.enable_countdown -%}{%- render 'bt-stylesheet', asset: 'bt-countdown.css', blocking: bt_above_fold -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-promo-banner.css', blocking: bt_above_fold -%}
 {%- if section.settings.enable_countdown -%}
   <script src="{{ 'bt-countdown.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
@@ -6,10 +10,14 @@
   assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0
 -%}
 
-<div class="bt-promo-wrap" id="bt-section-{{ section.id }}">
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
+<div class="bt-promo-wrap" id="bt-section-{{ section.id }}" {{ bt_reveal }}>
   <div class="{% unless section.settings.full_width %}bt-container{% endunless %}">
-    <div class="bt-promo bt-promo--align-{{ section.settings.text_alignment }}">
-      <div class="bt-promo__media">
+    <div class="bt-promo bt-promo--align-{{ section.settings.text_alignment }}{% unless section.settings.full_width %} bt-promo--contained{% endunless %}{% if section.settings.hover_zoom %} bt-promo--zoom{% endif %}">
+      <div
+        class="bt-promo__media"
+        {% render 'bt-parallax-attr', mode: section.settings.enable_parallax, depth: section.settings.parallax_depth %}
+      >
         {%- if section.settings.image != blank -%}
           {%- assign promo_alt = section.settings.image.alt | default: section.settings.heading | default: shop.name | escape -%}
           {{
@@ -50,7 +58,12 @@
           {%- endif -%}
 
           {%- if section.settings.heading != blank -%}
-            <h2 class="bt-promo__heading">{{ section.settings.heading | escape }}</h2>
+            {%- render 'bt-split-heading',
+              tag: 'h2',
+              class_name: 'bt-promo__heading',
+              text: section.settings.heading,
+              mode: section.settings.headline_animation
+            -%}
           {%- endif -%}
 
           {%- if section.settings.text != blank -%}
@@ -190,9 +203,18 @@
       "id": "text_alignment",
       "label": "Text alignment",
       "options": [
-        { "value": "left", "label": "Left" },
-        { "value": "center", "label": "Center" },
-        { "value": "right", "label": "Right" }
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
       ],
       "default": "center"
     },
@@ -246,6 +268,12 @@
       "default": 45
     },
     {
+      "type": "checkbox",
+      "id": "hover_zoom",
+      "label": "Zoom background image on hover",
+      "default": true
+    },
+    {
       "type": "header",
       "content": "Section spacing"
     },
@@ -271,6 +299,108 @@
       "label": "Bottom padding",
       "min": 0,
       "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "words",
+          "label": "Split by words"
+        },
+        {
+          "value": "letters",
+          "label": "Split by letters"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "enable_parallax",
+      "label": "Image parallax (desktop by default)",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "on",
+          "label": "On"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "range",
+      "id": "parallax_depth",
+      "label": "Parallax depth",
+      "min": 8,
+      "max": 48,
       "step": 4,
       "unit": "px",
       "default": 24

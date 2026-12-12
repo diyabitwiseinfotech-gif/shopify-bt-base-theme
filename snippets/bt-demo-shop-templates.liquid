@@ -1,0 +1,57 @@
+{% comment %}theme-check-disable OrphanedSnippet, UndefinedObject{% endcomment %}
+{%- comment -%}
+  Emits hidden <template> containers with each demo store's Shop submenu items for cross-page navigation.
+  Parameters: menu - Top-level header Shopify linklist.
+{%- endcomment -%}
+
+{%- if settings.bt_enable_demo_home_themes and menu != blank -%}
+  {%- assign shop_link_item = blank -%}
+  {%- for l in menu.links -%}
+    {%- assign l_tc = l.title | downcase | strip -%}
+    {%- if l.handle == 'shop' or l_tc == 'shop' -%}
+      {%- assign shop_link_item = l -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if shop_link_item != blank -%}
+    <div id="bt-demo-shop-templates" hidden>
+      {%- assign demo_keys = 'beauty,auto,games,fashion,coffee' | split: ',' -%}
+      {%- for dk in demo_keys -%}
+        {%- liquid
+          assign k_menu = 'bt_demo_' | append: dk | append: '_menu'
+          assign k_fb = 'bt_demo_' | append: dk | append: '_fallback_links'
+          assign dk_menu = settings[k_menu]
+          if dk_menu == blank or dk_menu.links.size == 0
+            assign auto_h = dk | append: '-menu'
+            assign dk_menu = linklists[auto_h]
+          endif
+          if dk_menu == blank or dk_menu.links.size == 0
+            assign dk_menu = blank
+            assign dk_fb = settings[k_fb]
+          else
+            assign dk_fb = blank
+          endif
+        -%}
+        <template data-bt-shop-mega="{{ dk }}">
+          {%- render 'bt-shop-submenu-items',
+            link: shop_link_item,
+            mode: 'mega',
+            shop_menu_override: dk_menu,
+            shop_niche_key: dk,
+            shop_fallback_links: dk_fb
+          -%}
+        </template>
+        <template data-bt-shop-drawer="{{ dk }}">
+          {%- render 'bt-shop-submenu-items',
+            link: shop_link_item,
+            mode: 'drawer',
+            shop_menu_override: dk_menu,
+            shop_niche_key: dk,
+            shop_fallback_links: dk_fb
+          -%}
+        </template>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

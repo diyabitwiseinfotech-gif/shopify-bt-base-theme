@@ -1,0 +1,175 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-product-routine.css', blocking: bt_above_fold -%}
+{%- render 'bt-stylesheet', asset: 'bt-routine-builder.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-product-builders.js' | asset_url }}" defer="defer"></script>
+
+{%- assign fallback_col = section.settings.collection | default: collections.all -%}
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'stagger' -%}{%- endcapture -%}
+<div class="bt-routine-sec" id="bt-section-{{ section.id }}" data-bt-routine-builder {{ bt_reveal }}>
+  <div class="bt-container">
+    <div class="bt-routine-sec__grid">
+      <div class="bt-routine-sec__intro">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="bt-routine-sec__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- render 'bt-section-heading',
+          title: section.settings.heading,
+          subtitle: section.settings.subheading,
+          alignment: 'left',
+          headline_animation: section.settings.headline_animation
+        -%}
+        <div class="bt-routine-sec__cta">
+          <button type="button" class="bt-btn bt-routine-builder__btn" data-bt-routine-add>
+            {{ section.settings.button_label | default: 'Add Selected 3-Step Routine' | escape }}
+          </button>
+        </div>
+      </div>
+
+      <div class="bt-routine-sec__steps" style="--bt-rt-cols-mobile: {{ section.settings.columns_mobile }};">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign step_idx = forloop.index0
+            assign prod = block.settings.product
+            if prod == blank and fallback_col != blank and fallback_col.products.size > step_idx
+              assign prod = fallback_col.products[step_idx]
+            endif
+            assign v = prod.selected_or_first_available_variant
+          -%}
+          <article class="bt-routine-step-card" {{ block.shopify_attributes }}>
+            <label class="bt-routine-step-card__head">
+              <span>{{ block.settings.step_label | default: 'Step' | escape }}</span>
+              <input
+                type="checkbox"
+                checked
+                data-bt-routine-check
+                value="{{ v.id | default: 0 }}"
+                {% unless prod != blank and prod.available %}disabled{% endunless %}
+                aria-label="Include {{ prod.title | default: block.settings.fallback_title | escape }} in routine"
+              >
+            </label>
+
+            <a href="{{ prod.url | default: routes.all_products_collection_url }}" class="bt-routine-step-card__media">
+              {%- if prod != blank and prod.featured_media != blank -%}
+                {{
+                  prod.featured_media
+                  | image_url: width: 600
+                  | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 750px) 22vw, 85vw', alt: prod.title
+                }}
+              {%- else -%}
+                {%- assign ph_idx = forloop.index | minus: 1 | modulo: 4 | plus: 1 -%}
+                {{ 'product-' | append: ph_idx | placeholder_svg_tag: 'bt-routine-step-card__placeholder' }}
+              {%- endif -%}
+            </a>
+
+            <h3 class="bt-routine-step-card__title">
+              <a href="{{ prod.url | default: routes.all_products_collection_url }}">
+                {{ prod.title | default: block.settings.fallback_title | escape }}
+              </a>
+            </h3>
+
+            {%- if prod != blank -%}
+              <p class="bt-routine-step-card__price">{{ prod.price | money }}</p>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% style %}
+  #bt-section-{{ section.id }} {
+    {%- if section.settings.use_custom_spacing -%}
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    {%- else -%}
+      padding-top: var(--bt-section-spacing-mobile);
+      padding-bottom: var(--bt-section-spacing-mobile);
+    {%- endif -%}
+  }
+  {%- unless section.settings.use_custom_spacing -%}
+    @media screen and (min-width: 750px) {
+      #bt-section-{{ section.id }} {
+        padding-top: var(--bt-section-spacing);
+        padding-bottom: var(--bt-section-spacing);
+      }
+    }
+  {%- endunless -%}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "BT 3-Step Routine Builder",
+  "tag": "section",
+  "class": "bt-routine-builder-section",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Daily Botanical Ritual" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build Your 3-Step Routine" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Select Cleanse, Treat, and Seal essentials—then add your custom set in one click." },
+    { "type": "collection", "id": "collection", "label": "Fallback collection (used if step products are empty)" },
+    { "type": "text", "id": "button_label", "label": "Bundle button label", "default": "Add Selected Routine Steps" },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns (mobile)",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "1"
+    },
+    { "type": "header", "content": "Motion" },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        { "value": "theme", "label": "Use motion preset" },
+        { "value": "none", "label": "None" },
+        { "value": "fade-up", "label": "Fade up" },
+        { "value": "stagger", "label": "Stagger items" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        { "value": "theme", "label": "Use motion preset" },
+        { "value": "none", "label": "None" },
+        { "value": "words", "label": "Split by words" },
+        { "value": "letters", "label": "Split by letters" }
+      ],
+      "default": "theme"
+    },
+    { "type": "header", "content": "Section spacing" },
+    { "type": "checkbox", "id": "use_custom_spacing", "label": "Override global section spacing", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Routine step",
+      "settings": [
+        { "type": "text", "id": "step_label", "label": "Step badge", "default": "Step 1 · Cleanse" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "fallback_title", "label": "Fallback title", "default": "Gentle Cloud Gel Cleanser" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT 3-Step Routine Builder",
+      "blocks": [
+        { "type": "step", "settings": { "step_label": "Step 1 · Cleanse", "fallback_title": "Cloud Gel Cleanser" } },
+        { "type": "step", "settings": { "step_label": "Step 2 · Treat", "fallback_title": "Vitamin C Radiance Serum" } },
+        { "type": "step", "settings": { "step_label": "Step 3 · Seal", "fallback_title": "Ceramide Barrier Cream" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

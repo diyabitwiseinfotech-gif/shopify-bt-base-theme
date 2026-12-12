@@ -1,0 +1,324 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-product-card.css', blocking: bt_above_fold -%}
+{%- render 'bt-stylesheet', asset: 'bt-roast-finder.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-roast-finder.js' | asset_url }}" defer="defer"></script>
+
+{%- assign first_block = section.blocks.first -%}
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'stagger' -%}{%- endcapture -%}
+<div
+  class="bt-roast-finder"
+  id="bt-section-{{ section.id }}"
+  data-bt-roast-finder
+  style="--bt-rf-cols-desktop: {{ section.settings.columns_desktop }}; --bt-rf-cols-tablet: {{ section.settings.columns_tablet }}; --bt-rf-cols-mobile: {{ section.settings.columns_mobile }};"
+  {{ bt_reveal }}
+>
+  <div class="bt-container">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.heading,
+        subtitle: section.settings.subheading,
+        alignment: section.settings.heading_alignment,
+        headline_animation: section.settings.headline_animation
+      -%}
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="bt-roast-finder__bar">
+        <div class="bt-roast-finder__tabs" role="tablist" aria-label="{{ section.settings.heading | default: 'Roast profiles' | escape }}">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign tab_col = block.settings.collection
+              assign tab_title = block.settings.title | default: tab_col.title | default: 'Roast Lot'
+              assign roast_val = block.settings.roast_level | default: 3 | plus: 0
+            -%}
+            <button
+              type="button"
+              role="tab"
+              id="BtRfTab-{{ section.id }}-{{ block.id }}"
+              aria-controls="BtRfPanel-{{ section.id }}-{{ block.id }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              class="bt-roast-finder__tab{% if forloop.first %} is-active{% endif %}"
+              data-bt-rf-tab
+              data-bt-rf-ratio-val="{{ block.settings.brew_ratio | escape }}"
+              data-bt-rf-note-val="{{ block.settings.brew_note | escape }}"
+              {{ block.shopify_attributes }}
+            >
+              <span>{{ tab_title | escape }}</span>
+              {%- if block.settings.show_roast_dots -%}
+                <span class="bt-roast-finder__tab-dots" aria-hidden="true">
+                  {%- for d in (1..5) -%}
+                    <span class="bt-roast-finder__tab-dot{% if d <= roast_val %} is-filled{% endif %}"></span>
+                  {%- endfor -%}
+                </span>
+              {%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+
+        <div
+          class="bt-roast-finder__note"
+          data-bt-rf-note
+          {% if first_block.settings.brew_ratio == blank and first_block.settings.brew_note == blank %}hidden{% endif %}
+        >
+          <span
+            class="bt-roast-finder__ratio"
+            data-bt-rf-ratio
+            {% if first_block.settings.brew_ratio == blank %}hidden{% endif %}
+          >{{ first_block.settings.brew_ratio | escape }}</span>
+          <span data-bt-rf-note-text>{{ first_block.settings.brew_note | escape }}</span>
+        </div>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign tab_col = block.settings.collection
+          if tab_col == blank or tab_col.products_count == 0
+            assign tab_col = collections.all
+          endif
+        -%}
+        <div
+          role="tabpanel"
+          id="BtRfPanel-{{ section.id }}-{{ block.id }}"
+          aria-labelledby="BtRfTab-{{ section.id }}-{{ block.id }}"
+          class="bt-roast-finder__panel{% if forloop.first %} is-active{% endif %}"
+          data-bt-rf-panel
+          {% unless forloop.first %}hidden{% endunless %}
+        >
+          <div class="bt-roast-finder__grid">
+            {%- if tab_col != blank and tab_col.products_count > 0 -%}
+              {%- for product in tab_col.products limit: section.settings.products_to_show -%}
+                {% render 'bt-product-card',
+                  card_product: product,
+                  card_style: section.settings.card_style,
+                  show_type: section.settings.show_type
+                %}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for i in (1..section.settings.products_to_show) -%}
+                {% render 'bt-product-card',
+                  card_product: nil,
+                  card_style: section.settings.card_style,
+                  show_type: section.settings.show_type,
+                  placeholder_index: i
+                %}
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.show_view_all -%}
+            <div class="bt-roast-finder__footer">
+              <a href="{{ tab_col.url | default: routes.all_products_collection_url }}" class="bt-btn bt-btn--small">
+                {{ section.settings.view_all_label | default: 'Browse full harvest' | escape }}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% style %}
+  #bt-section-{{ section.id }} {
+    {%- if section.settings.use_custom_spacing -%}
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    {%- else -%}
+      padding-top: var(--bt-section-spacing-mobile);
+      padding-bottom: var(--bt-section-spacing-mobile);
+    {%- endif -%}
+  }
+  {%- unless section.settings.use_custom_spacing -%}
+    @media screen and (min-width: 750px) {
+      #bt-section-{{ section.id }} {
+        padding-top: var(--bt-section-spacing);
+        padding-bottom: var(--bt-section-spacing);
+      }
+    }
+  {%- endunless -%}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "BT Roast & harvest finder",
+  "tag": "section",
+  "class": "bt-roast-finder-section",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Fresh From the Roaster"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Pick your roast intensity and brew method to explore current lots"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products per tab",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (desktop)",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns (tablet)",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns (mobile)",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card style",
+      "options": [
+        { "value": "default", "label": "Use theme setting" },
+        { "value": "bag-label", "label": "Bag label & roast scale" },
+        { "value": "bordered", "label": "Bordered" },
+        { "value": "minimal", "label": "Minimal" },
+        { "value": "shadow", "label": "Shadow" }
+      ],
+      "default": "bag-label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_type",
+      "label": "Show product type",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View all' link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "'View all' label",
+      "default": "Browse full harvest"
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        { "value": "theme", "label": "Use motion preset" },
+        { "value": "none", "label": "None" },
+        { "value": "fade-up", "label": "Fade up" },
+        { "value": "stagger", "label": "Stagger items" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        { "value": "theme", "label": "Use motion preset" },
+        { "value": "none", "label": "None" },
+        { "value": "words", "label": "Split by words" },
+        { "value": "letters", "label": "Split by letters" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_spacing",
+      "label": "Override global section spacing",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "roast_lot",
+      "name": "Harvest / Roast tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tab title", "default": "Single Origin" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "range", "id": "roast_level", "label": "Roast level dots", "min": 1, "max": 5, "step": 1, "default": 2 },
+        { "type": "checkbox", "id": "show_roast_dots", "label": "Show roast dots on tab", "default": true },
+        { "type": "text", "id": "brew_ratio", "label": "Brew ratio badge", "default": "1:16 Filter" },
+        { "type": "text", "id": "brew_note", "label": "Brew guide note", "default": "Roasted light-medium for pour-over clarity and clean stone-fruit sweetness." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Roast & harvest finder",
+      "blocks": [
+        { "type": "roast_lot", "settings": { "title": "Single Origin", "roast_level": 2, "brew_ratio": "1:16 Filter", "brew_note": "94°C water · Bright bergamot & jasmine clarity." } },
+        { "type": "roast_lot", "settings": { "title": "Espresso Blends", "roast_level": 4, "brew_ratio": "1:2 Espresso", "brew_note": "28s pull · Syrupy cocoa, caramel & hazelnut." } },
+        { "type": "roast_lot", "settings": { "title": "Brew Equipment", "roast_level": 3, "brew_ratio": "Hand Brew", "brew_note": "Precision ceramic drippers & stepped burr grinders." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -474,6 +474,13 @@
           details.appendChild(variantP);
         }
 
+        if (item.properties && item.properties.Delivery) {
+          const propSpan = document.createElement('span');
+          propSpan.className = 'bt-cart-roast-prop';
+          propSpan.textContent = item.properties.Delivery;
+          details.appendChild(propSpan);
+        }
+
         const priceP = document.createElement('p');
         priceP.className = 'bt-cart-item__price';
         priceP.textContent = formatMoney(item.final_line_price, this.moneyFormat);
@@ -594,5 +601,68 @@
         submitBtn.textContent = originalText;
       }
     }
+  });
+  // Sample picker persistence (max 2 samples)
+  document.addEventListener('change', async (e) => {
+    const chk = e.target.closest('[data-bt-sample-check]');
+    if (!chk) return;
+    const wrap = chk.closest('[data-bt-cart-samples]');
+    const checked = [...(wrap?.querySelectorAll('[data-bt-sample-check]:checked') || [])];
+    if (checked.length > 2) {
+      chk.checked = false;
+      return;
+    }
+    try {
+      await fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ attributes: { Samples: checked.map((c) => c.value).join(', ') } }),
+      });
+    } catch {}
+  });
+
+  // Roastery sample / filter pack cart attribute toggle
+  document.addEventListener('change', async (e) => {
+    const chk = e.target.closest('[data-bt-roast-sample-toggle]');
+    if (!chk) return;
+    try {
+      await fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          attributes: { 'Roastery Sample': chk.checked ? chk.value : '' },
+        }),
+      });
+    } catch {}
+  });
+
+  // Gift wrap note toggle (Beauty sample-picker drawer)
+  document.addEventListener('change', async (e) => {
+    const chk = e.target.closest('[data-bt-gift-toggle]');
+    if (!chk) return;
+    try {
+      await fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          attributes: { 'Gift Wrapping': chk.checked ? chk.value : '' },
+        }),
+      });
+    } catch {}
+  });
+
+  // Bonus loot / cable pack toggle (Games loadout drawer)
+  document.addEventListener('change', async (e) => {
+    const chk = e.target.closest('[data-bt-loadout-loot-toggle]');
+    if (!chk) return;
+    try {
+      await fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          attributes: { 'Bonus Loot': chk.checked ? chk.value : '' },
+        }),
+      });
+    } catch {}
   });
 })();

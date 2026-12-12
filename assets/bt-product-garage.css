@@ -1,0 +1,40 @@
+/* Product Page Layout: Automobiles Technical Garage Datasheet */
+.bt-fitment-badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  margin-block: 1.4rem;
+  border-radius: var(--bt-border-radius, 4px);
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  font-size: 1.3rem;
+}
+
+.bt-fitment-badge[data-state='match'] {
+  border-color: #16a34a;
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.bt-fitment-badge__dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--bt-accent-color, #2563EB);
+}
+
+.bt-fitment-badge[data-state='match'] .bt-fitment-badge__dot {
+  background: #16a34a;
+}
+
+.bt-fitment-badge__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.bt-fitment-badge__sub {
+  font-size: 1.15rem;
+  opacity: 0.78;
+}

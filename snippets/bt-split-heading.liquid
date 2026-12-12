@@ -1,0 +1,39 @@
+{%- comment -%}
+  Renders a heading with accessible split-text animation hooks when enabled.
+  Full text stays in a visually hidden span; animated spans live inside aria-hidden="true".
+
+  Parameters:
+    tag - HTML tag name ('h1' | 'h2', defaults to 'h2')
+    class_name - CSS classes for heading element
+    text - Plain heading text
+    mode - 'theme' | 'none' | 'words' | 'letters'
+{%- endcomment -%}
+{%- liquid
+  assign h_tag = tag | default: 'h2'
+  assign motion_lvl = settings.bt_motion_level | default: 'off'
+  assign split_mode = 'none'
+
+  if motion_lvl != 'off'
+    assign req_mode = mode | default: 'theme'
+    if req_mode == 'theme'
+      assign global_hl = settings.bt_motion_headline | default: 'auto'
+      if global_hl == 'auto'
+        if motion_lvl == 'expressive'
+          assign split_mode = 'words'
+        endif
+      elsif global_hl != 'none'
+        assign split_mode = global_hl
+      endif
+    elsif req_mode != 'none'
+      assign split_mode = req_mode
+    endif
+  endif
+-%}
+{%- if split_mode != 'none' -%}
+  <{{ h_tag }} class="{{ class_name }}" data-bt-split-text="{{ split_mode }}">
+    <span class="visually-hidden">{{ text | escape }}</span>
+    <span class="bt-split-visual" aria-hidden="true">{{ text | escape }}</span>
+  </{{ h_tag }}>
+{%- else -%}
+  <{{ h_tag }} class="{{ class_name }}">{{ text | escape }}</{{ h_tag }}>
+{%- endif -%}

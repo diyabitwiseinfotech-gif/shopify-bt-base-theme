@@ -1,0 +1,76 @@
+/* Niche Section: BT Vehicle Finder */
+.bt-vehicle-finder__box {
+    display: block;
+    padding: 2.8rem;
+    border-radius: var(--bt-border-radius, 4px);
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+    background: rgb(var(--color-background));
+    box-shadow: var(--bt-card-shadow, none);
+}
+
+.bt-surface--accent .bt-vehicle-finder__box {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.bt-vehicle-finder__box--card {
+    max-width: 72rem;
+    margin-inline: auto;
+}
+
+.bt-vehicle-finder__header {
+    margin-bottom: 2rem;
+}
+
+.bt-vehicle-finder__form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    align-items: end;
+}
+
+@media screen and (min-width: 750px) {
+    .bt-vehicle-finder__box--horizontal .bt-vehicle-finder__form {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    }
+
+    .bt-vehicle-finder__box--card .bt-vehicle-finder__form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bt-vehicle-finder__box--card .bt-vehicle-finder__actions {
+        grid-column: span 2;
+    }
+}
+
+.bt-vehicle-finder__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.bt-vehicle-finder__select {
+    width: 100%;
+    min-height: 4.4rem;
+    padding: 0 1.2rem;
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.25));
+    border-radius: var(--bt-border-radius, 4px);
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    font-family: inherit;
+    font-size: 1.45rem;
+    box-shadow: var(--bt-shadow-ui-input, none);
+}
+
+.bt-vehicle-finder__submit {
+    width: 100%;
+    min-height: 4.4rem;
+}
+
+.bt-vehicle-finder__status {
+    margin: 1rem 0 0;
+    font-size: 1.35rem;
+    opacity: 0.85;
+}
+

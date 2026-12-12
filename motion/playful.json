@@ -1,0 +1,19 @@
+{
+  "name": "Playful",
+  "slug": "playful",
+  "description": "Entrance reveals plus tactile micro-interactions (desktop magnetic buttons, desktop 3D card tilt, and fly-to-cart animation). Pairs naturally with bt-marquee and bt-sticker-layer sections.",
+  "settings": {
+    "bt_motion_level": "playful",
+    "bt_motion_speed": "fast",
+    "bt_motion_easing": "spring",
+    "bt_motion_headline": "auto",
+    "bt_motion_parallax": "auto",
+    "bt_motion_parallax_mobile": false,
+    "bt_motion_magnetic": "auto",
+    "bt_motion_card_tilt": "auto",
+    "bt_motion_fly_to_cart": "auto",
+    "bt_motion_page_transitions": "auto",
+    "bt_motion_vt_style": "fade",
+    "bt_entry_mode": "off"
+  }
+}

@@ -1,0 +1,25 @@
+{%- comment -%}
+  Inline vehicle selector bar rendered inside header when bt_header_layout == 'vehicle-bar-header'.
+{%- endcomment -%}
+{%- assign raw_vehicles = vehicle_options | default: '2020-2024 Toyota Camry|toyota-camry
+2020-2024 Toyota RAV4|toyota-rav4
+2021-2024 Ford F-150|ford-f150
+2022-2024 Honda Civic|honda-civic' -%}
+{%- assign lines = raw_vehicles | newline_to_br | split: '<br />' -%}
+
+<div class="bt-header-vehicle" data-bt-header-vehicle>
+  <label class="bt-header-vehicle__label" for="BtHeaderVehicleSelect">Garage</label>
+  <select id="BtHeaderVehicleSelect" class="bt-header-vehicle__select" data-bt-vehicle-select aria-label="Select your vehicle">
+    <option value="">Select Year / Make / Model</option>
+    {%- for line in lines -%}
+      {%- assign clean_line = line | strip -%}
+      {%- if clean_line != blank -%}
+        {%- assign parts = clean_line | split: '|' -%}
+        {%- assign v_label = parts[0] | strip -%}
+        {%- assign v_handle = parts[1] | default: parts[0] | strip | handleize -%}
+        <option value="{{ v_handle | escape }}">{{ v_label | escape }}</option>
+      {%- endif -%}
+    {%- endfor -%}
+  </select>
+  <button type="button" class="bt-btn bt-btn--small bt-header-vehicle__go" data-bt-vehicle-go>Shop Parts</button>
+</div>

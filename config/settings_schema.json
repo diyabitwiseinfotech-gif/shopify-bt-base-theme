@@ -1499,6 +1499,12 @@
         "default": "#e5e5e5"
       },
       {
+        "type": "color",
+        "id": "bt_shadow_color",
+        "label": "Shadow color",
+        "default": "#111111"
+      },
+      {
         "type": "header",
         "content": "Badges"
       },
@@ -1564,6 +1570,16 @@
       },
       {
         "type": "range",
+        "id": "bt_border_width",
+        "label": "Border width",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "unit": "px",
+        "default": 1
+      },
+      {
+        "type": "range",
         "id": "bt_border_radius",
         "label": "Global border radius",
         "min": 0,
@@ -1574,13 +1590,65 @@
       },
       {
         "type": "select",
+        "id": "bt_shadow_style",
+        "label": "Shadow style",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "soft",
+            "label": "Soft"
+          },
+          {
+            "value": "hard",
+            "label": "Hard offset"
+          }
+        ],
+        "default": "soft"
+      },
+      {
+        "type": "select",
+        "id": "bt_shadow_offset_size",
+        "label": "Shadow offset size",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          }
+        ],
+        "default": "medium"
+      },
+      {
+        "type": "select",
         "id": "bt_card_shadow",
         "label": "Card shadow",
         "options": [
-          { "value": "none", "label": "None" },
-          { "value": "sm", "label": "Subtle" },
-          { "value": "md", "label": "Medium" },
-          { "value": "lg", "label": "Strong" }
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "sm",
+            "label": "Subtle"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Strong"
+          }
         ],
         "default": "none"
       },
@@ -1595,10 +1663,46 @@
         "id": "bt_card_style",
         "label": "Product card style",
         "options": [
-          { "value": "standard", "label": "Standard" },
-          { "value": "bordered", "label": "Bordered" },
-          { "value": "shadow", "label": "Shadow" },
-          { "value": "minimal", "label": "Minimal" }
+          {
+            "value": "standard",
+            "label": "Standard"
+          },
+          {
+            "value": "bordered",
+            "label": "Bordered"
+          },
+          {
+            "value": "shadow",
+            "label": "Shadow"
+          },
+          {
+            "value": "minimal",
+            "label": "Minimal"
+          },
+          {
+            "value": "overlay",
+            "label": "Overlay on hover"
+          },
+          {
+            "value": "bag-label",
+            "label": "Bag label & roast scale"
+          },
+          {
+            "value": "editorial-swatch",
+            "label": "Editorial portrait with swatches"
+          },
+          {
+            "value": "hud-stat",
+            "label": "HUD telemetry stat card"
+          },
+          {
+            "value": "spec-sheet",
+            "label": "Technical spec-sheet card"
+          },
+          {
+            "value": "lookbook-hover",
+            "label": "Lookbook hover swap & quick size"
+          }
         ],
         "default": "standard"
       },
@@ -1613,6 +1717,26 @@
         "default": 4
       },
       {
+        "type": "select",
+        "id": "bt_card_hover_style",
+        "label": "Card hover style",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "lift",
+            "label": "Lift"
+          },
+          {
+            "value": "lift-shadow",
+            "label": "Lift + grow shadow"
+          }
+        ],
+        "default": "none"
+      },
+      {
         "type": "header",
         "content": "Buttons"
       },
@@ -1621,9 +1745,18 @@
         "id": "bt_button_style",
         "label": "Button style",
         "options": [
-          { "value": "filled", "label": "Filled" },
-          { "value": "outline", "label": "Outline" },
-          { "value": "underline", "label": "Underline" }
+          {
+            "value": "filled",
+            "label": "Filled"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          },
+          {
+            "value": "underline",
+            "label": "Underline"
+          }
         ],
         "default": "filled"
       },
@@ -1638,6 +1771,42 @@
         "default": 0
       },
       {
+        "type": "select",
+        "id": "bt_button_hover_style",
+        "label": "Button hover style",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "lift",
+            "label": "Lift"
+          },
+          {
+            "value": "lift-shadow",
+            "label": "Lift + grow shadow"
+          }
+        ],
+        "default": "none"
+      },
+      {
+        "type": "select",
+        "id": "bt_button_press_style",
+        "label": "Button press style",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "press",
+            "label": "Press down"
+          }
+        ],
+        "default": "none"
+      },
+      {
         "type": "header",
         "content": "Header"
       },
@@ -1646,11 +1815,69 @@
         "id": "bt_header_layout",
         "label": "Header layout",
         "options": [
-          { "value": "logo-left-menu-center", "label": "Logo left, centered menu" },
-          { "value": "logo-left", "label": "Logo left" },
-          { "value": "logo-centered", "label": "Logo centered" }
+          {
+            "value": "logo-left-menu-center",
+            "label": "Logo left, centered menu"
+          },
+          {
+            "value": "logo-left",
+            "label": "Logo left"
+          },
+          {
+            "value": "logo-centered",
+            "label": "Logo centered"
+          },
+          {
+            "value": "stacked-editorial",
+            "label": "Stacked editorial (centered logo over nav bar)"
+          },
+          {
+            "value": "hud-pill-center",
+            "label": "HUD pill command bar"
+          },
+          {
+            "value": "vehicle-bar-header",
+            "label": "Vehicle garage bar header"
+          },
+          {
+            "value": "minimal-editorial-bar",
+            "label": "Minimal editorial monochrome bar"
+          }
         ],
         "default": "logo-left-menu-center"
+      },
+      {
+        "type": "select",
+        "id": "bt_header_menu_source",
+        "label": "Header menu mode",
+        "options": [
+          {
+            "value": "contextual_shop",
+            "label": "Keep Main menu + filter Shop dropdown per page/kit"
+          },
+          {
+            "value": "section_menu",
+            "label": "Use Header Shopify menu without filtering"
+          },
+          {
+            "value": "kit_auto",
+            "label": "Replace entire top menu per kit or demo page"
+          }
+        ],
+        "default": "contextual_shop",
+        "info": "Contextual mode keeps your Main menu (Home 1-5, Shop, Catalog, Contact) and shows only the active store's menu inside Shop."
+      },
+      {
+        "type": "text",
+        "id": "bt_kit_menu_handle",
+        "label": "Active kit menu handle",
+        "info": "Used automatically if a matching Shopify menu exists (e.g. coffee-menu, beauty-menu)."
+      },
+      {
+        "type": "textarea",
+        "id": "bt_kit_fallback_links",
+        "label": "Kit fallback header links",
+        "info": "One item per line: Label|/url or Parent|/url :: Child|/url; Child|/url."
       },
       {
         "type": "header",
@@ -1661,9 +1888,18 @@
         "id": "bt_footer_layout",
         "label": "Footer layout",
         "options": [
-          { "value": "4-columns", "label": "4-column classic" },
-          { "value": "3-columns", "label": "3-column compact" },
-          { "value": "centered", "label": "Centered stacked" }
+          {
+            "value": "4-columns",
+            "label": "4-column classic"
+          },
+          {
+            "value": "3-columns",
+            "label": "3-column compact"
+          },
+          {
+            "value": "centered",
+            "label": "Centered stacked"
+          }
         ],
         "default": "4-columns"
       },
@@ -1672,10 +1908,22 @@
         "id": "bt_footer_tone",
         "label": "Footer tone",
         "options": [
-          { "value": "light", "label": "Light surface" },
-          { "value": "dark", "label": "Dark surface" },
-          { "value": "accent", "label": "Accent surface" },
-          { "value": "theme", "label": "Use section color scheme" }
+          {
+            "value": "light",
+            "label": "Light surface"
+          },
+          {
+            "value": "dark",
+            "label": "Dark surface"
+          },
+          {
+            "value": "accent",
+            "label": "Accent surface"
+          },
+          {
+            "value": "theme",
+            "label": "Use section color scheme"
+          }
         ],
         "default": "light"
       },
@@ -1710,10 +1958,22 @@
         "id": "bt_heading_weight",
         "label": "Heading font weight",
         "options": [
-          { "value": "400", "label": "Regular (400)" },
-          { "value": "500", "label": "Medium (500)" },
-          { "value": "600", "label": "Semi-bold (600)" },
-          { "value": "700", "label": "Bold (700)" }
+          {
+            "value": "400",
+            "label": "Regular (400)"
+          },
+          {
+            "value": "500",
+            "label": "Medium (500)"
+          },
+          {
+            "value": "600",
+            "label": "Semi-bold (600)"
+          },
+          {
+            "value": "700",
+            "label": "Bold (700)"
+          }
         ],
         "default": "600"
       },
@@ -1726,6 +1986,26 @@
         "step": 1,
         "unit": "px",
         "default": 0
+      },
+      {
+        "type": "select",
+        "id": "bt_heading_style",
+        "label": "Section heading style",
+        "options": [
+          {
+            "value": "plain",
+            "label": "Plain"
+          },
+          {
+            "value": "underline-accent",
+            "label": "Accent underline"
+          },
+          {
+            "value": "centered-subtitle",
+            "label": "Centered with subtitle"
+          }
+        ],
+        "default": "plain"
       },
       {
         "type": "header",
@@ -1742,6 +2022,50 @@
         "id": "bt_enable_atc_popup",
         "label": "Show 'Added to cart' popup",
         "default": true
+      },
+      {
+        "type": "select",
+        "id": "bt_cart_style",
+        "label": "Cart structure & style",
+        "options": [
+          { "value": "standard", "label": "Standard cart" },
+          { "value": "sub-roast-drawer", "label": "Roastery subscription drawer" },
+          { "value": "sample-picker-drawer", "label": "Botanical sample-picker drawer" },
+          { "value": "loadout-xp-drawer", "label": "Cyber loadout XP drawer" },
+          { "value": "parts-po-table", "label": "Technical parts requisition page" },
+          { "value": "minimal-editorial-page", "label": "Minimal editorial toast & bag page" }
+        ],
+        "default": "standard"
+      },
+      {
+        "type": "product",
+        "id": "bt_roast_drawer_cross_sell_product",
+        "label": "Roastery drawer cross-sell product (optional)",
+        "info": "Used by the Roastery subscription cart drawer (e.g. paper filters or sample tin)."
+      },
+      {
+        "type": "product",
+        "id": "bt_loadout_drawer_cross_sell_product",
+        "label": "Loadout drawer add-on product (optional)",
+        "info": "Used by the Cyber loadout cart drawer (e.g. USB-C cable or mouse pad)."
+      },
+      {
+        "type": "checkbox",
+        "id": "bt_cart_upsell_enable",
+        "label": "Show 1-click upsells in mini cart drawer",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "bt_cart_upsell_heading",
+        "label": "Cart upsell heading",
+        "default": "Complete Your Order"
+      },
+      {
+        "type": "collection",
+        "id": "bt_cart_upsell_collection",
+        "label": "Cart upsell collection (optional)",
+        "info": "Defaults to All Products if left blank."
       },
       {
         "type": "checkbox",
@@ -1826,6 +2150,1490 @@
         "id": "bt_newsletter_popup_dismiss_label",
         "label": "'Don't show again' label",
         "default": "Don't show this again"
+      }
+    ]
+  },
+  {
+    "name": "Demo Home Switcher",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "bt_enable_demo_home_themes",
+        "label": "Enable per-page styling on home-* templates",
+        "info": "Allows page.home-beauty, page.home-auto, page.home-games, page.home-fashion, and page.home-coffee to switch colors, radius, button style, header layout, and footer style per page. Turn off on single-brand production stores.",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Home 1 — Beauty (page.home-beauty)"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_beauty_heading_font",
+        "label": "Heading font",
+        "default": "lora_n6"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_beauty_body_font",
+        "label": "Body font",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_beauty_bg",
+        "label": "Background",
+        "default": "#FFFDFB"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_beauty_secondary",
+        "label": "Secondary surface",
+        "default": "#F6ECE8"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_beauty_text",
+        "label": "Text",
+        "default": "#2D2322"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_beauty_accent",
+        "label": "Accent",
+        "default": "#9B5B53"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_beauty_accent_text",
+        "label": "Accent text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_beauty_border",
+        "label": "Border",
+        "default": "#EADAD4"
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_beauty_card_radius",
+        "label": "Card radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_beauty_button_radius",
+        "label": "Button radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 28
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_beauty_card_shadow",
+        "label": "Card shadow",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "sm",
+            "label": "Subtle"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "sm"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_beauty_card_style",
+        "label": "Card style",
+        "options": [
+          {
+            "value": "minimal",
+            "label": "Minimal"
+          },
+          {
+            "value": "standard",
+            "label": "Standard"
+          },
+          {
+            "value": "bordered",
+            "label": "Bordered"
+          },
+          {
+            "value": "shadow",
+            "label": "Shadow"
+          },
+          {
+            "value": "overlay",
+            "label": "Overlay"
+          }
+        ],
+        "default": "shadow"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_beauty_button_style",
+        "label": "Button style",
+        "options": [
+          {
+            "value": "filled",
+            "label": "Filled"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          },
+          {
+            "value": "underline",
+            "label": "Underline"
+          }
+        ],
+        "default": "filled"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_beauty_heading_style",
+        "label": "Section heading style",
+        "options": [
+          {
+            "value": "plain",
+            "label": "Plain"
+          },
+          {
+            "value": "underline-accent",
+            "label": "Accent underline"
+          },
+          {
+            "value": "centered-subtitle",
+            "label": "Centered with subtitle"
+          }
+        ],
+        "default": "centered-subtitle"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_beauty_header_layout",
+        "label": "Header layout",
+        "options": [
+          {
+            "value": "logo-left-menu-center",
+            "label": "Logo left, centered menu"
+          },
+          {
+            "value": "logo-left",
+            "label": "Logo left"
+          },
+          {
+            "value": "logo-centered",
+            "label": "Logo centered"
+          },
+          {
+            "value": "stacked-editorial",
+            "label": "Stacked editorial (centered logo over nav bar)"
+          },
+          {
+            "value": "hud-pill-center",
+            "label": "HUD pill command bar"
+          },
+          {
+            "value": "vehicle-bar-header",
+            "label": "Vehicle garage bar header"
+          },
+          {
+            "value": "minimal-editorial-bar",
+            "label": "Minimal editorial monochrome bar"
+          }
+        ],
+        "default": "logo-centered"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_beauty_footer_layout",
+        "label": "Footer layout",
+        "options": [
+          {
+            "value": "4-columns",
+            "label": "4-column"
+          },
+          {
+            "value": "3-columns",
+            "label": "3-column"
+          },
+          {
+            "value": "centered",
+            "label": "Centered"
+          }
+        ],
+        "default": "centered"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_beauty_footer_tone",
+        "label": "Footer tone",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "accent",
+            "label": "Accent"
+          }
+        ],
+        "default": "light"
+      },
+      {
+        "type": "link_list",
+        "id": "bt_demo_beauty_menu",
+        "label": "Header menu override"
+      },
+      {
+        "type": "textarea",
+        "id": "bt_demo_beauty_fallback_links",
+        "label": "Fallback header links",
+        "default": "Shop Skincare|/collections/all :: Cleansers|/collections/cleansers; Serums|/collections/serums; Moisturizers|/collections/moisturizers; Masks|/collections/masks\nRoutines|/pages/about\nIngredients|/blogs/news\nFAQ|/pages/faq"
+      },
+      {
+        "type": "header",
+        "content": "Home 2 — Automobiles (page.home-auto)"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_auto_heading_font",
+        "label": "Heading font",
+        "default": "montserrat_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_auto_body_font",
+        "label": "Body font",
+        "default": "rubik_n4"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_auto_bg",
+        "label": "Background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_auto_secondary",
+        "label": "Secondary surface",
+        "default": "#F1F5F9"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_auto_text",
+        "label": "Text",
+        "default": "#0F172A"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_auto_accent",
+        "label": "Accent",
+        "default": "#2563EB"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_auto_accent_text",
+        "label": "Accent text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_auto_border",
+        "label": "Border",
+        "default": "#CBD5E1"
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_auto_card_radius",
+        "label": "Card radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 6
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_auto_button_radius",
+        "label": "Button radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_auto_card_shadow",
+        "label": "Card shadow",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "sm",
+            "label": "Subtle"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "sm"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_auto_card_style",
+        "label": "Card style",
+        "options": [
+          {
+            "value": "minimal",
+            "label": "Minimal"
+          },
+          {
+            "value": "standard",
+            "label": "Standard"
+          },
+          {
+            "value": "bordered",
+            "label": "Bordered"
+          },
+          {
+            "value": "shadow",
+            "label": "Shadow"
+          },
+          {
+            "value": "overlay",
+            "label": "Overlay"
+          }
+        ],
+        "default": "bordered"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_auto_button_style",
+        "label": "Button style",
+        "options": [
+          {
+            "value": "filled",
+            "label": "Filled"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          },
+          {
+            "value": "underline",
+            "label": "Underline"
+          }
+        ],
+        "default": "filled"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_auto_heading_style",
+        "label": "Section heading style",
+        "options": [
+          {
+            "value": "plain",
+            "label": "Plain"
+          },
+          {
+            "value": "underline-accent",
+            "label": "Accent underline"
+          },
+          {
+            "value": "centered-subtitle",
+            "label": "Centered with subtitle"
+          }
+        ],
+        "default": "underline-accent"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_auto_header_layout",
+        "label": "Header layout",
+        "options": [
+          {
+            "value": "logo-left-menu-center",
+            "label": "Logo left, centered menu"
+          },
+          {
+            "value": "logo-left",
+            "label": "Logo left"
+          },
+          {
+            "value": "logo-centered",
+            "label": "Logo centered"
+          },
+          {
+            "value": "stacked-editorial",
+            "label": "Stacked editorial (centered logo over nav bar)"
+          },
+          {
+            "value": "hud-pill-center",
+            "label": "HUD pill command bar"
+          },
+          {
+            "value": "vehicle-bar-header",
+            "label": "Vehicle garage bar header"
+          },
+          {
+            "value": "minimal-editorial-bar",
+            "label": "Minimal editorial monochrome bar"
+          }
+        ],
+        "default": "logo-left"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_auto_footer_layout",
+        "label": "Footer layout",
+        "options": [
+          {
+            "value": "4-columns",
+            "label": "4-column"
+          },
+          {
+            "value": "3-columns",
+            "label": "3-column"
+          },
+          {
+            "value": "centered",
+            "label": "Centered"
+          }
+        ],
+        "default": "4-columns"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_auto_footer_tone",
+        "label": "Footer tone",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "accent",
+            "label": "Accent"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "type": "link_list",
+        "id": "bt_demo_auto_menu",
+        "label": "Header menu override"
+      },
+      {
+        "type": "textarea",
+        "id": "bt_demo_auto_fallback_links",
+        "label": "Fallback header links",
+        "default": "Shop Parts|/collections/all :: Brakes & Rotors|/collections/brakes-rotors; LED Lighting|/collections/led-lighting; Intake & Exhaust|/collections/intake-exhaust; Tools|/collections/tools\nFlash Deals|/collections/hot-deals\nFitment FAQ|/pages/faq\nWorkshop Guides|/blogs/news"
+      },
+      {
+        "type": "header",
+        "content": "Home 3 — Games (page.home-games)"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_games_heading_font",
+        "label": "Heading font",
+        "default": "montserrat_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_games_body_font",
+        "label": "Body font",
+        "default": "rubik_n4"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_games_bg",
+        "label": "Background",
+        "default": "#0B0F19"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_games_secondary",
+        "label": "Secondary surface",
+        "default": "#131B2E"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_games_text",
+        "label": "Text",
+        "default": "#F8FAFC"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_games_accent",
+        "label": "Accent",
+        "default": "#06B6D4"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_games_accent_text",
+        "label": "Accent text",
+        "default": "#0B0F19"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_games_border",
+        "label": "Border",
+        "default": "#26324B"
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_games_card_radius",
+        "label": "Card radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 6
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_games_button_radius",
+        "label": "Button radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_games_card_shadow",
+        "label": "Card shadow",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "sm",
+            "label": "Subtle"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "lg"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_games_card_style",
+        "label": "Card style",
+        "options": [
+          {
+            "value": "minimal",
+            "label": "Minimal"
+          },
+          {
+            "value": "standard",
+            "label": "Standard"
+          },
+          {
+            "value": "bordered",
+            "label": "Bordered"
+          },
+          {
+            "value": "shadow",
+            "label": "Shadow"
+          },
+          {
+            "value": "overlay",
+            "label": "Overlay"
+          }
+        ],
+        "default": "overlay"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_games_button_style",
+        "label": "Button style",
+        "options": [
+          {
+            "value": "filled",
+            "label": "Filled"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          },
+          {
+            "value": "underline",
+            "label": "Underline"
+          }
+        ],
+        "default": "outline"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_games_heading_style",
+        "label": "Section heading style",
+        "options": [
+          {
+            "value": "plain",
+            "label": "Plain"
+          },
+          {
+            "value": "underline-accent",
+            "label": "Accent underline"
+          },
+          {
+            "value": "centered-subtitle",
+            "label": "Centered with subtitle"
+          }
+        ],
+        "default": "underline-accent"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_games_header_layout",
+        "label": "Header layout",
+        "options": [
+          {
+            "value": "logo-left-menu-center",
+            "label": "Logo left, centered menu"
+          },
+          {
+            "value": "logo-left",
+            "label": "Logo left"
+          },
+          {
+            "value": "logo-centered",
+            "label": "Logo centered"
+          },
+          {
+            "value": "stacked-editorial",
+            "label": "Stacked editorial (centered logo over nav bar)"
+          },
+          {
+            "value": "hud-pill-center",
+            "label": "HUD pill command bar"
+          },
+          {
+            "value": "vehicle-bar-header",
+            "label": "Vehicle garage bar header"
+          },
+          {
+            "value": "minimal-editorial-bar",
+            "label": "Minimal editorial monochrome bar"
+          }
+        ],
+        "default": "logo-left-menu-center"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_games_footer_layout",
+        "label": "Footer layout",
+        "options": [
+          {
+            "value": "4-columns",
+            "label": "4-column"
+          },
+          {
+            "value": "3-columns",
+            "label": "3-column"
+          },
+          {
+            "value": "centered",
+            "label": "Centered"
+          }
+        ],
+        "default": "3-columns"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_games_footer_tone",
+        "label": "Footer tone",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "accent",
+            "label": "Accent"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "type": "link_list",
+        "id": "bt_demo_games_menu",
+        "label": "Header menu override"
+      },
+      {
+        "type": "textarea",
+        "id": "bt_demo_games_fallback_links",
+        "label": "Fallback header links",
+        "default": "Platforms|/collections/all :: PC|/collections/pc; PlayStation|/collections/playstation; Xbox|/collections/xbox; Nintendo|/collections/nintendo\nTop Sellers|/collections/best-sellers\nPre-Orders|/collections/pre-orders\nGear & Audio|/collections/all\nNews|/blogs/news"
+      },
+      {
+        "type": "header",
+        "content": "Home 4 — Fashion (page.home-fashion)"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_fashion_heading_font",
+        "label": "Heading font",
+        "default": "work_sans_n6"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_fashion_body_font",
+        "label": "Body font",
+        "default": "work_sans_n4"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_fashion_bg",
+        "label": "Background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_fashion_secondary",
+        "label": "Secondary surface",
+        "default": "#F5F5F5"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_fashion_text",
+        "label": "Text",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_fashion_accent",
+        "label": "Accent",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_fashion_accent_text",
+        "label": "Accent text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_fashion_border",
+        "label": "Border",
+        "default": "#E5E5E5"
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_fashion_card_radius",
+        "label": "Card radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_fashion_button_radius",
+        "label": "Button radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_fashion_card_shadow",
+        "label": "Card shadow",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "sm",
+            "label": "Subtle"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "none"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_fashion_card_style",
+        "label": "Card style",
+        "options": [
+          {
+            "value": "minimal",
+            "label": "Minimal"
+          },
+          {
+            "value": "standard",
+            "label": "Standard"
+          },
+          {
+            "value": "bordered",
+            "label": "Bordered"
+          },
+          {
+            "value": "shadow",
+            "label": "Shadow"
+          },
+          {
+            "value": "overlay",
+            "label": "Overlay"
+          }
+        ],
+        "default": "minimal"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_fashion_button_style",
+        "label": "Button style",
+        "options": [
+          {
+            "value": "filled",
+            "label": "Filled"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          },
+          {
+            "value": "underline",
+            "label": "Underline"
+          }
+        ],
+        "default": "filled"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_fashion_heading_style",
+        "label": "Section heading style",
+        "options": [
+          {
+            "value": "plain",
+            "label": "Plain"
+          },
+          {
+            "value": "underline-accent",
+            "label": "Accent underline"
+          },
+          {
+            "value": "centered-subtitle",
+            "label": "Centered with subtitle"
+          }
+        ],
+        "default": "plain"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_fashion_header_layout",
+        "label": "Header layout",
+        "options": [
+          {
+            "value": "logo-left-menu-center",
+            "label": "Logo left, centered menu"
+          },
+          {
+            "value": "logo-left",
+            "label": "Logo left"
+          },
+          {
+            "value": "logo-centered",
+            "label": "Logo centered"
+          },
+          {
+            "value": "stacked-editorial",
+            "label": "Stacked editorial (centered logo over nav bar)"
+          },
+          {
+            "value": "hud-pill-center",
+            "label": "HUD pill command bar"
+          },
+          {
+            "value": "vehicle-bar-header",
+            "label": "Vehicle garage bar header"
+          },
+          {
+            "value": "minimal-editorial-bar",
+            "label": "Minimal editorial monochrome bar"
+          }
+        ],
+        "default": "logo-left-menu-center"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_fashion_footer_layout",
+        "label": "Footer layout",
+        "options": [
+          {
+            "value": "4-columns",
+            "label": "4-column"
+          },
+          {
+            "value": "3-columns",
+            "label": "3-column"
+          },
+          {
+            "value": "centered",
+            "label": "Centered"
+          }
+        ],
+        "default": "4-columns"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_fashion_footer_tone",
+        "label": "Footer tone",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "accent",
+            "label": "Accent"
+          }
+        ],
+        "default": "light"
+      },
+      {
+        "type": "link_list",
+        "id": "bt_demo_fashion_menu",
+        "label": "Header menu override"
+      },
+      {
+        "type": "textarea",
+        "id": "bt_demo_fashion_fallback_links",
+        "label": "Fallback header links",
+        "default": "Shop All|/collections/all :: Outerwear|/collections/outerwear; Knitwear & Tops|/collections/knitwear-tops; Trousers|/collections/trousers; Leather Goods|/collections/bags\nNew Arrivals|/collections/new-arrivals\nEditorial|/blogs/news\nAtelier|/pages/about"
+      },
+      {
+        "type": "header",
+        "content": "Home 5 — Coffee (page.home-coffee)"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_coffee_heading_font",
+        "label": "Heading font",
+        "default": "playfair_display_n6"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_coffee_body_font",
+        "label": "Body font",
+        "default": "karla_n4"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_coffee_bg",
+        "label": "Background",
+        "default": "#FAF7F2"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_coffee_secondary",
+        "label": "Secondary surface",
+        "default": "#F2EBE1"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_coffee_text",
+        "label": "Text",
+        "default": "#2C221E"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_coffee_accent",
+        "label": "Accent",
+        "default": "#8C4A27"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_coffee_accent_text",
+        "label": "Accent text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_coffee_border",
+        "label": "Border",
+        "default": "#DFD3C3"
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_coffee_card_radius",
+        "label": "Card radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_coffee_button_radius",
+        "label": "Button radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 6
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_coffee_card_shadow",
+        "label": "Card shadow",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "sm",
+            "label": "Subtle"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "sm"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_coffee_card_style",
+        "label": "Card style",
+        "options": [
+          {
+            "value": "minimal",
+            "label": "Minimal"
+          },
+          {
+            "value": "standard",
+            "label": "Standard"
+          },
+          {
+            "value": "bordered",
+            "label": "Bordered"
+          },
+          {
+            "value": "shadow",
+            "label": "Shadow"
+          },
+          {
+            "value": "overlay",
+            "label": "Overlay"
+          }
+        ],
+        "default": "bordered"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_coffee_button_style",
+        "label": "Button style",
+        "options": [
+          {
+            "value": "filled",
+            "label": "Filled"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          },
+          {
+            "value": "underline",
+            "label": "Underline"
+          }
+        ],
+        "default": "outline"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_coffee_heading_style",
+        "label": "Section heading style",
+        "options": [
+          {
+            "value": "plain",
+            "label": "Plain"
+          },
+          {
+            "value": "underline-accent",
+            "label": "Accent underline"
+          },
+          {
+            "value": "centered-subtitle",
+            "label": "Centered with subtitle"
+          }
+        ],
+        "default": "centered-subtitle"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_coffee_header_layout",
+        "label": "Header layout",
+        "options": [
+          {
+            "value": "logo-left-menu-center",
+            "label": "Logo left, centered menu"
+          },
+          {
+            "value": "logo-left",
+            "label": "Logo left"
+          },
+          {
+            "value": "logo-centered",
+            "label": "Logo centered"
+          },
+          {
+            "value": "stacked-editorial",
+            "label": "Stacked editorial (centered logo over nav bar)"
+          },
+          {
+            "value": "hud-pill-center",
+            "label": "HUD pill command bar"
+          },
+          {
+            "value": "vehicle-bar-header",
+            "label": "Vehicle garage bar header"
+          },
+          {
+            "value": "minimal-editorial-bar",
+            "label": "Minimal editorial monochrome bar"
+          }
+        ],
+        "default": "logo-centered"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_coffee_footer_layout",
+        "label": "Footer layout",
+        "options": [
+          {
+            "value": "4-columns",
+            "label": "4-column"
+          },
+          {
+            "value": "3-columns",
+            "label": "3-column"
+          },
+          {
+            "value": "centered",
+            "label": "Centered"
+          }
+        ],
+        "default": "3-columns"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_coffee_footer_tone",
+        "label": "Footer tone",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "accent",
+            "label": "Accent"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "type": "link_list",
+        "id": "bt_demo_coffee_menu",
+        "label": "Header menu override"
+      },
+      {
+        "type": "textarea",
+        "id": "bt_demo_coffee_fallback_links",
+        "label": "Fallback header links",
+        "default": "Coffee|/collections/single-origin :: Single Origin|/collections/single-origin; Espresso Blends|/collections/espresso; Decaf|/collections/decaf\nEquipment|/collections/equipment\nBrew Guides|/blogs/news\nOur Roastery|/pages/about\nFAQ|/pages/faq"
+      }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Control site-wide entrance reveals and motion behavior independently from store kits and styles. Standalone sections (like Marquee, Sticker Layer, and Drag Gallery) always work even when Motion level is Off."
+      },
+      {
+        "type": "select",
+        "id": "bt_motion_level",
+        "label": "Motion level",
+        "options": [
+          { "value": "off", "label": "Off (no site-wide animations)" },
+          { "value": "subtle", "label": "Subtle (reveals only)" },
+          { "value": "playful", "label": "Playful (reveals + micro-interactions)" },
+          { "value": "expressive", "label": "Expressive (all effects)" }
+        ],
+        "default": "off"
+      },
+      {
+        "type": "select",
+        "id": "bt_motion_speed",
+        "label": "Animation speed",
+        "options": [
+          { "value": "fast", "label": "Fast" },
+          { "value": "normal", "label": "Normal" },
+          { "value": "slow", "label": "Slow" }
+        ],
+        "default": "normal"
+      },
+      {
+        "type": "select",
+        "id": "bt_motion_easing",
+        "label": "Easing style",
+        "options": [
+          { "value": "ease-out", "label": "Ease out" },
+          { "value": "smooth", "label": "Smooth cubic" },
+          { "value": "snappy", "label": "Snappy" },
+          { "value": "spring", "label": "Spring bounce" }
+        ],
+        "default": "smooth"
+      },
+      {
+        "type": "select",
+        "id": "bt_motion_headline",
+        "label": "Headline animation (Expressive / overrides)",
+        "options": [
+          { "value": "auto", "label": "Automatic from motion preset" },
+          { "value": "none", "label": "Off" },
+          { "value": "words", "label": "Split by words" },
+          { "value": "letters", "label": "Split by letters" }
+        ],
+        "default": "auto"
+      },
+      {
+        "type": "select",
+        "id": "bt_motion_parallax",
+        "label": "Image parallax",
+        "options": [
+          { "value": "auto", "label": "Automatic from motion preset (Expressive)" },
+          { "value": "on", "label": "On (desktop)" },
+          { "value": "off", "label": "Off" }
+        ],
+        "default": "auto"
+      },
+      {
+        "type": "checkbox",
+        "id": "bt_motion_parallax_mobile",
+        "label": "Enable parallax on mobile",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "bt_motion_magnetic",
+        "label": "Magnetic buttons (desktop)",
+        "options": [
+          { "value": "auto", "label": "Automatic from motion preset (Playful+)" },
+          { "value": "on", "label": "On" },
+          { "value": "off", "label": "Off" }
+        ],
+        "default": "auto"
+      },
+      {
+        "type": "select",
+        "id": "bt_motion_card_tilt",
+        "label": "3D Card tilt (desktop)",
+        "options": [
+          { "value": "auto", "label": "Automatic from motion preset (Playful+)" },
+          { "value": "on", "label": "On" },
+          { "value": "off", "label": "Off" }
+        ],
+        "default": "auto"
+      },
+      {
+        "type": "select",
+        "id": "bt_motion_fly_to_cart",
+        "label": "Fly-to-cart animation",
+        "options": [
+          { "value": "auto", "label": "Automatic from motion preset (Playful+)" },
+          { "value": "on", "label": "On" },
+          { "value": "off", "label": "Off" }
+        ],
+        "default": "auto"
+      },
+      {
+        "type": "select",
+        "id": "bt_motion_page_transitions",
+        "label": "Page transitions (View Transitions API)",
+        "options": [
+          { "value": "auto", "label": "Automatic from motion preset (Expressive)" },
+          { "value": "on", "label": "On" },
+          { "value": "off", "label": "Off" }
+        ],
+        "default": "auto"
+      },
+      {
+        "type": "select",
+        "id": "bt_motion_vt_style",
+        "label": "Page transition style",
+        "options": [
+          { "value": "fade", "label": "Cross-fade" },
+          { "value": "slide", "label": "Fade + subtle slide" }
+        ],
+        "default": "fade"
+      },
+      {
+        "type": "header",
+        "content": "Entry Screen & Age Gate"
+      },
+      {
+        "type": "select",
+        "id": "bt_entry_mode",
+        "label": "Entry screen mode",
+        "options": [
+          { "value": "off", "label": "Off" },
+          { "value": "preloader", "label": "Preloader (under 1s, once per session)" },
+          { "value": "age_gate", "label": "Age notice gate (cookie-remembered)" }
+        ],
+        "default": "off",
+        "info": "Preloader is optional, fades in under 1 second once per session, and never blocks content. Age gate is a notice overlay only (no redirect), not legal age verification."
+      },
+      {
+        "type": "image_picker",
+        "id": "bt_entry_logo",
+        "label": "Logo or badge image (optional)"
+      },
+      {
+        "type": "text",
+        "id": "bt_entry_heading",
+        "label": "Heading",
+        "default": "Welcome"
+      },
+      {
+        "type": "textarea",
+        "id": "bt_entry_message",
+        "label": "Message",
+        "default": "Please confirm you are at least [age] years old to continue.",
+        "info": "Use [age] to insert Minimum age. Notice: this overlay is an informational notice only, not legal age verification."
+      },
+      {
+        "type": "range",
+        "id": "bt_preloader_duration",
+        "label": "Preloader duration (must be under 1s)",
+        "min": 300,
+        "max": 900,
+        "step": 100,
+        "unit": "ms",
+        "default": 600
+      },
+      {
+        "type": "range",
+        "id": "bt_age_gate_min_age",
+        "label": "Minimum age (Age Gate)",
+        "min": 13,
+        "max": 25,
+        "step": 1,
+        "unit": "yrs",
+        "default": 18
+      },
+      {
+        "type": "range",
+        "id": "bt_entry_cookie_days",
+        "label": "Age gate cookie expiry (days)",
+        "min": 5,
+        "max": 365,
+        "step": 5,
+        "unit": "d",
+        "default": 30
+      },
+      {
+        "type": "text",
+        "id": "bt_age_gate_confirm_label",
+        "label": "Confirm button label",
+        "default": "I am [age]+ — Enter"
+      },
+      {
+        "type": "text",
+        "id": "bt_age_gate_decline_label",
+        "label": "Decline button label",
+        "default": "Exit notice"
+      },
+      {
+        "type": "text",
+        "id": "bt_age_gate_decline_msg",
+        "label": "Decline message (shown inside overlay, no redirect)",
+        "default": "You must meet the minimum age notice requirement to view this store."
+      },
+      {
+        "type": "header",
+        "content": "Accessibility"
+      },
+      {
+        "type": "paragraph",
+        "content": "Respect reduced motion (prefers-reduced-motion) is always enabled. Visitors who prefer reduced motion see every element immediately in its final resting state."
       }
     ]
   }

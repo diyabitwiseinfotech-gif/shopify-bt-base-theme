@@ -1,0 +1,69 @@
+/* Brand Logos */
+.bt-brand-logos--bordered {
+    border-top: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.08));
+    border-bottom: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.08));
+}
+
+.bt-brand-logos__wrapper {
+    align-items: center;
+}
+
+.bt-brand-logos__slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bt-brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.bt-brand-logo:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.bt-brand-logo__img {
+    width: auto;
+    height: clamp(6.8rem, calc(var(--bt-brand-logo-height, 64px) * 1.45), 12rem);
+    max-width: 100%;
+    max-height: none;
+    object-fit: contain;
+    display: block;
+    transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+
+.bt-brand-logos--grayscale .bt-brand-logo__img {
+    filter: grayscale(100%);
+    opacity: 0.7;
+}
+
+.bt-brand-logos--grayscale .bt-brand-logo:hover .bt-brand-logo__img,
+.bt-brand-logos--grayscale .bt-brand-logo:focus-visible .bt-brand-logo__img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+.bt-brand-logo__placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 11rem;
+    padding: 1rem 1.6rem;
+    border: 1px dashed rgba(var(--color-foreground), 0.25);
+    border-radius: var(--bt-button-radius);
+    font-size: 1.3rem;
+    opacity: 0.65;
+}
+
+.bt-brand-logos__slider .bt-slider-arrow {
+    top: 50%;
+}
+

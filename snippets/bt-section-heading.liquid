@@ -1,0 +1,76 @@
+{%- comment -%}
+  Reusable section heading with configurable style (plain, underline-accent, centered-subtitle).
+
+  Parameters:
+    title - Heading text
+    subtitle - Plain-text subtitle
+    richtext_subtitle - Rich text subtitle (optional)
+    eyebrow - Small eyebrow label above the title (optional)
+    heading_tag - HTML tag ('h1' or 'h2', defaults to 'h2')
+    heading_style - 'theme' | 'plain' | 'underline-accent' | 'centered-subtitle'
+    alignment - 'left' | 'center' (defaults from heading_style)
+    view_all_url - Optional CTA link URL
+    view_all_label - Optional CTA link label
+    view_all_style - 'link' | 'button' (defaults to 'link')
+    headline_animation - 'theme' | 'none' | 'words' | 'letters'
+{%- endcomment -%}
+
+{%- liquid
+  assign resolved_style = heading_style | default: 'theme'
+  if resolved_style == 'theme'
+    capture bt_demo_key
+      render 'bt-demo-home-key'
+    endcapture
+    assign bt_demo_key = bt_demo_key | strip
+    if bt_demo_key != blank
+      assign k_hs = 'bt_demo_' | append: bt_demo_key | append: '_heading_style'
+      assign resolved_style = settings[k_hs] | default: settings.bt_heading_style | default: 'underline-accent'
+    else
+      assign resolved_style = settings.bt_heading_style | default: 'underline-accent'
+    endif
+  endif
+
+  assign resolved_align = alignment | default: ''
+  if resolved_align == blank
+    if resolved_style == 'centered-subtitle'
+      assign resolved_align = 'center'
+    else
+      assign resolved_align = 'left'
+    endif
+  endif
+
+  assign tag_name = heading_tag | default: 'h2'
+  assign action_style = view_all_style | default: 'link'
+-%}
+
+{%- if title != blank or subtitle != blank or richtext_subtitle != blank or view_all_url != blank -%}
+  <div class="bt-section-header bt-section-heading bt-section-heading--{{ resolved_style }} bt-section-heading--align-{{ resolved_align }}{% if view_all_url != blank and view_all_label != blank %} bt-section-heading--has-action{% endif %}">
+    <div class="bt-section-heading__copy">
+      {%- if eyebrow != blank -%}
+        <p class="bt-section-heading__eyebrow">{{ eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if title != blank -%}
+        {%- render 'bt-split-heading',
+          tag: tag_name,
+          class_name: 'bt-section-title',
+          text: title,
+          mode: headline_animation
+        -%}
+      {%- endif -%}
+      {%- if richtext_subtitle != blank -%}
+        <div class="bt-section-subtitle rte">{{ richtext_subtitle }}</div>
+      {%- elsif subtitle != blank -%}
+        <p class="bt-section-subtitle">{{ subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if view_all_url != blank and view_all_label != blank -%}
+      <a
+        href="{{ view_all_url }}"
+        class="{% if action_style == 'button' %}bt-btn bt-btn--small{% else %}bt-section-link{% endif %}"
+      >
+        {{ view_all_label | escape }}
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

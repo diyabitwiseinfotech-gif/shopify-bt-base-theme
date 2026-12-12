@@ -1,0 +1,17 @@
+
+/* Cart Page */
+.cart-items thead th {
+    border-bottom: 1px solid rgba(var(--color-foreground), 0.12);
+}
+
+.cart-item__media img {
+    border-radius: var(--bt-card-radius, 4px);
+}
+
+.cart__footer .cart__blocks {
+    padding: 2rem;
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
+    border-radius: var(--bt-card-radius, 6px);
+    background: rgba(var(--color-foreground), 0.02);
+}
+

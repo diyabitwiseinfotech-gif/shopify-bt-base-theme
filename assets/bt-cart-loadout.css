@@ -1,0 +1,68 @@
+/* Cart Variant: Cyber Loadout Drawer with XP Level Bar */
+.bt-drawer--loadout-xp-drawer .bt-drawer__panel {
+  border-inline-start: 2px solid var(--bt-accent-color, #06B6D4);
+}
+
+.bt-drawer--loadout-xp-drawer .bt-shipping-bar__track {
+  height: 0.9rem;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(var(--color-foreground), 0.1) 0,
+    rgba(var(--color-foreground), 0.1) 18%,
+    transparent 18%,
+    transparent 20%
+  );
+}
+
+.bt-drawer--loadout-xp-drawer .bt-shipping-bar__fill {
+  border-radius: 2px;
+  box-shadow: 0 0 10px var(--bt-accent-color, #06B6D4);
+}
+
+.bt-xp-tiers {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+.bt-cart-loadout-badge {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--bt-accent-color, #06B6D4);
+  border-radius: 2px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bt-accent-color, #06B6D4);
+}
+
+.bt-cart-loadout-extras {
+  margin-bottom: 1.2rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+  border-radius: var(--bt-border-radius, 4px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+}
+
+.bt-cart-loadout-upsell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.2rem;
+}
+
+.bt-cart-loadout-loot {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.15rem;
+  cursor: pointer;
+}

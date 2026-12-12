@@ -1,0 +1,205 @@
+{% comment %}theme-check-disable UndefinedObject{% endcomment %}
+{%- comment -%}
+  Renders child submenu <li> items for a top-level header link, optionally scoped to the active store/demo page for Shop.
+  Parameters: link, mode ('mega'|'dropdown'|'drawer'), shop_menu_override, shop_niche_key, shop_fallback_links
+{%- endcomment -%}
+
+{%- liquid
+  assign use_links = link.links
+  assign filter_by_match = false
+  assign matched_handles = ','
+  assign is_shop_target = false
+  assign link_title_lc = link.title | downcase | strip
+  if shop_niche_key != blank
+    if link.handle == 'shop' or link_title_lc == 'shop'
+      assign is_shop_target = true
+    endif
+  endif
+
+  assign use_fallback_spec = false
+  if is_shop_target and shop_menu_override != blank and shop_menu_override.links.size > 0
+    assign use_links = shop_menu_override.links
+  elsif is_shop_target and shop_niche_key != blank
+    assign alias_str = shop_niche_key
+    case shop_niche_key
+      when 'auto', 'automobiles'
+        assign alias_str = 'auto,automobiles,car,cars,vehicle,vehicles,parts'
+      when 'beauty'
+        assign alias_str = 'beauty,skincare,cosmetics,hair,wellness'
+      when 'games'
+        assign alias_str = 'games,gaming,pc,console,esports'
+      when 'fashion'
+        assign alias_str = 'fashion,apparel,clothing,editorial,accessories'
+      when 'coffee'
+        assign alias_str = 'coffee,roast,roastery,beans,equipment'
+    endcase
+    assign aliases = alias_str | split: ','
+    for cl in link.links
+      assign cl_h = cl.handle | downcase
+      assign cl_t = cl.title | downcase | handleize
+      for al in aliases
+        if cl_h contains al or cl_t contains al
+          assign matched_handles = matched_handles | append: cl.handle | append: ','
+          assign filter_by_match = true
+          break
+        endif
+      endfor
+    endfor
+    if filter_by_match == false and shop_fallback_links != blank
+      assign use_fallback_spec = true
+    endif
+  endif
+-%}
+
+{%- if use_fallback_spec -%}
+  {%- assign fb_mode = 'submenu_' | append: mode -%}
+  {%- render 'bt-kit-menu-links', links_spec: shop_fallback_links, mode: fb_mode -%}
+{%- else -%}
+  {%- for childlink in use_links -%}
+    {%- assign include_item = true -%}
+    {%- if filter_by_match -%}
+      {%- assign match_probe = ',' | append: childlink.handle | append: ',' -%}
+      {%- unless matched_handles contains match_probe -%}
+        {%- assign include_item = false -%}
+      {%- endunless -%}
+    {%- endif -%}
+    {%- if include_item -%}
+      {%- if mode == 'mega' -%}
+        <li>
+          <a
+            id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+            href="{{ childlink.url }}"
+            class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
+            {% if childlink.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{ childlink.title | escape }}
+          </a>
+          {%- if childlink.links != blank -%}
+            <ul class="list-unstyled" role="list">
+              {%- for grandchildlink in childlink.links -%}
+                <li>
+                  <a
+                    id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                    href="{{ grandchildlink.url }}"
+                    class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
+                    {% if grandchildlink.current %}
+                      aria-current="page"
+                    {% endif %}
+                  >
+                    {{ grandchildlink.title | escape }}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+      {%- elsif mode == 'dropdown' -%}
+        <li>
+          {%- if childlink.links == blank -%}
+            <a
+              id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+              href="{{ childlink.url }}"
+              class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if childlink.current %} list-menu__item--active{% endif %}"
+              {% if childlink.current %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{ childlink.title | escape }}
+            </a>
+          {%- else -%}
+            <details id="Details-HeaderSubMenu-{{ link.handle }}-{{ childlink.handle }}">
+              <summary
+                id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                class="header__menu-item link link--text list-menu__item focus-inset caption-large"
+              >
+                <span>{{ childlink.title | escape }}</span>
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </summary>
+              <ul
+                id="HeaderMenu-SubMenuList-{{ link.handle }}-{{ childlink.handle }}-"
+                class="header__submenu list-menu motion-reduce"
+              >
+                {%- for grandchildlink in childlink.links -%}
+                  <li>
+                    <a
+                      id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                      href="{{ grandchildlink.url }}"
+                      class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if grandchildlink.current %} list-menu__item--active{% endif %}"
+                      {% if grandchildlink.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {{ grandchildlink.title | escape }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </details>
+          {%- endif -%}
+        </li>
+      {%- elsif mode == 'drawer' -%}
+        <li>
+          {%- if childlink.links == blank -%}
+            <a
+              id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+              href="{{ childlink.url }}"
+              class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+              {% if childlink.current %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{ childlink.title | escape }}
+            </a>
+          {%- else -%}
+            <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
+              <summary
+                id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
+              >
+                {{ childlink.title | escape }}
+                <span class="svg-wrapper">
+                  {{- 'icon-arrow.svg' | inline_asset_content -}}
+                </span>
+                <span class="svg-wrapper">
+                  {{- 'icon-caret.svg' | inline_asset_content -}}
+                </span>
+              </summary>
+              <div
+                id="childlink-{{ childlink.handle | escape }}"
+                class="menu-drawer__submenu has-submenu gradient motion-reduce"
+              >
+                <button
+                  class="menu-drawer__close-button link link--text focus-inset"
+                  aria-expanded="true"
+                >
+                  <span class="svg-wrapper">
+                    {{- 'icon-arrow.svg' | inline_asset_content -}}
+                  </span>
+                  {{ childlink.title | escape }}
+                </button>
+                <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                  {%- for grandchildlink in childlink.links -%}
+                    <li>
+                      <a
+                        id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                        href="{{ grandchildlink.url }}"
+                        class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
+                        {% if grandchildlink.current %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {{ grandchildlink.title | escape }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </details>
+          {%- endif -%}
+        </li>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

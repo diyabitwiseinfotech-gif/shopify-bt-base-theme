@@ -1,0 +1,28 @@
+{%- comment -%}
+  Complimentary Sample Picker rendered inside Beauty Cart Drawer.
+{%- endcomment -%}
+<div class="bt-cart-samples" data-bt-cart-samples>
+  <p class="bt-cart-samples__title">Select up to 2 complimentary mini samples</p>
+  <div class="bt-cart-samples__list">
+    <label class="bt-cart-sample">
+      <input id="BtSample1" name="bt_cart_sample_1" type="checkbox" data-bt-sample-check value="Vitamin C Serum 2ml">
+      <span>Vitamin C 2ml</span>
+    </label>
+    <label class="bt-cart-sample">
+      <input id="BtSample2" name="bt_cart_sample_2" type="checkbox" data-bt-sample-check value="Barrier Cream 3ml">
+      <span>Barrier Cream 3ml</span>
+    </label>
+    <label class="bt-cart-sample">
+      <input id="BtSample3" name="bt_cart_sample_3" type="checkbox" data-bt-sample-check value="Cloud Cleanser 5ml">
+      <span>Gel Cleanser 5ml</span>
+    </label>
+    <label class="bt-cart-sample">
+      <input id="BtSample4" name="bt_cart_sample_4" type="checkbox" data-bt-sample-check value="SPF Fluid 2ml">
+      <span>Mineral SPF 2ml</span>
+    </label>
+  </div>
+  <label class="bt-cart-gift-toggle">
+    <input id="BtGiftWrapToggle" name="attributes[Gift Wrapping]" type="checkbox" data-bt-gift-toggle value="Complimentary Gift Wrap" {% if cart.attributes['Gift Wrapping'] != blank %}checked{% endif %}>
+    <span>Include complimentary botanical gift wrap</span>
+  </label>
+</div>

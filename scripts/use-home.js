@@ -7,12 +7,14 @@ const VARIANTS = {
   beauty: 'templates/page.home-beauty.json',
   auto: 'templates/page.home-auto.json',
   games: 'templates/page.home-games.json',
+  fashion: 'templates/page.home-fashion.json',
+  coffee: 'templates/page.home-coffee.json',
 };
 
 const variant = (process.argv[2] || '').toLowerCase().trim();
 
 if (!VARIANTS[variant]) {
-  console.error('Usage: npm run use-home <beauty|auto|games>');
+  console.error('Usage: npm run use-home <beauty|auto|games|fashion|coffee>');
   process.exit(1);
 }
 

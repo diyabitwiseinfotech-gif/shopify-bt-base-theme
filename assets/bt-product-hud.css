@@ -1,0 +1,56 @@
+/* Product Page Layout: Games HUD Showcase & Specs Grid */
+.bt-product-layout--hud-showcase .product__media-wrapper .product__media {
+  border-radius: var(--bt-border-radius, 4px);
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+}
+
+.bt-hud-specs {
+  margin-block: 1.6rem;
+  padding: 1.4rem;
+  border-radius: var(--bt-border-radius, 4px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+}
+
+.bt-hud-specs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.bt-hud-specs__badge {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--bt-accent-color, #06B6D4);
+  color: var(--bt-accent-color, #06B6D4);
+  font-size: 1.05rem;
+}
+
+.bt-hud-specs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.bt-hud-specs__cell {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
+  background: rgb(var(--color-background));
+}
+
+.bt-hud-specs__cell dt {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.bt-hud-specs__cell dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}

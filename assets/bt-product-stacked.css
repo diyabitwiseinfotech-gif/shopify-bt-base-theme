@@ -1,0 +1,16 @@
+/* Product Page Layout: Fashion Stacked Atelier Lookbook */
+.bt-product-layout--stacked-atelier .product__title h1,
+.bt-product-layout--stacked-atelier .product__title .h1 {
+  font-size: clamp(2.8rem, 3.6vw, 4.4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.bt-product-layout--stacked-atelier .product__media-wrapper .product__media {
+  border-radius: 0;
+  border: 0;
+}
+
+.bt-product-layout--stacked-atelier .product__info-container {
+  padding-top: 1rem;
+}

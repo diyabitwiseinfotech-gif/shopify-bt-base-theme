@@ -1,0 +1,21 @@
+{%- comment -%}
+  Automobiles Fitment Check Banner (synced with bt-header-vehicle-bar localStorage).
+  Params: block, product
+{%- endcomment -%}
+{%- assign tags_csv = product.tags | join: ',' -%}
+<div
+  class="bt-fitment-badge"
+  data-bt-fitment-badge
+  data-product-tags="{{ tags_csv | escape }}"
+  data-empty-label="{{ block.settings.empty_text | default: 'Select your vehicle in the header garage bar to check fitment' | escape }}"
+  data-state="empty"
+  {{ block.shopify_attributes }}
+>
+  <span class="bt-fitment-badge__dot" aria-hidden="true"></span>
+  <div class="bt-fitment-badge__copy">
+    <strong data-bt-fitment-text>{{ block.settings.empty_text | default: 'Select your vehicle in the header garage bar to check fitment' | escape }}</strong>
+    {%- if product.metafields.custom.fitment_notes.value != blank -%}
+      <span class="bt-fitment-badge__sub">{{ product.metafields.custom.fitment_notes.value | escape }}</span>
+    {%- endif -%}
+  </div>
+</div>

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Outputs data-bt-parallax="<depth>" on a media wrapper when parallax is active.
+
+  Parameters:
+    mode - 'theme' | 'on' | 'off'
+    depth - Max travel distance in px (default 24)
+{%- endcomment -%}
+{%- liquid
+  assign motion_lvl = settings.bt_motion_level | default: 'off'
+  assign active = false
+  if motion_lvl != 'off'
+    assign sec_mode = mode | default: 'theme'
+    if sec_mode == 'on'
+      assign active = true
+    elsif sec_mode == 'theme'
+      assign global_p = settings.bt_motion_parallax | default: 'auto'
+      if global_p == 'on'
+        assign active = true
+      elsif global_p == 'auto' and motion_lvl == 'expressive'
+        assign active = true
+      endif
+    endif
+  endif
+  if active
+    assign px_depth = depth | default: 24
+    echo 'data-bt-parallax="' | append: px_depth | append: '"'
+  endif
+-%}

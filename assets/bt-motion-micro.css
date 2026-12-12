@@ -1,0 +1,56 @@
+/* Micro-interactions (Module 6: Magnetic, Desktop Card Tilt, Fly-to-Cart) */
+@media (hover: hover) and (pointer: fine) {
+  html.bt-motion-ready[data-bt-magnetic='true'] .bt-btn,
+  html.bt-motion-ready[data-bt-magnetic='true'] .bt-hero__btn,
+  html.bt-motion-ready[data-bt-magnetic='true'] .bt-promo__btn,
+  html.bt-motion-ready[data-bt-magnetic='true'] .bt-compare-fab {
+    translate: var(--bt-mag-x, 0px) var(--bt-mag-y, 0px);
+    transition: translate 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  html.bt-motion-ready[data-bt-magnetic='true'] .bt-calm-transactional .bt-btn {
+    translate: 0px 0px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 990px) {
+  html.bt-motion-ready[data-bt-tilt='true'] .bt-card.is-tilting {
+    transform: perspective(900px) rotateX(var(--bt-tilt-rx, 0deg)) rotateY(var(--bt-tilt-ry, 0deg)) translate3d(0, -2px, 0);
+    will-change: transform;
+  }
+}
+
+.bt-fly-cart-clone {
+  position: fixed;
+  z-index: 9999;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: var(--bt-card-radius, 6px);
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(0, 0, 0, 0.2));
+  object-fit: cover;
+  background: var(--bt-accent-color, #111111);
+  pointer-events: none;
+  box-shadow: var(--bt-shadow-md, 0 8px 24px rgba(0, 0, 0, 0.2));
+}
+
+.bt-cart-pop {
+  animation: bt-cart-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bt-cart-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.bt-motion-ready .bt-card.is-tilting {
+    transform: none !important;
+    will-change: auto !important;
+  }
+  .bt-cart-pop { animation: none !important; }
+}

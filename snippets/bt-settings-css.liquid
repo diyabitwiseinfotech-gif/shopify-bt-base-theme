@@ -1,45 +1,220 @@
 {%- liquid
-  assign bt_body_font_bold = settings.bt_body_font | font_modify: 'weight', 'bold'
-  assign bt_body_font_italic = settings.bt_body_font | font_modify: 'style', 'italic'
+  capture bt_demo_key
+    render 'bt-demo-home-key'
+  endcapture
+  assign bt_demo_key = bt_demo_key | strip
 
-  assign bt_shadow_css = 'none'
-  case settings.bt_card_shadow
-    when 'sm'
-      assign bt_shadow_css = '0 2px 8px rgba(0, 0, 0, 0.06)'
-    when 'md'
-      assign bt_shadow_css = '0 6px 20px rgba(0, 0, 0, 0.1)'
-    when 'lg'
-      assign bt_shadow_css = '0 12px 32px rgba(0, 0, 0, 0.14)'
-  endcase
+  assign resolved_heading_font = settings.bt_heading_font
+  assign resolved_body_font = settings.bt_body_font
+  assign resolved_border_width = settings.bt_border_width | default: 1
+  assign resolved_shadow_style = settings.bt_shadow_style | default: 'soft'
+  assign resolved_shadow_offset_size = settings.bt_shadow_offset_size | default: 'medium'
+  assign resolved_shadow_color = settings.bt_shadow_color | default: '#111111'
+  assign resolved_shadow_name = settings.bt_card_shadow
+  assign resolved_accent = settings.bt_accent_color
+  assign resolved_accent_text = settings.bt_accent_text_color
+  assign resolved_secondary = settings.bt_secondary_color
+  assign resolved_border = settings.bt_border_color
+  assign resolved_card_radius = settings.bt_card_radius | default: 4
+  assign resolved_button_radius = settings.bt_button_radius | default: 0
+  assign resolved_demo_bg = blank
+  assign resolved_demo_text = blank
+
+  if bt_demo_key != blank
+    assign bt_prefix = 'bt_demo_' | append: bt_demo_key | append: '_'
+    assign k_hfont = bt_prefix | append: 'heading_font'
+    assign k_bfont = bt_prefix | append: 'body_font'
+    assign k_bg = bt_prefix | append: 'bg'
+    assign k_secondary = bt_prefix | append: 'secondary'
+    assign k_text = bt_prefix | append: 'text'
+    assign k_accent = bt_prefix | append: 'accent'
+    assign k_accent_text = bt_prefix | append: 'accent_text'
+    assign k_border = bt_prefix | append: 'border'
+    assign k_card_radius = bt_prefix | append: 'card_radius'
+    assign k_button_radius = bt_prefix | append: 'button_radius'
+    assign k_card_shadow = bt_prefix | append: 'card_shadow'
+
+    if settings[k_hfont] != blank
+      assign resolved_heading_font = settings[k_hfont]
+    endif
+    if settings[k_bfont] != blank
+      assign resolved_body_font = settings[k_bfont]
+    endif
+    if settings[k_bg] != blank
+      assign resolved_demo_bg = settings[k_bg]
+    endif
+    if settings[k_text] != blank
+      assign resolved_demo_text = settings[k_text]
+    endif
+    if settings[k_accent] != blank
+      assign resolved_accent = settings[k_accent]
+    endif
+    if settings[k_accent_text] != blank
+      assign resolved_accent_text = settings[k_accent_text]
+    endif
+    if settings[k_secondary] != blank
+      assign resolved_secondary = settings[k_secondary]
+    endif
+    if settings[k_border] != blank
+      assign resolved_border = settings[k_border]
+    endif
+    if settings[k_card_radius] != null
+      assign resolved_card_radius = settings[k_card_radius]
+    endif
+    if settings[k_button_radius] != null
+      assign resolved_button_radius = settings[k_button_radius]
+    endif
+    if settings[k_card_shadow] != blank
+      assign resolved_shadow_name = settings[k_card_shadow]
+    endif
+  endif
+
+  assign bt_body_font_bold = resolved_body_font | font_modify: 'weight', 'bold'
+  assign bt_body_font_italic = resolved_body_font | font_modify: 'style', 'italic'
+
+  assign bt_shadow_sm = 'none'
+  assign bt_shadow_md = 'none'
+  assign bt_shadow_lg = 'none'
+  assign bt_shadow_card = 'none'
+  assign bt_shadow_ui_badge = 'none'
+  assign bt_shadow_ui_btn = 'none'
+  assign bt_shadow_ui_input = 'none'
+  assign bt_shadow_ui_overlay = 'none'
+  assign bt_hover_x = '0px'
+  assign bt_hover_y = '-2px'
+  assign bt_press_x = '0px'
+  assign bt_press_y = '2px'
+  assign bt_panel_border_width = '0px'
+
+  if resolved_border_width > 1 or resolved_shadow_style == 'hard'
+    assign bt_panel_border_width = resolved_border_width | append: 'px'
+  endif
+
+  if resolved_shadow_style == 'hard'
+    assign bt_hover_x = '-2px'
+    assign bt_hover_y = '-2px'
+    case resolved_shadow_offset_size
+      when 'small'
+        assign bt_shadow_sm = '2px 2px 0 0 var(--bt-shadow-color)'
+        assign bt_shadow_md = '3px 3px 0 0 var(--bt-shadow-color)'
+        assign bt_shadow_lg = '5px 5px 0 0 var(--bt-shadow-color)'
+        assign bt_press_x = '3px'
+        assign bt_press_y = '3px'
+      when 'large'
+        assign bt_shadow_sm = '3px 3px 0 0 var(--bt-shadow-color)'
+        assign bt_shadow_md = '6px 6px 0 0 var(--bt-shadow-color)'
+        assign bt_shadow_lg = '9px 9px 0 0 var(--bt-shadow-color)'
+        assign bt_press_x = '6px'
+        assign bt_press_y = '6px'
+      else
+        assign bt_shadow_sm = '2px 2px 0 0 var(--bt-shadow-color)'
+        assign bt_shadow_md = '4px 4px 0 0 var(--bt-shadow-color)'
+        assign bt_shadow_lg = '6px 6px 0 0 var(--bt-shadow-color)'
+        assign bt_press_x = '4px'
+        assign bt_press_y = '4px'
+    endcase
+
+    case resolved_shadow_name
+      when 'sm'
+        assign bt_shadow_card = bt_shadow_sm
+      when 'md'
+        assign bt_shadow_card = bt_shadow_md
+      when 'lg'
+        assign bt_shadow_card = bt_shadow_lg
+    endcase
+
+    assign bt_shadow_ui_badge = bt_shadow_sm
+    assign bt_shadow_ui_btn = bt_shadow_md
+    assign bt_shadow_ui_input = bt_shadow_sm
+    assign bt_shadow_ui_overlay = bt_shadow_lg
+  elsif resolved_shadow_style == 'soft'
+    assign bt_shadow_sm = '0 2px 8px rgba(var(--bt-shadow-rgb), 0.08)'
+    assign bt_shadow_md = '0 6px 20px rgba(var(--bt-shadow-rgb), 0.12)'
+    assign bt_shadow_lg = '0 14px 36px rgba(var(--bt-shadow-rgb), 0.18)'
+    assign bt_shadow_ui_badge = '0 2px 8px rgba(var(--bt-shadow-rgb), 0.1)'
+    assign bt_shadow_ui_overlay = '0 16px 44px rgba(var(--bt-shadow-rgb), 0.18)'
+    case resolved_shadow_name
+      when 'sm'
+        assign bt_shadow_card = '0 2px 8px rgba(0, 0, 0, 0.06)'
+      when 'md'
+        assign bt_shadow_card = '0 6px 20px rgba(0, 0, 0, 0.1)'
+      when 'lg'
+        assign bt_shadow_card = '0 12px 32px rgba(0, 0, 0, 0.14)'
+    endcase
+  endif
 
   assign bt_spacing = settings.bt_section_spacing | default: 48
   assign bt_spacing_mobile = bt_spacing | times: 0.7 | round | at_least: 16
+
+  assign bt_motion_dur = '520ms'
+  assign bt_motion_stagger = '65ms'
+  case settings.bt_motion_speed
+    when 'fast'
+      assign bt_motion_dur = '280ms'
+      assign bt_motion_stagger = '40ms'
+    when 'slow'
+      assign bt_motion_dur = '820ms'
+      assign bt_motion_stagger = '95ms'
+  endcase
+
+  assign bt_motion_ease = 'cubic-bezier(0.22, 1, 0.36, 1)'
+  case settings.bt_motion_easing
+    when 'ease-out'
+      assign bt_motion_ease = 'cubic-bezier(0, 0, 0.2, 1)'
+    when 'snappy'
+      assign bt_motion_ease = 'cubic-bezier(0.16, 1, 0.3, 1)'
+    when 'spring'
+      assign bt_motion_ease = 'cubic-bezier(0.34, 1.56, 0.64, 1)'
+  endcase
 -%}
 
 {%- style -%}
-  {{ settings.bt_body_font | font_face: font_display: 'swap' }}
+  {{ resolved_body_font | font_face: font_display: 'swap' }}
   {{ bt_body_font_bold | font_face: font_display: 'swap' }}
   {{ bt_body_font_italic | font_face: font_display: 'swap' }}
-  {{ settings.bt_heading_font | font_face: font_display: 'swap' }}
+  {{ resolved_heading_font | font_face: font_display: 'swap' }}
 
   :root {
-    --bt-font-heading: {{ settings.bt_heading_font.family }}, {{ settings.bt_heading_font.fallback_families }};
-    --bt-font-heading-weight: {{ settings.bt_heading_weight | default: settings.bt_heading_font.weight }};
-    --bt-font-heading-style: {{ settings.bt_heading_font.style }};
+    --bt-font-heading: {{ resolved_heading_font.family }}, {{ resolved_heading_font.fallback_families }};
+    --bt-font-heading-weight: {{ settings.bt_heading_weight | default: resolved_heading_font.weight }};
+    --bt-font-heading-style: {{ resolved_heading_font.style }};
     --bt-heading-letter-spacing: {{ settings.bt_heading_letter_spacing | default: 0 }}px;
-    --bt-font-body: {{ settings.bt_body_font.family }}, {{ settings.bt_body_font.fallback_families }};
-    --bt-font-body-weight: {{ settings.bt_body_font.weight }};
-    --bt-font-body-style: {{ settings.bt_body_font.style }};
+    --bt-font-body: {{ resolved_body_font.family }}, {{ resolved_body_font.fallback_families }};
+    --bt-font-body-weight: {{ resolved_body_font.weight }};
+    --bt-font-body-style: {{ resolved_body_font.style }};
     --bt-base-font-size: {{ settings.bt_base_font_size | default: 15 }}px;
 
-    --bt-accent-color: {{ settings.bt_accent_color | default: '#111111' }};
-    --bt-accent-rgb: {{ settings.bt_accent_color.red }}, {{ settings.bt_accent_color.green }}, {{ settings.bt_accent_color.blue }};
-    --bt-accent-text-color: {{ settings.bt_accent_text_color | default: '#ffffff' }};
-    --bt-accent-text-rgb: {{ settings.bt_accent_text_color.red }}, {{ settings.bt_accent_text_color.green }}, {{ settings.bt_accent_text_color.blue }};
-    --bt-secondary-color: {{ settings.bt_secondary_color | default: '#f5f5f5' }};
-    --bt-secondary-rgb: {{ settings.bt_secondary_color.red }}, {{ settings.bt_secondary_color.green }}, {{ settings.bt_secondary_color.blue }};
-    --bt-border-color: {{ settings.bt_border_color | default: '#e5e5e5' }};
-    --bt-border-rgb: {{ settings.bt_border_color.red }}, {{ settings.bt_border_color.green }}, {{ settings.bt_border_color.blue }};
+    {%- if resolved_accent != blank -%}
+      --bt-accent-color: {{ resolved_accent }};
+      --bt-accent-rgb: {{ resolved_accent.red }}, {{ resolved_accent.green }}, {{ resolved_accent.blue }};
+    {%- endif -%}
+    {%- if resolved_accent_text != blank -%}
+      --bt-accent-text-color: {{ resolved_accent_text }};
+      --bt-accent-text-rgb: {{ resolved_accent_text.red }}, {{ resolved_accent_text.green }}, {{ resolved_accent_text.blue }};
+    {%- endif -%}
+    {%- if resolved_secondary != blank -%}
+      --bt-secondary-color: {{ resolved_secondary }};
+      --bt-secondary-rgb: {{ resolved_secondary.red }}, {{ resolved_secondary.green }}, {{ resolved_secondary.blue }};
+    {%- endif -%}
+    {%- if resolved_border != blank -%}
+      --bt-border-color: {{ resolved_border }};
+      --bt-border-rgb: {{ resolved_border.red }}, {{ resolved_border.green }}, {{ resolved_border.blue }};
+    {%- endif -%}
+    --bt-border-width: {{ resolved_border_width }}px;
+    --bt-panel-border-width: {{ bt_panel_border_width }};
+    --bt-shadow-color: {{ resolved_shadow_color }};
+    --bt-shadow-rgb: {{ resolved_shadow_color.red }}, {{ resolved_shadow_color.green }}, {{ resolved_shadow_color.blue }};
+    --bt-shadow-sm: {{ bt_shadow_sm }};
+    --bt-shadow-md: {{ bt_shadow_md }};
+    --bt-shadow-lg: {{ bt_shadow_lg }};
+    --bt-shadow-ui-badge: {{ bt_shadow_ui_badge }};
+    --bt-shadow-ui-btn: {{ bt_shadow_ui_btn }};
+    --bt-shadow-ui-input: {{ bt_shadow_ui_input }};
+    --bt-shadow-ui-overlay: {{ bt_shadow_ui_overlay }};
+    --bt-hover-x: {{ bt_hover_x }};
+    --bt-hover-y: {{ bt_hover_y }};
+    --bt-press-x: {{ bt_press_x }};
+    --bt-press-y: {{ bt_press_y }};
 
     --bt-sale-badge-bg: {{ settings.bt_sale_badge_bg }};
     --bt-sale-badge-text: {{ settings.bt_sale_badge_text }};
@@ -51,10 +226,14 @@
     --bt-container-width: {{ settings.bt_container_width | default: 1200 }}px;
     --bt-section-spacing: {{ bt_spacing }}px;
     --bt-section-spacing-mobile: {{ bt_spacing_mobile }}px;
-    --bt-border-radius: {{ settings.bt_border_radius | default: 4 }}px;
-    --bt-card-radius: {{ settings.bt_card_radius | default: 4 }}px;
-    --bt-card-shadow: {{ bt_shadow_css }};
-    --bt-button-radius: {{ settings.bt_button_radius | default: 0 }}px;
+    --bt-border-radius: {{ resolved_card_radius }}px;
+    --bt-card-radius: {{ resolved_card_radius }}px;
+    --bt-card-shadow: {{ bt_shadow_card }};
+    --bt-button-radius: {{ resolved_button_radius }}px;
+    --bt-motion-duration: {{ bt_motion_dur }};
+    --bt-motion-stagger: {{ bt_motion_stagger }};
+    --bt-motion-ease: {{ bt_motion_ease }};
+    --bt-reveal-dist: 24px;
 
     /* Dawn overrides */
     --font-heading-family: var(--bt-font-heading);
@@ -77,7 +256,174 @@
 
   :root,
   .color-scheme-1 {
+    {%- if resolved_demo_bg != blank and resolved_demo_text != blank -%}
+      --color-background: {{ resolved_demo_bg.red }}, {{ resolved_demo_bg.green }}, {{ resolved_demo_bg.blue }};
+      --gradient-background: rgb(var(--color-background));
+      --color-foreground: {{ resolved_demo_text.red }}, {{ resolved_demo_text.green }}, {{ resolved_demo_text.blue }};
+      --color-secondary-button: var(--bt-secondary-rgb);
+      --color-secondary-button-text: {{ resolved_demo_text.red }}, {{ resolved_demo_text.green }}, {{ resolved_demo_text.blue }};
+    {%- endif -%}
     --color-button: var(--bt-accent-rgb);
     --color-button-text: var(--bt-accent-text-rgb);
   }
+
+  {%- if resolved_demo_bg != blank and resolved_demo_text != blank -%}
+    .color-scheme-2 {
+      --color-background: var(--bt-secondary-rgb);
+      --gradient-background: rgb(var(--color-background));
+      --color-foreground: {{ resolved_demo_text.red }}, {{ resolved_demo_text.green }}, {{ resolved_demo_text.blue }};
+      --color-button: var(--bt-accent-rgb);
+      --color-button-text: var(--bt-accent-text-rgb);
+    }
+  {%- endif -%}
+
+  {%- if settings.bt_enable_demo_home_themes and bt_demo_key == blank -%}
+    {%- assign bt_demo_keys = 'beauty,auto,games,fashion,coffee' | split: ',' -%}
+    {%- for dk in bt_demo_keys -%}
+      {%- liquid
+        assign dk_prefix = 'bt_demo_' | append: dk | append: '_'
+        assign dk_hfk = dk_prefix | append: 'heading_font'
+        assign dk_bfk = dk_prefix | append: 'body_font'
+        assign dk_bgk = dk_prefix | append: 'bg'
+        assign dk_seck = dk_prefix | append: 'secondary'
+        assign dk_txtk = dk_prefix | append: 'text'
+        assign dk_acck = dk_prefix | append: 'accent'
+        assign dk_acctk = dk_prefix | append: 'accent_text'
+        assign dk_brdk = dk_prefix | append: 'border'
+        assign dk_crk = dk_prefix | append: 'card_radius'
+        assign dk_brk = dk_prefix | append: 'button_radius'
+        assign dk_shk = dk_prefix | append: 'card_shadow'
+        assign dk_ftk = dk_prefix | append: 'footer_tone'
+
+        assign d_hf = settings[dk_hfk] | default: settings.bt_heading_font
+        assign d_bf = settings[dk_bfk] | default: settings.bt_body_font
+        assign d_bf_bold = d_bf | font_modify: 'weight', 'bold'
+        assign d_bf_italic = d_bf | font_modify: 'style', 'italic'
+        assign d_bg = settings[dk_bgk]
+        assign d_sec = settings[dk_seck]
+        assign d_txt = settings[dk_txtk]
+        assign d_acc = settings[dk_acck] | default: settings.bt_accent_color
+        assign d_acct = settings[dk_acctk] | default: settings.bt_accent_text_color
+        assign d_brd = settings[dk_brdk] | default: settings.bt_border_color
+        assign d_cr = settings[dk_crk] | default: 4
+        assign d_br = settings[dk_brk] | default: 0
+        assign d_sh_name = settings[dk_shk] | default: 'sm'
+        assign d_ft = settings[dk_ftk] | default: 'light'
+
+        assign d_sh = 'none'
+        case d_sh_name
+          when 'sm'
+            assign d_sh = '0 2px 8px rgba(0, 0, 0, 0.08)'
+          when 'md'
+            assign d_sh = '0 6px 20px rgba(0, 0, 0, 0.12)'
+          when 'lg'
+            assign d_sh = '0 12px 32px rgba(0, 0, 0, 0.22)'
+        endcase
+      -%}
+      {{ d_bf | font_face: font_display: 'swap' }}
+      {{ d_bf_bold | font_face: font_display: 'swap' }}
+      {{ d_bf_italic | font_face: font_display: 'swap' }}
+      {{ d_hf | font_face: font_display: 'swap' }}
+
+      html[data-bt-demo="{{ dk }}"] {
+        --bt-font-heading: {{ d_hf.family }}, {{ d_hf.fallback_families }};
+        --bt-font-heading-weight: {{ settings.bt_heading_weight | default: d_hf.weight }};
+        --bt-font-heading-style: {{ d_hf.style }};
+        --bt-font-body: {{ d_bf.family }}, {{ d_bf.fallback_families }};
+        --bt-font-body-weight: {{ d_bf.weight }};
+        --bt-font-body-style: {{ d_bf.style }};
+        --font-heading-family: var(--bt-font-heading);
+        --font-body-family: var(--bt-font-body);
+        {%- if d_acc != blank -%}
+          --bt-accent-color: {{ d_acc }};
+          --bt-accent-rgb: {{ d_acc.red }}, {{ d_acc.green }}, {{ d_acc.blue }};
+        {%- endif -%}
+        {%- if d_acct != blank -%}
+          --bt-accent-text-color: {{ d_acct }};
+          --bt-accent-text-rgb: {{ d_acct.red }}, {{ d_acct.green }}, {{ d_acct.blue }};
+        {%- endif -%}
+        {%- if d_sec != blank -%}
+          --bt-secondary-color: {{ d_sec }};
+          --bt-secondary-rgb: {{ d_sec.red }}, {{ d_sec.green }}, {{ d_sec.blue }};
+        {%- endif -%}
+        {%- if d_brd != blank -%}
+          --bt-border-color: {{ d_brd }};
+          --bt-border-rgb: {{ d_brd.red }}, {{ d_brd.green }}, {{ d_brd.blue }};
+        {%- endif -%}
+        --bt-border-radius: {{ d_cr }}px;
+        --bt-card-radius: {{ d_cr }}px;
+        --bt-button-radius: {{ d_br }}px;
+        --bt-card-shadow: {{ d_sh }};
+        --buttons-radius: var(--bt-button-radius);
+        --buttons-radius-outset: var(--bt-button-radius);
+        --inputs-radius: var(--bt-border-radius);
+        --product-card-corner-radius: var(--bt-card-radius);
+        --collection-card-corner-radius: var(--bt-card-radius);
+        --blog-card-corner-radius: var(--bt-card-radius);
+        --popup-corner-radius: var(--bt-border-radius);
+      }
+
+      {%- if d_bg != blank and d_txt != blank -%}
+        html[data-bt-demo="{{ dk }}"],
+        html[data-bt-demo="{{ dk }}"] body,
+        html[data-bt-demo="{{ dk }}"] .color-scheme-1,
+        html[data-bt-demo="{{ dk }}"] .gradient,
+        html[data-bt-demo="{{ dk }}"] .mega-menu__content,
+        html[data-bt-demo="{{ dk }}"] .header__submenu,
+        html[data-bt-demo="{{ dk }}"] .menu-drawer,
+        html[data-bt-demo="{{ dk }}"] .bt-drawer__panel,
+        html[data-bt-demo="{{ dk }}"] .header-wrapper {
+          --color-background: {{ d_bg.red }}, {{ d_bg.green }}, {{ d_bg.blue }};
+          --gradient-background: rgb(var(--color-background));
+          --color-foreground: {{ d_txt.red }}, {{ d_txt.green }}, {{ d_txt.blue }};
+          --color-link: {{ d_txt.red }}, {{ d_txt.green }}, {{ d_txt.blue }};
+          --color-secondary-button: var(--bt-secondary-rgb);
+          --color-secondary-button-text: {{ d_txt.red }}, {{ d_txt.green }}, {{ d_txt.blue }};
+          --color-button: var(--bt-accent-rgb);
+          --color-button-text: var(--bt-accent-text-rgb);
+          --color-badge-background: var(--bt-secondary-rgb);
+          --color-badge-foreground: {{ d_txt.red }}, {{ d_txt.green }}, {{ d_txt.blue }};
+        }
+
+        html[data-bt-demo="{{ dk }}"] .color-scheme-2,
+        html[data-bt-demo="{{ dk }}"] .color-scheme-3,
+        html[data-bt-demo="{{ dk }}"] .color-scheme-5 {
+          --color-background: var(--bt-secondary-rgb);
+          --gradient-background: rgb(var(--color-background));
+          --color-foreground: {{ d_txt.red }}, {{ d_txt.green }}, {{ d_txt.blue }};
+          --color-link: {{ d_txt.red }}, {{ d_txt.green }}, {{ d_txt.blue }};
+          --color-button: var(--bt-accent-rgb);
+          --color-button-text: var(--bt-accent-text-rgb);
+        }
+
+        html[data-bt-demo="{{ dk }}"] .bt-card,
+        html[data-bt-demo="{{ dk }}"] .bt-drawer__panel,
+        html[data-bt-demo="{{ dk }}"] .field__input,
+        html[data-bt-demo="{{ dk }}"] .select__select,
+        html[data-bt-demo="{{ dk }}"] .customer .field input {
+          background-color: {{ d_bg }};
+          color: {{ d_txt }};
+        }
+
+        html[data-bt-demo="{{ dk }}"] .bt-footer {
+          {%- if d_ft == 'dark' -%}
+            {%- if dk == 'coffee' -%}
+              --color-background: 42, 31, 26;
+            {%- else -%}
+              --color-background: 15, 23, 42;
+            {%- endif -%}
+            --color-foreground: 248, 250, 252;
+            --color-link: 248, 250, 252;
+          {%- else -%}
+            --color-background: var(--bt-secondary-rgb);
+            --color-foreground: {{ d_txt.red }}, {{ d_txt.green }}, {{ d_txt.blue }};
+            --color-link: {{ d_txt.red }}, {{ d_txt.green }}, {{ d_txt.blue }};
+          {%- endif -%}
+          --gradient-background: rgb(var(--color-background));
+          background: rgb(var(--color-background));
+          color: rgb(var(--color-foreground));
+        }
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
 {%- endstyle -%}

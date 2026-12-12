@@ -1,3 +1,7 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-slider.css', blocking: bt_above_fold -%}
+{%- render 'bt-stylesheet', asset: 'bt-brand-logos.css', blocking: bt_above_fold -%}
 <script src="{{ 'bt-slider.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
@@ -25,15 +29,14 @@
 }
 {%- endcapture -%}
 
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
 <div
   class="bt-brand-logos{% if section.settings.grayscale %} bt-brand-logos--grayscale{% endif %}{% if section.settings.show_border %} bt-brand-logos--bordered{% endif %}"
   id="bt-section-{{ section.id }}"
->
+  {{ bt_reveal }}>
   <div class="bt-container">
     {%- if section.settings.heading != blank -%}
-      <div class="bt-section-header">
-        <h2 class="bt-section-title">{{ section.settings.heading | escape }}</h2>
-      </div>
+      {%- render 'bt-section-heading', title: section.settings.heading, headline_animation: section.settings.headline_animation -%}
     {%- endif -%}
 
     <bt-swiper
@@ -63,10 +66,10 @@
               {%- if block.settings.image != blank -%}
                 {{
                   block.settings.image
-                  | image_url: width: 320
+                  | image_url: width: 480
                   | image_tag:
                     loading: 'lazy',
-                    widths: '160, 240, 320',
+                    widths: '200, 320, 480',
                     sizes: '(min-width: 990px) 18vw, 40vw',
                     alt: logo_alt,
                     class: 'bt-brand-logo__img'
@@ -190,9 +193,18 @@
       "id": "items_mobile",
       "label": "Logos per view (mobile)",
       "options": [
-        { "value": "2", "label": "2" },
-        { "value": "2.5", "label": "2.5 (peek)" },
-        { "value": "3", "label": "3" }
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "2.5",
+          "label": "2.5 (peek)"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
       ],
       "default": "2"
     },
@@ -247,6 +259,78 @@
       "step": 4,
       "unit": "px",
       "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "words",
+          "label": "Split by words"
+        },
+        {
+          "value": "letters",
+          "label": "Split by letters"
+        }
+      ],
+      "default": "theme"
     }
   ],
   "blocks": [
@@ -277,11 +361,36 @@
     {
       "name": "BT Brand logos",
       "blocks": [
-        { "type": "logo", "settings": { "alt": "Brand 1" } },
-        { "type": "logo", "settings": { "alt": "Brand 2" } },
-        { "type": "logo", "settings": { "alt": "Brand 3" } },
-        { "type": "logo", "settings": { "alt": "Brand 4" } },
-        { "type": "logo", "settings": { "alt": "Brand 5" } }
+        {
+          "type": "logo",
+          "settings": {
+            "alt": "Brand 1"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "alt": "Brand 2"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "alt": "Brand 3"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "alt": "Brand 4"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "alt": "Brand 5"
+          }
+        }
       ]
     }
   ]

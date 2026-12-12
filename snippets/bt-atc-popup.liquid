@@ -1,4 +1,10 @@
-<bt-atc-popup class="bt-popup" hidden>
+{%- render 'bt-stylesheet', asset: 'bt-atc-popup.css', blocking: false -%}
+{%- assign bt_minimal_cart = false -%}
+{%- if settings.bt_cart_style == 'minimal-editorial-page' -%}
+  {%- assign bt_minimal_cart = true -%}
+  {%- render 'bt-stylesheet', asset: 'bt-cart-minimal.css', blocking: false -%}
+{%- endif -%}
+<bt-atc-popup class="bt-popup{% if bt_minimal_cart %} bt-atc-popup--minimal{% endif %}" hidden>
   <div class="bt-popup__overlay" data-bt-atc-close></div>
   <div
     class="bt-popup__dialog color-{{ settings.cart_color_scheme | default: 'scheme-1' }} gradient"
@@ -23,7 +29,7 @@
         <circle cx="12" cy="12" r="10"/>
         <path d="M8 12l2.5 2.5L16 9"/>
       </svg>
-      <h2 class="bt-popup__heading" id="BtAtcPopupTitle">Added to cart successfully</h2>
+      <h2 class="bt-popup__heading" id="BtAtcPopupTitle">{% if bt_minimal_cart %}Added to Bag{% else %}Added to cart successfully{% endif %}</h2>
     </div>
 
     <div class="bt-popup__product">
@@ -46,7 +52,7 @@
     </div>
 
     <div class="bt-popup__actions">
-      <a href="{{ routes.cart_url }}" class="bt-btn bt-drawer__btn-secondary">View cart</a>
+      <a href="{{ routes.cart_url }}" class="bt-btn bt-drawer__btn-secondary">{% if bt_minimal_cart %}View Bag{% else %}View cart{% endif %}</a>
       <a href="/checkout" class="bt-btn bt-drawer__btn-primary">Checkout</a>
     </div>
 

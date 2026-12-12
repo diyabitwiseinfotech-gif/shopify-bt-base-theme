@@ -1,3 +1,4 @@
+{{ 'bt-header.css' | asset_url | stylesheet_tag }}
 <link rel="stylesheet" href="{{ 'component-list-menu.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
@@ -13,7 +14,7 @@
 {%- endif -%}
 
 {%- if section.settings.menu_type_desktop == 'mega' -%}
-  <link rel="stylesheet" href="{{ 'component-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
+  {{ 'component-mega-menu.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
 
 <style>
@@ -170,27 +171,111 @@
       assign language_selector = true
     endif
 
+    capture bt_demo_key
+      render 'bt-demo-home-key'
+    endcapture
+    assign bt_demo_key = bt_demo_key | strip
+
+    assign bt_menu_mode = settings.bt_header_menu_source | default: 'contextual_shop'
+    assign bt_resolved_menu = blank
+    assign bt_resolved_fallback = blank
+    assign bt_shop_override_menu = blank
+    assign bt_shop_fallback_links = blank
+    assign bt_active_niche_key = bt_demo_key
+    if bt_active_niche_key == blank and settings.bt_kit_menu_handle != blank
+      assign bt_active_niche_key = settings.bt_kit_menu_handle | remove: '-menu' | strip
+      if bt_active_niche_key == 'automobiles'
+        assign bt_active_niche_key = 'auto'
+      endif
+    endif
+
+    if bt_demo_key != blank
+      assign k_menu = 'bt_demo_' | append: bt_demo_key | append: '_menu'
+      assign k_fb = 'bt_demo_' | append: bt_demo_key | append: '_fallback_links'
+      assign demo_ctx_menu = settings[k_menu]
+      if demo_ctx_menu == blank or demo_ctx_menu.links.size == 0
+        assign auto_menu_h = bt_demo_key | append: '-menu'
+        assign demo_ctx_menu = linklists[auto_menu_h]
+      endif
+      if bt_menu_mode == 'kit_auto'
+        assign bt_resolved_menu = demo_ctx_menu
+        if bt_resolved_menu == blank or bt_resolved_menu.links.size == 0
+          assign bt_resolved_menu = blank
+          assign bt_resolved_fallback = settings[k_fb]
+        endif
+      elsif bt_menu_mode == 'contextual_shop'
+        if demo_ctx_menu != blank and demo_ctx_menu.links.size > 0
+          assign bt_shop_override_menu = demo_ctx_menu
+        else
+          assign bt_shop_fallback_links = settings[k_fb]
+        endif
+      endif
+    else
+      if settings.bt_kit_menu_handle != blank
+        assign kit_ctx_menu = linklists[settings.bt_kit_menu_handle]
+      endif
+      if bt_menu_mode == 'kit_auto'
+        assign bt_resolved_menu = kit_ctx_menu
+        if bt_resolved_menu == blank or bt_resolved_menu.links.size == 0
+          assign bt_resolved_menu = blank
+          assign bt_resolved_fallback = settings.bt_kit_fallback_links
+        endif
+      elsif bt_menu_mode == 'contextual_shop'
+        if kit_ctx_menu != blank and kit_ctx_menu.links.size > 0
+          assign bt_shop_override_menu = kit_ctx_menu
+        else
+          assign bt_shop_fallback_links = settings.bt_kit_fallback_links
+        endif
+      endif
+    endif
+    if bt_resolved_menu != blank and bt_resolved_menu.links.size == 0
+      assign bt_resolved_menu = blank
+    endif
+
+    assign has_menu_active = false
+    if bt_resolved_menu != blank or bt_resolved_fallback != blank or section.settings.menu != blank
+      assign has_menu_active = true
+    endif
+
     assign resolved_bt_layout = section.settings.bt_header_layout | default: 'theme'
     if resolved_bt_layout == 'theme'
-      assign resolved_bt_layout = settings.bt_header_layout | default: 'logo-left-menu-center'
+      if bt_demo_key != blank
+        assign k_hdr = 'bt_demo_' | append: bt_demo_key | append: '_header_layout'
+        assign resolved_bt_layout = settings[k_hdr] | default: settings.bt_header_layout | default: 'logo-left-menu-center'
+      else
+        assign resolved_bt_layout = settings.bt_header_layout | default: 'logo-left-menu-center'
+      endif
     endif
 
     assign resolved_logo_position = section.settings.logo_position
-    if resolved_bt_layout == 'logo-centered'
+    if resolved_bt_layout == 'logo-centered' or resolved_bt_layout == 'stacked-editorial'
       assign resolved_logo_position = 'middle-center'
-    elsif resolved_bt_layout == 'logo-left' or resolved_bt_layout == 'logo-left-menu-center'
+    elsif resolved_bt_layout == 'logo-left' or resolved_bt_layout == 'logo-left-menu-center' or resolved_bt_layout == 'hud-pill-center' or resolved_bt_layout == 'vehicle-bar-header' or resolved_bt_layout == 'minimal-editorial-bar'
       assign resolved_logo_position = 'middle-left'
     endif
   -%}
-  <header class="header bt-header bt-header--{{ resolved_bt_layout }} header--{{ resolved_logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
+  {%- case resolved_bt_layout -%}
+    {%- when 'stacked-editorial' -%}
+      {{ 'bt-header-stacked.css' | asset_url | stylesheet_tag }}
+    {%- when 'hud-pill-center' -%}
+      {{ 'bt-header-hud.css' | asset_url | stylesheet_tag }}
+    {%- when 'vehicle-bar-header' -%}
+      {{ 'bt-header-vehicle.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'bt-header-vehicle.js' | asset_url }}" defer="defer"></script>
+    {%- when 'minimal-editorial-bar' -%}
+      {{ 'bt-header-minimal.css' | asset_url | stylesheet_tag }}
+  {%- endcase -%}
+  <header class="header bt-header bt-header--{{ resolved_bt_layout }} header--{{ resolved_logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if has_menu_active %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
     {%- liquid
       assign render_search_left = false
-      if resolved_logo_position == 'top-center' or section.settings.menu == blank or shop.customer_accounts_enabled
+      if resolved_logo_position == 'top-center' or has_menu_active == false or shop.customer_accounts_enabled
         assign render_search_left = true
       endif
 
-      if section.settings.menu != blank
-        render 'header-drawer', show_country_selector: country_selector, show_language_selector: language_selector, show_social_links: social_links
+      if bt_resolved_menu == blank and bt_resolved_fallback != blank
+        render 'bt-kit-menu-links', links_spec: bt_resolved_fallback, mode: 'drawer', section: section
+      elsif bt_resolved_menu != blank or section.settings.menu != blank
+        render 'header-drawer', menu_override: bt_resolved_menu, shop_menu_override: bt_shop_override_menu, shop_niche_key: bt_active_niche_key, shop_fallback_links: bt_shop_fallback_links, show_country_selector: country_selector, show_language_selector: language_selector, show_social_links: social_links
       endif
 
       if render_search_left
@@ -231,12 +316,18 @@
       {%- endif -%}
     {%- endif -%}
 
+    {%- if resolved_bt_layout == 'vehicle-bar-header' -%}
+      {%- render 'bt-header-vehicle-bar', vehicle_options: section.settings.bt_vehicle_options -%}
+    {%- endif -%}
+
     {%- liquid
-      if section.settings.menu != blank
+      if bt_resolved_menu == blank and bt_resolved_fallback != blank
+        render 'bt-kit-menu-links', links_spec: bt_resolved_fallback, mode: 'desktop', section: section
+      elsif bt_resolved_menu != blank or section.settings.menu != blank
         if section.settings.menu_type_desktop == 'dropdown'
-          render 'header-dropdown-menu'
+          render 'header-dropdown-menu', menu_override: bt_resolved_menu, shop_menu_override: bt_shop_override_menu, shop_niche_key: bt_active_niche_key, shop_fallback_links: bt_shop_fallback_links
         elsif section.settings.menu_type_desktop != 'drawer'
-          render 'header-mega-menu'
+          render 'header-mega-menu', menu_override: bt_resolved_menu, shop_menu_override: bt_shop_override_menu, shop_niche_key: bt_active_niche_key, shop_fallback_links: bt_shop_fallback_links
         endif
       endif
     %}
@@ -351,6 +442,9 @@
         {% else %}
           <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
         {% endif %}
+        {%- if resolved_bt_layout == 'minimal-editorial-bar' -%}
+          <span class="bt-header__bag-text small-hide medium-hide">BAG (<span data-bt-bag-count>{{ cart.item_count }}</span>)</span>
+        {%- endif -%}
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
         <div class="cart-count-bubble" data-bt-cart-count>
           {%- if cart.item_count < 100 -%}
@@ -364,6 +458,9 @@
     </div>
   </header>
 </{{ header_tag }}>
+{%- if bt_demo_key == blank and bt_menu_mode == 'contextual_shop' -%}
+  {%- render 'bt-demo-shop-templates', menu: section.settings.menu -%}
+{%- endif -%}
 
 {%- if settings.cart_type == 'notification' and settings.bt_enable_cart_drawer == false -%}
   {%- render 'cart-notification',
@@ -703,9 +800,20 @@
         { "value": "theme", "label": "Use theme setting" },
         { "value": "logo-left-menu-center", "label": "Logo left, centered menu" },
         { "value": "logo-left", "label": "Logo left" },
-        { "value": "logo-centered", "label": "Logo centered" }
+        { "value": "logo-centered", "label": "Logo centered" },
+        { "value": "stacked-editorial", "label": "Stacked editorial (centered logo over nav bar)" },
+        { "value": "hud-pill-center", "label": "HUD pill command bar" },
+        { "value": "vehicle-bar-header", "label": "Vehicle garage bar header" },
+        { "value": "minimal-editorial-bar", "label": "Minimal editorial monochrome bar" }
       ],
       "default": "theme"
+    },
+    {
+      "type": "textarea",
+      "id": "bt_vehicle_options",
+      "label": "Garage vehicles (Vehicle Bar)",
+      "info": "One vehicle per line using Label|collection-handle.",
+      "default": "2020-2024 Toyota Camry|toyota-camry\n2020-2024 Toyota RAV4|toyota-rav4\n2021-2024 Ford F-150|ford-f150\n2022-2024 Honda Civic|honda-civic"
     },
     {
       "type": "checkbox",

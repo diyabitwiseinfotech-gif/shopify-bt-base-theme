@@ -1,4 +1,8 @@
-{{ 'bt-swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-slider.css', blocking: bt_above_fold -%}
+{%- render 'bt-stylesheet', asset: 'bt-hero-slider.css', blocking: bt_above_fold -%}
+{%- render 'bt-stylesheet', asset: 'bt-swiper-bundle.min.css', blocking: bt_above_fold -%}
 <script src="{{ 'bt-swiper-bundle.min.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'bt-slider.js' | asset_url }}" defer="defer"></script>
 
@@ -7,7 +11,7 @@
   assign first_image = section.blocks.first.settings.image
   assign hero_style = section.settings.hero_style | default: 'full-width'
   assign use_container = false
-  if hero_style == 'contained' or section.settings.full_width == false
+  if hero_style == 'contained' or hero_style == 'framed-botanical' or hero_style == 'contained-garage' or section.settings.full_width == false
     assign use_container = true
   endif
 -%}
@@ -23,10 +27,11 @@
 }
 {%- endcapture -%}
 
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'none' -%}{%- endcapture -%}
 <div
-  class="bt-hero bt-hero--style-{{ hero_style }} bt-hero--{{ section.settings.slide_height }} bt-hero--mobile-{{ section.settings.mobile_height }}"
+  class="bt-hero bt-hero--style-{{ hero_style }} bt-hero--{{ section.settings.slide_height }} bt-hero--mobile-{{ section.settings.mobile_height }}{% if section.settings.hover_zoom %} bt-hero--zoom{% endif %}"
   id="bt-section-{{ section.id }}"
->
+  {{ bt_reveal }}>
   <div class="{% if use_container %}bt-container{% endif %}">
     <bt-swiper
       class="bt-hero__slider"
@@ -53,6 +58,7 @@
               <div
                 class="bt-hero__media"
                 style="{% if first_image != blank %}--bt-hero-aspect: {{ first_image.aspect_ratio }};{% endif %}{% if mobile_img != blank %} --bt-hero-mobile-aspect: {{ mobile_img.aspect_ratio }};{% endif %}"
+                {% render 'bt-parallax-attr', mode: section.settings.enable_parallax, depth: section.settings.parallax_depth %}
               >
                 {%- if desktop_img != blank -%}
                   {%- assign desktop_alt = desktop_img.alt | default: block.settings.large_heading | default: shop.name | escape -%}
@@ -95,7 +101,12 @@
                   {%- endif -%}
 
                   {%- if block.settings.large_heading != blank -%}
-                    <h2 class="bt-hero__heading">{{ block.settings.large_heading | escape }}</h2>
+                    {%- render 'bt-split-heading',
+                      tag: 'h2',
+                      class_name: 'bt-hero__heading',
+                      text: block.settings.large_heading,
+                      mode: section.settings.headline_animation
+                    -%}
                   {%- endif -%}
 
                   {%- if block.settings.text != blank -%}
@@ -166,9 +177,34 @@
       "id": "hero_style",
       "label": "Hero style",
       "options": [
-        { "value": "full-width", "label": "Full-width image" },
-        { "value": "split", "label": "Split (text + image)" },
-        { "value": "contained", "label": "Contained banner" }
+        {
+          "value": "full-width",
+          "label": "Full-width image"
+        },
+        {
+          "value": "split",
+          "label": "Split (text + image)"
+        },
+        {
+          "value": "contained",
+          "label": "Contained banner"
+        },
+        {
+          "value": "framed-botanical",
+          "label": "Framed botanical (rounded showcase)"
+        },
+        {
+          "value": "cinematic-fullbleed",
+          "label": "Cinematic full-bleed (dark HUD)"
+        },
+        {
+          "value": "contained-garage",
+          "label": "Contained garage (technical frame)"
+        },
+        {
+          "value": "oversized-lookbook",
+          "label": "Oversized editorial lookbook (85vh)"
+        }
       ],
       "default": "full-width"
     },
@@ -183,10 +219,22 @@
       "id": "slide_height",
       "label": "Desktop slide height",
       "options": [
-        { "value": "adapt", "label": "Adapt to first image" },
-        { "value": "small", "label": "Small (420px)" },
-        { "value": "medium", "label": "Medium (560px)" },
-        { "value": "large", "label": "Large (680px)" }
+        {
+          "value": "adapt",
+          "label": "Adapt to first image"
+        },
+        {
+          "value": "small",
+          "label": "Small (420px)"
+        },
+        {
+          "value": "medium",
+          "label": "Medium (560px)"
+        },
+        {
+          "value": "large",
+          "label": "Large (680px)"
+        }
       ],
       "default": "medium"
     },
@@ -195,9 +243,18 @@
       "id": "mobile_height",
       "label": "Mobile slide height",
       "options": [
-        { "value": "adapt", "label": "Adapt to image" },
-        { "value": "compact", "label": "Compact (380px)" },
-        { "value": "tall", "label": "Tall (480px)" }
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "compact",
+          "label": "Compact (380px)"
+        },
+        {
+          "value": "tall",
+          "label": "Tall (480px)"
+        }
       ],
       "default": "compact"
     },
@@ -206,8 +263,14 @@
       "id": "effect",
       "label": "Transition effect",
       "options": [
-        { "value": "slide", "label": "Slide" },
-        { "value": "fade", "label": "Fade" }
+        {
+          "value": "slide",
+          "label": "Slide"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        }
       ],
       "default": "slide"
     },
@@ -256,6 +319,12 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "hover_zoom",
+      "label": "Zoom image on hover",
+      "default": false
+    },
+    {
       "type": "header",
       "content": "Colors"
     },
@@ -276,6 +345,108 @@
       "id": "accessibility_label",
       "label": "Slider ARIA label",
       "default": "Featured banners"
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "words",
+          "label": "Split by words"
+        },
+        {
+          "value": "letters",
+          "label": "Split by letters"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "enable_parallax",
+      "label": "Image parallax (desktop by default)",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "on",
+          "label": "On"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "range",
+      "id": "parallax_depth",
+      "label": "Parallax depth",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 24
     }
   ],
   "blocks": [
@@ -327,9 +498,18 @@
           "id": "text_alignment",
           "label": "Text alignment",
           "options": [
-            { "value": "left", "label": "Left" },
-            { "value": "center", "label": "Center" },
-            { "value": "right", "label": "Right" }
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
           ],
           "default": "left"
         },

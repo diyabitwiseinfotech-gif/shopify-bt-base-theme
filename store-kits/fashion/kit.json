@@ -1,0 +1,27 @@
+{
+  "name": "fashion",
+  "defaultStyle": "minimal",
+  "defaultMotion": "subtle",
+  "structure": {
+    "bt_card_style": "lookbook-hover",
+    "bt_cart_style": "minimal-editorial-page",
+    "bt_enable_cart_drawer": true,
+    "bt_enable_atc_popup": true,
+    "cart_type": "notification",
+    "bt_header_layout": "minimal-editorial-bar",
+    "bt_footer_layout": "4-columns",
+    "bt_footer_tone": "light",
+    "bt_free_shipping_threshold": 200,
+    "bt_free_shipping_text": "Add [amount] more for complimentary courier delivery",
+    "bt_free_shipping_unlocked_text": "Complimentary courier delivery unlocked.",
+    "bt_kit_menu_handle": "fashion-menu",
+    "bt_kit_fallback_links": "Shop All|/collections/all :: Outerwear|/collections/outerwear; Knitwear & Tops|/collections/knitwear-tops; Trousers|/collections/trousers; Leather Goods|/collections/bags\nNew Arrivals|/collections/new-arrivals\nEditorial|/blogs/news\nAtelier|/pages/about"
+  },
+  "templates": [
+    "index.json",
+    "collection.json",
+    "product.json",
+    "blog.json",
+    "article.json"
+  ]
+}

@@ -1,0 +1,23 @@
+{%- comment -%}
+  Outputs data-bt-reveal="..." (and optional data-bt-delay) when site-wide motion is enabled.
+
+  Parameters:
+    animation - 'theme' | 'none' | 'fade' | 'fade-up' | 'slide-left' | 'slide-right' | 'mask' | 'scale' | 'stagger'
+    default_anim - Fallback reveal animation when animation is 'theme' (defaults to 'fade-up')
+    delay - Optional initial delay in ms
+{%- endcomment -%}
+{%- liquid
+  assign motion_lvl = settings.bt_motion_level | default: 'off'
+  if motion_lvl != 'off'
+    assign anim = animation | default: 'theme'
+    if anim == 'theme'
+      assign anim = default_anim | default: 'fade-up'
+    endif
+    if anim != blank and anim != 'none'
+      echo 'data-bt-reveal="' | append: anim | append: '"'
+      if delay != blank
+        echo ' data-bt-delay="' | append: delay | append: '"'
+      endif
+    endif
+  endif
+-%}

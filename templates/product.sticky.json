@@ -18,15 +18,6 @@
           "type": "price",
           "settings": {}
         },
-        "bt_countdown": {
-          "type": "bt_countdown",
-          "settings": {
-            "heading": "Limited time offer ends in:",
-            "end_date": "2027-12-31 23:59",
-            "only_on_sale": true,
-            "expired_text": "Offer ended"
-          }
-        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -45,6 +36,17 @@
             "show_gift_card_recipient": true
           }
         },
+        "bt_routine": {
+          "type": "bt_routine_builder",
+          "settings": {
+            "heading": "Complete Your 3-Step Routine",
+            "key_ingredients": "Ceramides, Squalane, Niacinamide",
+            "step_1_label": "Step 1 · Cleanse",
+            "step_2_label": "Step 2 · Treat",
+            "step_3_label": "Step 3 · Seal",
+            "button_label": "Add selected routine steps"
+          }
+        },
         "description": {
           "type": "description",
           "settings": {}
@@ -60,14 +62,15 @@
         "vendor",
         "title",
         "price",
-        "bt_countdown",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "bt_routine",
         "description",
         "share"
       ],
       "settings": {
+        "bt_product_layout": "sticky-routine",
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
         "media_size": "large",
@@ -83,25 +86,25 @@
         "padding_bottom": 24,
         "bt_enable_sticky_atc": true,
         "bt_enable_tabs": true,
-        "bt_tab_description_label": "Description",
-        "bt_tab_shipping_label": "Shipping & Returns",
-        "bt_tab_shipping_content": "<p>Orders typically process within 1–2 business days. Standard and express delivery options are available at checkout.</p>",
-        "bt_tab_reviews_label": "Reviews",
-        "bt_tab_reviews_content": "<p>Customer reviews will appear here once a reviews app or section is connected.</p>"
+        "bt_tab_description_label": "Active Formula",
+        "bt_tab_shipping_label": "Shipping & Refills",
+        "bt_tab_shipping_content": "<p>Packed in recyclable glass vessels and dispatched climate-neutrally within 1–2 business days.</p>",
+        "bt_tab_reviews_label": "Skin Diary",
+        "bt_tab_reviews_content": "<p>Customer routine notes will appear here once a reviews app or section is connected.</p>"
       }
     },
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "Pairs well with",
+        "heading": "Pairs well in your routine",
         "heading_size": "h2",
-        "products_to_show": 8,
-        "bt_use_carousel": true,
-        "bt_card_style": "default",
+        "products_to_show": 4,
+        "bt_use_carousel": false,
+        "bt_card_style": "editorial-swatch",
         "columns_desktop": 4,
         "columns_mobile": "2",
         "color_scheme": "scheme-1",
-        "image_ratio": "square",
+        "image_ratio": "portrait",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,

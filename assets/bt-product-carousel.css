@@ -1,0 +1,22 @@
+
+.bt-carousel__slider .swiper {
+    overflow: hidden;
+    padding: 0.4rem 0.2rem 1rem;
+}
+
+.bt-carousel__slide {
+    height: auto;
+}
+
+.bt-carousel__slider .bt-slider-arrow {
+    top: 38%;
+}
+
+.bt-carousel__slider .bt-slider-arrow--prev {
+    inset-inline-start: 0.6rem;
+}
+
+.bt-carousel__slider .bt-slider-arrow--next {
+    inset-inline-end: 0.6rem;
+}
+

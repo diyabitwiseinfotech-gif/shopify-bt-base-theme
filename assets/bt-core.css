@@ -1,0 +1,637 @@
+/* Global Base & Dawn Token Overrides */
+body {
+    font-family: var(--bt-font-body, var(--font-body-family));
+    font-size: var(--bt-base-font-size, 15px);
+    letter-spacing: normal;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5 {
+    font-family: var(--bt-font-heading, var(--font-heading-family));
+    font-weight: var(--bt-font-heading-weight, 600);
+    letter-spacing: var(--bt-heading-letter-spacing, 0px);
+}
+
+/* Container */
+.bt-container {
+    max-width: var(--bt-container-width);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+}
+
+/* Section Header */
+.bt-section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.4rem;
+}
+
+.bt-section-title {
+    margin: 0;
+}
+
+.bt-section-link {
+    font-size: 1.4rem;
+    color: inherit;
+    text-underline-offset: 0.3rem;
+}
+
+.bt-section-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* Buttons */
+.bt-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem 2.4rem;
+    border: var(--bt-border-width, 1px) solid var(--bt-accent-color, currentColor);
+    border-radius: var(--bt-button-radius);
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--bt-shadow-ui-btn, none);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+[data-bt-button-style='filled'] .bt-btn {
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    border-color: var(--bt-accent-color, rgb(var(--color-button)));
+    color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+[data-bt-button-style='filled'] .bt-btn:hover {
+    opacity: 0.86;
+}
+
+[data-bt-button-style='outline'] .bt-btn {
+    background: transparent;
+    border-color: var(--bt-accent-color, currentColor);
+    color: var(--bt-accent-color, currentColor);
+}
+
+[data-bt-button-style='outline'] .bt-btn:hover {
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    border-color: var(--bt-accent-color, rgb(var(--color-button)));
+    color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+[data-bt-button-style='underline'] .bt-btn {
+    background: transparent;
+    border-color: transparent;
+    border-bottom: 2px solid var(--bt-accent-color, currentColor);
+    border-radius: 0;
+    padding-inline: 0.2rem;
+    color: inherit;
+}
+
+[data-bt-button-style='underline'] .bt-btn:hover {
+    opacity: 0.72;
+}
+
+.bt-btn:hover {
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    border-color: var(--bt-accent-color, rgb(var(--color-button)));
+    color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+.bt-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.bt-btn--small {
+    padding: 0.7rem 1.4rem;
+    font-size: 1.3rem;
+}
+
+.bt-btn--disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Product grid (mobile-first: 375px -> 768px -> 1200px) */
+.bt-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--bt-cols-mobile, 2), minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+@media (min-width: 750px) {
+    .bt-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+    }
+}
+
+@media (min-width: 990px) {
+    .bt-grid {
+        grid-template-columns: repeat(var(--bt-cols-desktop, 4), minmax(0, 1fr));
+    }
+}
+
+
+/* Product Carousel */
+.bt-section-subtitle {
+    margin: 0.4rem 0 0;
+    font-size: 1.4rem;
+    opacity: 0.75;
+}
+
+/* Mini Cart Drawer & Free Shipping Bar */
+body.bt-drawer-open {
+    overflow: hidden;
+}
+
+.bt-drawer[hidden],
+.bt-popup[hidden] {
+    display: none;
+}
+
+/* Shared Modal & Primary Action Utilities */
+
+.bt-drawer__close,
+.bt-popup__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.bt-drawer__close svg,
+.bt-popup__close svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.bt-drawer__close:focus-visible,
+.bt-popup__close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.bt-drawer__btn-primary {
+    background: rgb(var(--color-button));
+    border-color: rgb(var(--color-button));
+    color: rgb(var(--color-button-text));
+    text-align: center;
+}
+
+.bt-drawer__btn-primary:hover {
+    opacity: 0.9;
+}
+
+.bt-drawer__btn-secondary {
+    text-align: center;
+}
+
+.bt-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.bt-popup__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.bt-popup__dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 44rem;
+    padding: 2.4rem;
+    border: var(--bt-panel-border-width, 0px) solid var(--bt-border-color, transparent);
+    border-radius: var(--bt-card-radius, 6px);
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    box-shadow: var(--bt-shadow-ui-overlay, 0 16px 48px rgba(0, 0, 0, 0.22));
+}
+
+/* Step 18: Shared Page Templates (Cart, Search, 404, Account, Blog, Article, Contact, FAQ) */
+.bt-container--narrow {
+    max-width: 84rem;
+}
+
+.page-width {
+    max-width: var(--bt-container-width);
+}
+
+.cart__checkout-button,
+.template-search .search__button,
+.contact__button .button,
+.customer button {
+    border-radius: var(--bt-button-radius);
+}
+
+/* Account / Login (Legacy & New Customer Accounts) */
+.customer:not(.account):not(.order) {
+    max-width: 48rem;
+    margin: 4rem auto;
+    padding: 3rem 2.4rem;
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
+    border-radius: var(--bt-card-radius, 6px);
+    background: rgb(var(--color-background));
+}
+
+.customer .field input {
+    border-radius: var(--bt-button-radius);
+}
+
+
+/* Accessibility: Unified Focus Rings & Muted Contrast Helpers */
+.bt-topbar a:focus-visible,
+.bt-topbar__currency select:focus-visible,
+.bt-qty__btn:focus-visible,
+.bt-qty__input:focus-visible,
+.bt-cart-item__remove:focus-visible,
+.bt-popup__drawer-link:focus-visible,
+.bt-compare-table__remove:focus-visible,
+.bt-size-chart-link:focus-visible,
+.bt-nl-popup__dismiss input:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.bt-cat-card__count,
+.bt-blog-card__meta,
+.bt-cart-item__variant,
+.bt-cart-item__remove,
+.bt-footer__empty-hint,
+.bt-section-subtitle {
+    opacity: 0.78;
+}
+
+/* Dawn Global Typography, Button Style & Border Token Overrides */
+.text-body {
+    font-family: var(--bt-font-body, var(--font-body-family));
+    font-size: var(--bt-base-font-size, 15px);
+    letter-spacing: normal;
+}
+
+html[data-bt-button-style='outline'] .button:not(.button--tertiary) {
+    background: transparent;
+    color: var(--bt-accent-color, rgb(var(--color-foreground)));
+    border: 1px solid var(--bt-accent-color, currentColor);
+}
+
+html[data-bt-button-style='outline'] .button:not(.button--tertiary)::after {
+    box-shadow: none;
+}
+
+html[data-bt-button-style='outline'] .button:not(.button--tertiary):not([disabled]):hover {
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+html[data-bt-button-style='underline'] .button:not(.button--tertiary) {
+    background: transparent;
+    color: inherit;
+    min-width: 0;
+    min-height: auto;
+    padding: 0.6rem 0.2rem;
+    border: 0;
+    border-bottom: 2px solid var(--bt-accent-color, currentColor);
+    border-radius: 0;
+}
+
+html[data-bt-button-style='underline'] .button:not(.button--tertiary)::after {
+    box-shadow: none;
+    display: none;
+}
+
+html[data-bt-button-style='underline'] .button:not(.button--tertiary):not([disabled]):hover {
+    opacity: 0.72;
+}
+
+/* Shared Surfaces & Section Header Modifiers */
+.bt-surface--secondary {
+    background: var(--bt-secondary-color, #f5f5f5);
+}
+
+.bt-surface--accent {
+    background: var(--bt-accent-color, #111111);
+    color: var(--bt-accent-text-color, #ffffff);
+}
+
+.bt-section-header--center {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.bt-section-header--left {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: start;
+}
+
+.bt-section-header--row {
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+
+/* Reusable Section Heading (Area 4) */
+.bt-section-heading {
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 2.8rem;
+}
+
+.bt-section-heading__copy {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.bt-section-heading__eyebrow {
+    margin: 0 0 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-section-heading .bt-section-title {
+    margin: 0;
+    position: relative;
+}
+
+.bt-section-subtitle {
+    margin: 0.75rem 0 0;
+    font-size: 1.5rem;
+    line-height: 1.55;
+    color: rgba(var(--color-foreground), 0.74);
+    max-width: 62ch;
+}
+
+.bt-section-subtitle p {
+    margin: 0;
+}
+
+.bt-section-heading--align-center {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.2rem;
+}
+
+.bt-section-heading--align-center .bt-section-heading__copy {
+    width: 100%;
+}
+
+.bt-section-heading--align-center .bt-section-subtitle {
+    margin-inline: auto;
+}
+
+.bt-section-heading--underline-accent .bt-section-title::after {
+    content: '';
+    display: block;
+    width: 4.8rem;
+    height: 0.3rem;
+    margin-top: 0.9rem;
+    background: var(--bt-accent-color, rgb(var(--color-button)));
+    border-radius: 99px;
+}
+
+.bt-section-heading--align-center.bt-section-heading--underline-accent .bt-section-title::after {
+    margin-inline: auto;
+}
+
+.bt-section-heading--centered-subtitle {
+    margin-bottom: 3.2rem;
+}
+
+.bt-section-heading--centered-subtitle .bt-section-subtitle {
+    font-size: 1.6rem;
+    margin-top: 0.9rem;
+}
+
+.bt-section-heading .bt-section-link {
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.35rem;
+    white-space: nowrap;
+    transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.bt-section-heading .bt-section-link:hover {
+    color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-tabs__header .bt-section-heading,
+.bt-deals-countdown__copy .bt-section-heading,
+.bt-vehicle-finder__header .bt-section-heading,
+.bt-faq__header .bt-section-heading {
+    margin-bottom: 0;
+}
+
+.bt-vehicle-finder__header .bt-section-heading--align-center .bt-section-title::after {
+    margin-inline: auto;
+}
+
+
+/* Global Border, Shadow, Hover & Press Style Tokens (Step B) */
+
+
+html[data-bt-shadow-style='hard'] .shopify-section-header-sticky .header-wrapper {
+    box-shadow: var(--bt-shadow-sm, none);
+}
+
+html[data-bt-shadow-style='hard'][data-bt-button-style='filled'] .bt-btn,
+html[data-bt-shadow-style='hard'][data-bt-button-style='filled'] .button:not(.button--tertiary) {
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, currentColor);
+    box-shadow: var(--bt-shadow-ui-btn, none);
+}
+
+html[data-bt-shadow-style='hard'] .button:not(.button--tertiary),
+html[data-bt-shadow-style='hard'] .bt-compare-fab {
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, currentColor);
+    border-radius: var(--bt-button-radius);
+    box-shadow: var(--bt-shadow-ui-btn, none);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+html[data-bt-shadow-style='hard'] .button:not(.button--tertiary)::after {
+    display: none;
+}
+
+html[data-bt-shadow-style='hard'] .field__input,
+html[data-bt-shadow-style='hard'] .select__select,
+html[data-bt-shadow-style='hard'] .customer .field input,
+html[data-bt-shadow-style='hard'] .contact .field__input,
+html[data-bt-shadow-style='hard'] .contact .text-area {
+    border: var(--bt-border-width, 1px) solid var(--bt-border-color, currentColor);
+    border-radius: var(--bt-button-radius);
+    box-shadow: var(--bt-shadow-ui-input, none);
+}
+
+html[data-bt-shadow-style='hard'] .field::after,
+html[data-bt-shadow-style='hard'] .select::after {
+    display: none;
+}
+
+
+html[data-bt-button-hover='lift'] .bt-btn:hover,
+html[data-bt-button-hover='lift'] .bt-hero__btn:hover,
+html[data-bt-button-hover='lift'] .bt-promo__btn:hover,
+html[data-bt-button-hover='lift'] .bt-compare-fab:hover,
+html[data-bt-button-hover='lift'] .bt-tabs__tab:hover,
+html[data-bt-button-hover='lift'] .button:not(.button--tertiary):not([disabled]):hover {
+    transform: translate(var(--bt-hover-x, 0px), var(--bt-hover-y, -2px));
+    opacity: 1;
+}
+
+html[data-bt-button-hover='lift-shadow'] .bt-btn:hover,
+html[data-bt-button-hover='lift-shadow'] .bt-hero__btn:hover,
+html[data-bt-button-hover='lift-shadow'] .bt-promo__btn:hover,
+html[data-bt-button-hover='lift-shadow'] .bt-compare-fab:hover,
+html[data-bt-button-hover='lift-shadow'] .bt-tabs__tab:hover,
+html[data-bt-button-hover='lift-shadow'] .button:not(.button--tertiary):not([disabled]):hover {
+    transform: translate(var(--bt-hover-x, 0px), var(--bt-hover-y, -2px));
+    box-shadow: var(--bt-shadow-lg, none);
+    opacity: 1;
+}
+
+html[data-bt-button-press='press'] .bt-btn:active:not([disabled]),
+html[data-bt-button-press='press'] .bt-hero__btn:active:not([disabled]),
+html[data-bt-button-press='press'] .bt-promo__btn:active:not([disabled]),
+html[data-bt-button-press='press'] .bt-compare-fab:active:not([disabled]),
+html[data-bt-button-press='press'] .bt-tabs__tab:active:not([disabled]),
+html[data-bt-button-press='press'] .bt-card__tool-btn:active:not([disabled]),
+html[data-bt-button-press='press'] .button:not(.button--tertiary):active:not([disabled]) {
+    transform: translate(var(--bt-press-x, 3px), var(--bt-press-y, 3px));
+    box-shadow: none;
+}
+
+html[data-bt-card-hover='lift'] .bt-card:hover,
+html[data-bt-card-hover='lift'] .bt-card:focus-within,
+html[data-bt-card-hover='lift'] .bt-benefit-card:hover,
+html[data-bt-card-hover='lift'] .bt-testimonial-card:hover {
+    transform: translate(var(--bt-hover-x, 0px), var(--bt-hover-y, -2px));
+}
+
+html[data-bt-card-hover='lift-shadow'] .bt-card:hover,
+html[data-bt-card-hover='lift-shadow'] .bt-card:focus-within,
+html[data-bt-card-hover='lift-shadow'] .bt-benefit-card:hover,
+html[data-bt-card-hover='lift-shadow'] .bt-testimonial-card:hover {
+    transform: translate(var(--bt-hover-x, 0px), var(--bt-hover-y, -2px));
+    box-shadow: var(--bt-shadow-lg, 0 12px 28px rgba(var(--color-shadow), 0.14));
+}
+
+/* Hard-Shadow / Neubrutalist High-Visibility Keyboard Focus (Step C) */
+html[data-bt-shadow-style='hard'] a:focus-visible,
+html[data-bt-shadow-style='hard'] button:focus-visible,
+html[data-bt-shadow-style='hard'] input:focus-visible,
+html[data-bt-shadow-style='hard'] select:focus-visible,
+html[data-bt-shadow-style='hard'] textarea:focus-visible,
+html[data-bt-shadow-style='hard'] summary:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-btn:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-hero__btn:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-promo__btn:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-tabs__tab:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-card__tool-btn:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-compare-fab:focus-visible,
+html[data-bt-shadow-style='hard'] .button:focus-visible {
+    outline: 3px solid var(--bt-accent-color, #0047ff);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 3px rgb(var(--color-background)), var(--bt-shadow-ui-btn, 0 0 0 3px rgb(var(--color-background)));
+    position: relative;
+    z-index: 4;
+}
+
+html[data-bt-shadow-style='hard'] .bt-surface--accent a:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-surface--accent button:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-surface--accent select:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-surface--accent .bt-btn:focus-visible {
+    outline-color: var(--bt-accent-text-color, #ffffff);
+}
+
+html[data-bt-shadow-style='hard'] .bt-card__link:focus-visible {
+    outline: 4px solid var(--bt-accent-color, #0047ff);
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 6px rgb(var(--color-background));
+}
+
+
+/* Calmer Transactional Pages (Step D: Cart & Account) */
+.bt-calm-transactional {
+    --bt-border-width: min(var(--bt-raw-border-width, 1px), 1px);
+    --bt-panel-border-width: var(--bt-border-width);
+    --bt-card-shadow: none;
+    --bt-shadow-sm: none;
+    --bt-shadow-md: none;
+    --bt-shadow-lg: none;
+    --bt-shadow-ui-btn: none;
+    --bt-shadow-ui-input: none;
+    --bt-shadow-ui-badge: none;
+    --bt-shadow-ui-overlay: none;
+}
+
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .bt-btn,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .button:not(.button--tertiary),
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .field__input,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .select__select,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .customer .field input,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .bt-qty,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .bt-card--bordered,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .bt-card--standard,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .bt-card--overlay {
+    border-width: min(var(--bt-raw-border-width, 1px), 1px);
+    box-shadow: none;
+}
+
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .bt-btn:hover,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .button:not(.button--tertiary):not([disabled]):hover,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .bt-card:hover,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .bt-btn:active,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .button:not(.button--tertiary):active {
+    transform: none;
+    box-shadow: none;
+}
+
+html[data-bt-shadow-style='hard'] .bt-calm-transactional a:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional button:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional input:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional select:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .bt-btn:focus-visible,
+html[data-bt-shadow-style='hard'] .bt-calm-transactional .button:focus-visible {
+    outline: 2px solid var(--bt-accent-color, currentColor);
+    outline-offset: 2px;
+    box-shadow: none;
+}

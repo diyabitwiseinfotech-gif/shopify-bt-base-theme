@@ -1,0 +1,33 @@
+{%- comment -%}
+  Conditional CSS & JS assets for main-product layout variants and BT product features.
+  Params: bt_prod_layout, section
+{%- endcomment -%}
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-product-page.css', blocking: bt_above_fold -%}
+{%- render 'bt-stylesheet', asset: 'bt-wishlist.css', blocking: false -%}
+{%- case bt_prod_layout -%}
+  {%- when 'roastery' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-product-roastery.css', blocking: false -%}
+  {%- when 'sticky-routine' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-product-routine.css', blocking: false -%}
+  {%- when 'hud-showcase' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-product-hud.css', blocking: false -%}
+  {%- when 'garage-spec' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-product-garage.css', blocking: false -%}
+  {%- when 'stacked-atelier' -%}
+    {%- render 'bt-stylesheet', asset: 'bt-product-stacked.css', blocking: false -%}
+{%- endcase -%}
+<script src="{{ 'bt-product.js' | asset_url }}" defer="defer"></script>
+{%- if bt_prod_layout == 'roastery' or bt_prod_layout == 'sticky-routine' -%}
+  <script src="{{ 'bt-product-builders.js' | asset_url }}" defer="defer"></script>
+{%- elsif bt_prod_layout == 'garage-spec' -%}
+  <script src="{{ 'bt-header-vehicle.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{%- if section.settings.bt_enable_tabs -%}
+  <script src="{{ 'bt-tabs.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{%- assign bt_countdown_blocks = section.blocks | where: 'type', 'bt_countdown' -%}
+{%- if bt_countdown_blocks.size > 0 -%}
+  <script src="{{ 'bt-countdown.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

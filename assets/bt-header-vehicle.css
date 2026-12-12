@@ -1,0 +1,64 @@
+/* Header Variant: Vehicle Garage Finder Bar */
+@media screen and (min-width: 990px) {
+  .bt-header.bt-header--vehicle-bar-header:not(.drawer-menu) {
+    grid-template-areas:
+      'heading vehicle icons'
+      'navigation navigation navigation';
+    grid-template-columns: auto 1fr auto;
+    column-gap: 2rem;
+    row-gap: 0.8rem;
+  }
+
+  .bt-header.bt-header--vehicle-bar-header:not(.drawer-menu) .header__inline-menu {
+    grid-area: navigation;
+    border-top: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+    padding-top: 0.6rem;
+  }
+}
+
+.bt-header-vehicle {
+  grid-area: vehicle;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  border-radius: var(--bt-border-radius, 4px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  max-width: 54rem;
+}
+
+.bt-header-vehicle__label {
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.bt-header-vehicle__select {
+  flex: 1;
+  min-width: 0;
+  height: 3.2rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.2));
+  border-radius: var(--bt-button-radius, 4px);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-size: 1.25rem;
+}
+
+.bt-header-vehicle__go {
+  height: 3.2rem;
+  padding: 0 1.2rem;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 989px) {
+  .bt-header-vehicle {
+    grid-column: 1 / -1;
+    order: 4;
+    width: 100%;
+    margin-top: 0.6rem;
+  }
+}

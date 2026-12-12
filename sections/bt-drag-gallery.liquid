@@ -1,0 +1,410 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-drag-gallery.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-drag-gallery.js' | asset_url }}" defer="defer"></script>
+
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
+
+<div
+  class="bt-drag-gallery bt-drag-gallery--caption-{{ section.settings.caption_style }}"
+  id="bt-section-{{ section.id }}"
+  data-bt-drag-gallery
+  style="--bt-dg-cols: {{ section.settings.columns_mobile }}; --bt-dg-cols-tablet: 2.4; --bt-dg-cols-desktop: {{ section.settings.columns_desktop }}; --bt-dg-gap: {{ section.settings.gap }}px; --bt-dg-ratio: {{ section.settings.aspect_ratio }};"
+  {{ bt_reveal }}
+>
+  <div class="bt-container">
+    <div class="bt-drag-gallery__header-row">
+      {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+        {%- render 'bt-section-heading',
+          title: section.settings.heading,
+          subtitle: section.settings.subheading,
+          headline_animation: section.settings.headline_animation
+        -%}
+      {%- endif -%}
+
+      {%- if section.settings.show_arrows and section.blocks.size > 1 -%}
+        <div class="bt-drag-gallery__controls">
+          <span class="bt-drag-gallery__status" data-bt-drag-status aria-live="polite">1 / {{ section.blocks.size }}</span>
+          <button
+            type="button"
+            class="bt-drag-gallery__btn"
+            data-bt-drag-prev
+            aria-label="Previous gallery item"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button
+            type="button"
+            class="bt-drag-gallery__btn"
+            data-bt-drag-next
+            aria-label="Next gallery item"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div
+      class="bt-drag-gallery__viewport"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="{{ section.settings.heading | default: 'Interactive image gallery' | escape }}"
+      tabindex="0"
+      data-bt-drag-viewport
+    >
+      <div class="bt-drag-gallery__track" data-bt-drag-track>
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <figure class="bt-drag-gallery__slide" data-bt-drag-slide {{ block.shopify_attributes }}>
+              <div class="bt-drag-gallery__card">
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}" class="bt-drag-gallery__link">
+                {%- endif -%}
+
+                <div class="bt-drag-gallery__media">
+                  {%- if block.settings.image != blank -%}
+                    {%- assign slide_alt = block.settings.image.alt | default: block.settings.caption | default: shop.name | escape -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 900
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '360, 540, 720, 900',
+                        sizes: '(min-width: 990px) 33vw, (min-width: 750px) 45vw, 80vw',
+                        alt: slide_alt,
+                        class: 'bt-drag-gallery__img',
+                        draggable: 'false'
+                    }}
+                  {%- else -%}
+                    {%- assign ph_idx = forloop.index | minus: 1 | modulo: 4 | plus: 1 -%}
+                    {{ 'collection-' | append: ph_idx | placeholder_svg_tag: 'bt-drag-gallery__img' }}
+                  {%- endif -%}
+                </div>
+
+                {%- if section.settings.caption_style != 'hidden' -%}
+                  {%- if block.settings.caption != blank or block.settings.subcaption != blank -%}
+                    <figcaption class="bt-drag-gallery__caption">
+                      {%- if block.settings.caption != blank -%}
+                        <p class="bt-drag-gallery__caption-title">{{ block.settings.caption | escape }}</p>
+                      {%- endif -%}
+                      {%- if block.settings.subcaption != blank -%}
+                        <p class="bt-drag-gallery__caption-sub">{{ block.settings.subcaption | escape }}</p>
+                      {%- endif -%}
+                    </figcaption>
+                  {%- endif -%}
+                {%- endif -%}
+
+                {%- if block.settings.link != blank -%}
+                  </a>
+                {%- endif -%}
+              </div>
+            </figure>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% style %}
+  #bt-section-{{ section.id }} {
+    {%- if section.settings.use_custom_spacing -%}
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    {%- else -%}
+      padding-top: var(--bt-section-spacing-mobile);
+      padding-bottom: var(--bt-section-spacing-mobile);
+    {%- endif -%}
+  }
+  {%- unless section.settings.use_custom_spacing -%}
+    @media screen and (min-width: 750px) {
+      #bt-section-{{ section.id }} {
+        padding-top: var(--bt-section-spacing);
+        padding-bottom: var(--bt-section-spacing);
+      }
+    }
+  {%- endunless -%}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "BT Drag Gallery",
+  "tag": "section",
+  "class": "bt-drag-gallery-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Lookbook Gallery"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Drag, swipe, or use arrow keys to explore"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Image aspect ratio",
+      "options": [
+        {
+          "value": "3 / 4",
+          "label": "Portrait (3:4)"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Editorial (4:5)"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "4 / 3",
+          "label": "Landscape (4:3)"
+        },
+        {
+          "value": "16 / 10",
+          "label": "Wide (16:10)"
+        }
+      ],
+      "default": "4 / 5"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Visible cards (desktop)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Visible cards (mobile)",
+      "options": [
+        {
+          "value": "1.2",
+          "label": "1 + peek"
+        },
+        {
+          "value": "1.5",
+          "label": "1.5 cards"
+        },
+        {
+          "value": "2",
+          "label": "2 cards"
+        }
+      ],
+      "default": "1.2"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between cards",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "caption_style",
+      "label": "Caption layout",
+      "options": [
+        {
+          "value": "below",
+          "label": "Below image"
+        },
+        {
+          "value": "overlay",
+          "label": "Overlay on image"
+        },
+        {
+          "value": "hidden",
+          "label": "Hidden"
+        }
+      ],
+      "default": "below"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show keyboard / button controls",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_spacing",
+      "label": "Override global section spacing",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide right"
+        },
+        {
+          "value": "mask",
+          "label": "Mask reveal"
+        },
+        {
+          "value": "scale",
+          "label": "Scale"
+        },
+        {
+          "value": "stagger",
+          "label": "Stagger items"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline split animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Use motion preset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "words",
+          "label": "Split by words"
+        },
+        {
+          "value": "letters",
+          "label": "Split by letters"
+        }
+      ],
+      "default": "theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Gallery image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption title",
+          "default": "Gallery Highlight"
+        },
+        {
+          "type": "text",
+          "id": "subcaption",
+          "label": "Caption subtitle"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Optional link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Drag Gallery",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "caption": "Editorial Look 01",
+            "subcaption": "Seasonal essentials"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "caption": "Editorial Look 02",
+            "subcaption": "Studio craftsmanship"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "caption": "Editorial Look 03",
+            "subcaption": "Built for daily wear"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "caption": "Editorial Look 04",
+            "subcaption": "Limited release"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

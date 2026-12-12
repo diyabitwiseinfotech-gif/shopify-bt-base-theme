@@ -1,0 +1,80 @@
+/* Product Page Layout: Beauty Sticky Info + Routine Builder */
+.bt-product-layout--sticky-routine .product__media-wrapper .product__media {
+  border-radius: var(--bt-border-radius, 14px);
+}
+
+.bt-routine-builder {
+  margin-block: 1.8rem;
+  padding: 1.6rem;
+  border-radius: var(--bt-border-radius, 14px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+}
+
+.bt-routine-actives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.bt-routine-active-pill {
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: rgb(var(--color-background));
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+  color: var(--bt-accent-color, #9B5B53);
+}
+
+.bt-routine-builder__title {
+  margin: 0 0 1.2rem;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.bt-routine-builder__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+}
+
+.bt-routine-item__label {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  border-radius: calc(var(--bt-border-radius, 14px) * 0.6);
+  background: rgb(var(--color-background));
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
+  cursor: pointer;
+  font-size: 1.3rem;
+}
+
+.bt-routine-item__step {
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--bt-accent-color, #9B5B53);
+}
+
+.bt-routine-item__price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-routine-builder__btn {
+  width: 100%;
+}
+
+.bt-routine-builder__hint {
+  margin: 0;
+  font-size: 1.25rem;
+  opacity: 0.72;
+}

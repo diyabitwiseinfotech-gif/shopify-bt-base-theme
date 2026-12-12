@@ -1,20 +1,19 @@
-{% doc %}
+{% comment %}theme-check-disable UndefinedObject{% endcomment %}
+{%- comment -%}
   Renders the header drawer menu.
 
-  @param {boolean} [show_country_selector] - Whether to show the country selector. Defaults to `false`.
-  @param {boolean} [show_language_selector] - Whether to show the language selector. Defaults to `false`.
-  @param {boolean} [show_social_links] - Whether to show links for configured social accounts. Defaults to `false`.
+  Parameters:
+    show_country_selector - Whether to show the country selector.
+    show_language_selector - Whether to show the language selector.
+    show_social_links - Whether to show links for configured social accounts.
+    section - Current header section context.
+    menu_override - Optional linklist override for kit or demo page menus.
+    shop_menu_override - Optional store-specific Shopify linklist shown inside Shop.
+    shop_niche_key - Optional active store/demo key used to scope Shop.
+    shop_fallback_links - Optional fallback link spec for Shop.
+{%- endcomment -%}
 
-  @param {object} [section] - The current header section context, supplied implicitly when rendered from that section and used for menu settings.
-
-  @example
-  {% render 'header-drawer',
-    show_country_selector: true,
-    show_language_selector: true,
-    show_social_links: true
-  %}
-{% enddoc %}
-
+{%- assign active_menu = menu_override | default: section.settings.menu -%}
 <header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
   <details id="Details-menu-drawer-container" class="menu-drawer-container">
     <summary
@@ -31,9 +30,26 @@
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation">
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
-              {%- for link in section.settings.menu.links -%}
+              {%- for link in active_menu.links -%}
                 <li>
-                  {%- if link.links != blank -%}
+                  {%- liquid
+                    assign link_title_lc = link.title | downcase | strip
+                    assign is_shop_link = false
+                    if shop_niche_key != blank
+                      if link.handle == 'shop' or link_title_lc == 'shop'
+                        assign is_shop_link = true
+                      endif
+                    endif
+                    assign link_has_submenu = false
+                    if link.links != blank
+                      assign link_has_submenu = true
+                    elsif is_shop_link
+                      if shop_menu_override != blank or shop_fallback_links != blank
+                        assign link_has_submenu = true
+                      endif
+                    endif
+                  -%}
+                  {%- if link_has_submenu -%}
                     <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
                       <summary
                         id="HeaderDrawer-{{ link.handle }}"
@@ -60,71 +76,7 @@
                             {{ link.title | escape }}
                           </button>
                           <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
-                            {%- for childlink in link.links -%}
-                              <li>
-                                {%- if childlink.links == blank -%}
-                                  <a
-                                    id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                    href="{{ childlink.url }}"
-                                    class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                    {% if childlink.current %}
-                                      aria-current="page"
-                                    {% endif %}
-                                  >
-                                    {{ childlink.title | escape }}
-                                  </a>
-                                {%- else -%}
-                                  <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
-                                    <summary
-                                      id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                      class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
-                                    >
-                                      {{ childlink.title | escape }}
-                                      <span class="svg-wrapper">
-                                        {{- 'icon-arrow.svg' | inline_asset_content -}}
-                                      </span>
-                                      <span class="svg-wrapper">
-                                        {{- 'icon-caret.svg' | inline_asset_content -}}
-                                      </span>
-                                    </summary>
-                                    <div
-                                      id="childlink-{{ childlink.handle | escape }}"
-                                      class="menu-drawer__submenu has-submenu gradient motion-reduce"
-                                    >
-                                      <button
-                                        class="menu-drawer__close-button link link--text focus-inset"
-                                        aria-expanded="true"
-                                      >
-                                        <span class="svg-wrapper">
-                                          {{- 'icon-arrow.svg' | inline_asset_content -}}
-                                        </span>
-                                        {{ childlink.title | escape }}
-                                      </button>
-                                      <ul
-                                        class="menu-drawer__menu list-menu"
-                                        role="list"
-                                        tabindex="-1"
-                                      >
-                                        {%- for grandchildlink in childlink.links -%}
-                                          <li>
-                                            <a
-                                              id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                              href="{{ grandchildlink.url }}"
-                                              class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                              {% if grandchildlink.current %}
-                                                aria-current="page"
-                                              {% endif %}
-                                            >
-                                              {{ grandchildlink.title | escape }}
-                                            </a>
-                                          </li>
-                                        {%- endfor -%}
-                                      </ul>
-                                    </div>
-                                  </details>
-                                {%- endif -%}
-                              </li>
-                            {%- endfor -%}
+                            {%- render 'bt-shop-submenu-items', link: link, mode: 'drawer', shop_menu_override: shop_menu_override, shop_niche_key: shop_niche_key, shop_fallback_links: shop_fallback_links -%}
                           </ul>
                         </div>
                       </div>

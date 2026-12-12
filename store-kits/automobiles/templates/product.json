@@ -1,21 +1,11 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
+        "sku": {
+          "type": "sku",
           "settings": {
-            "text": "{{ product.vendor }}",
             "text_style": "uppercase"
           }
         },
@@ -27,28 +17,17 @@
           "type": "price",
           "settings": {}
         },
-        "bt_countdown": {
-          "type": "bt_countdown",
+        "bt_fitment": {
+          "type": "bt_fitment_badge",
           "settings": {
-            "heading": "Limited time offer ends in:",
-            "end_date": "2027-12-31 23:59",
-            "only_on_sale": true,
-            "expired_text": "Offer ended"
+            "empty_text": "Select your vehicle in the header garage bar to verify direct fitment."
           }
         },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
             "picker_type": "button",
-            "swatch_shape": "circle"
-          }
-        },
-        "bt_size_chart": {
-          "type": "bt_size_chart",
-          "settings": {
-            "link_label": "Size chart",
-            "heading": "Size Guide",
-            "content": "<p>Use standard measurements to select your preferred fit. Contact support if you need sizing assistance.</p>"
+            "swatch_shape": "none"
           }
         },
         "quantity_selector": {
@@ -58,35 +37,40 @@
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
           }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
         },
         "share": {
           "type": "share",
           "settings": {
-            "share_label": "Share"
+            "share_label": "Share part SKU"
           }
         }
       },
       "block_order": [
-        "vendor",
+        "sku",
         "title",
         "price",
-        "bt_countdown",
+        "bt_fitment",
         "variant_picker",
-        "bt_size_chart",
         "quantity_selector",
         "buy_buttons",
+        "description",
         "share"
       ],
       "settings": {
+        "bt_product_layout": "garage-spec",
         "enable_sticky_info": false,
         "color_scheme": "scheme-1",
         "media_size": "medium",
         "constrain_to_viewport": true,
         "media_fit": "contain",
-        "gallery_layout": "thumbnail_slider",
+        "gallery_layout": "stacked",
         "mobile_thumbnails": "show",
         "media_position": "left",
         "image_zoom": "hover",
@@ -96,35 +80,28 @@
         "padding_bottom": 24,
         "bt_enable_sticky_atc": true,
         "bt_enable_tabs": true,
-        "bt_tab_description_label": "Description",
-        "bt_tab_shipping_label": "Shipping & Returns",
-        "bt_tab_shipping_content": "<p>Orders typically process within 1–2 business days. Standard and express delivery options are available at checkout.</p>",
-        "bt_tab_reviews_label": "Reviews",
-        "bt_tab_reviews_content": "<p>Customer reviews will appear here once a reviews app or section is connected.</p>"
-      }
-    },
-    "disclosures": {
-      "type": "disclosures",
-      "settings": {
-        "padding_top": 36,
-        "padding_bottom": 0
+        "bt_tab_description_label": "Fitment Matrix & Specs",
+        "bt_tab_shipping_label": "Warehouse & Core Returns",
+        "bt_tab_shipping_content": "<p>Stocked OEM and performance parts dispatch same day on orders placed before 2 PM. Unused parts qualify for 30-day core/fitment return.</p>",
+        "bt_tab_reviews_label": "12-Month Warranty & Installs",
+        "bt_tab_reviews_content": "<p>Every stocked component carries our 12-month workmanship and direct-fit guarantee.</p>"
       }
     },
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "You may also like",
+        "heading": "Compatible parts & service kits",
         "heading_size": "h2",
-        "products_to_show": 8,
-        "bt_use_carousel": true,
-        "bt_card_style": "default",
+        "products_to_show": 4,
+        "bt_use_carousel": false,
+        "bt_card_style": "spec-sheet",
         "columns_desktop": 4,
         "columns_mobile": "2",
         "color_scheme": "scheme-1",
-        "image_ratio": "square",
+        "image_ratio": "adapt",
         "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
+        "show_secondary_image": false,
+        "show_vendor": true,
         "show_rating": false,
         "padding_top": 36,
         "padding_bottom": 28
@@ -133,7 +110,6 @@
   },
   "order": [
     "main",
-    "disclosures",
     "related-products"
   ]
 }

@@ -1,0 +1,16 @@
+{%- liquid
+  if settings.bt_enable_demo_home_themes and template.name == 'page'
+    case template.suffix
+      when 'home-beauty', 'page-home-beauty'
+        echo 'beauty'
+      when 'home-auto', 'page-home-auto'
+        echo 'auto'
+      when 'home-games', 'page-home-games'
+        echo 'games'
+      when 'home-fashion', 'page-home-fashion'
+        echo 'fashion'
+      when 'home-coffee', 'page-home-coffee'
+        echo 'coffee'
+    endcase
+  endif
+-%}

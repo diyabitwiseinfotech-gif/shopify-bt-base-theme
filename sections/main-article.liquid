@@ -1,3 +1,7 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-blog-page.css', blocking: bt_above_fold -%}
+{%- if section.settings.bt_show_sidebar -%}{%- render 'bt-stylesheet', asset: 'bt-blog-sidebar.css', blocking: bt_above_fold -%}{%- endif -%}
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
 
 <article class="article-template{% if section.settings.bt_show_sidebar %} bt-article--has-sidebar{% endif %}">

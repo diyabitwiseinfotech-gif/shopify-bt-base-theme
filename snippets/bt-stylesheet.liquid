@@ -1,0 +1,18 @@
+{%- comment -%}
+  Loads a stylesheet blocking (above-the-fold) or non-blocking using preload +
+  media="print" onload with a noscript fallback (Dawn pattern).
+
+  Parameters:
+    asset - Asset filename (e.g. 'bt-benefits.css')
+    blocking - Boolean; true emits a blocking stylesheet_tag (default: false)
+{%- endcomment -%}
+{%- if blocking -%}
+  {{ asset | asset_url | stylesheet_tag }}
+{%- else -%}
+  {%- assign asset_href = asset | asset_url -%}
+  {% comment %}theme-check-disable AssetPreload{% endcomment %}
+  <link rel="preload" as="style" href="{{ asset_href }}">
+  {% comment %}theme-check-enable AssetPreload{% endcomment %}
+  <link rel="stylesheet" href="{{ asset_href }}" media="print" onload="this.media='all'">
+  <noscript>{{ asset | asset_url | stylesheet_tag }}</noscript>
+{%- endif -%}

@@ -1,0 +1,521 @@
+{%- render 'bt-stylesheet', asset: 'bt-scroll-path.css', blocking: false -%}
+<script src="{{ 'bt-scroll-path.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign is_full_vertical = false
+  if section.settings.placement_mode == 'full_page_vertical'
+    assign is_full_vertical = true
+  endif
+
+  assign vb_h = 260
+  assign desktop_path = 'M 40 140 Q 320 40 600 140 T 1160 120'
+  assign mobile_path = 'M 40 150 Q 600 60 1160 150'
+  assign auto_char_art = 'default-arrow'
+  assign auto_end_art = ''
+
+  if is_full_vertical
+    assign vb_h = 3200
+    assign desktop_path = 'M 140 80 C 1100 380, 100 940, 1040 1420 C 180 1920, 1100 2480, 180 3100'
+    assign mobile_path = 'M 1090 90 C 980 560, 1140 1180, 1020 1760 C 1140 2320, 990 2780, 1080 3110'
+  endif
+
+  case section.settings.path_preset
+    when 'coffee-pour'
+      assign auto_char_art = 'coffee-bean'
+      assign auto_end_art = 'coffee-cup'
+      if is_full_vertical
+        assign desktop_path = 'M 130 90 C 1090 420, 90 980, 1060 1520 C 160 2060, 1080 2640, 1020 3100'
+        assign mobile_path = 'M 1090 90 C 990 620, 1140 1320, 1010 1980 C 1140 2520, 1000 2880, 1070 3100'
+      else
+        assign desktop_path = 'M 60 55 C 240 40, 380 185, 620 130 C 820 85, 960 195, 1130 165'
+        assign mobile_path = 'M 50 75 C 360 65, 760 190, 1120 165'
+      endif
+    when 'beauty-drop'
+      assign auto_char_art = 'beauty-drop'
+      assign auto_end_art = 'beauty-bottle'
+      if is_full_vertical
+        assign desktop_path = 'M 1070 85 C 120 460, 1110 1060, 140 1640 C 1090 2200, 120 2740, 190 3105'
+        assign mobile_path = 'M 100 90 C 210 640, 70 1360, 200 2020 C 75 2560, 180 2900, 130 3105'
+      else
+        assign desktop_path = 'M 60 50 C 280 55, 360 205, 590 135 C 790 75, 920 205, 1130 175'
+        assign mobile_path = 'M 50 70 C 420 75, 780 195, 1120 175'
+      endif
+    when 'games-runner'
+      assign auto_char_art = 'games-runner'
+      assign auto_end_art = 'games-portal'
+      if is_full_vertical
+        assign desktop_path = 'M 110 110 L 1060 520 L 140 1040 L 1060 1560 L 140 2080 L 1060 2620 L 1020 3100'
+        assign mobile_path = 'M 1080 100 L 980 760 L 1110 1420 L 980 2080 L 1100 2700 L 1060 3100'
+      else
+        assign desktop_path = 'M 55 190 Q 170 95, 290 165 Q 430 60, 560 155 Q 700 50, 840 150 Q 980 65, 1130 130'
+        assign mobile_path = 'M 50 185 Q 320 80, 600 165 Q 880 80, 1120 140'
+      endif
+    when 'auto-road'
+      assign auto_char_art = 'auto-car'
+      assign auto_end_art = 'auto-flag'
+      if is_full_vertical
+        assign desktop_path = 'M 150 90 L 150 480 C 150 720, 1060 760, 1060 1040 L 1060 1560 C 1060 1840, 150 1920, 150 2220 L 150 2680 C 150 2920, 1020 2940, 1020 3100'
+        assign mobile_path = 'M 1080 90 L 1080 1100 C 1080 1460, 1010 1560, 1010 1960 L 1010 2680 C 1010 2900, 1070 2980, 1070 3100'
+      else
+        assign desktop_path = 'M 50 190 L 340 190 C 520 190, 630 85, 820 85 L 1130 85'
+        assign mobile_path = 'M 50 175 Q 600 130 1120 95'
+      endif
+    when 'fashion-ribbon'
+      assign auto_char_art = 'fashion-hanger'
+      assign auto_end_art = 'fashion-spool'
+      if is_full_vertical
+        assign desktop_path = 'M 1040 95 C 580 340, 120 760, 600 1120 C 1040 1450, 120 1760, 580 2180 C 1020 2560, 420 2880, 210 3105'
+        assign mobile_path = 'M 1070 95 C 940 620, 1140 1240, 990 1880 C 1130 2460, 1000 2840, 1060 3105'
+      else
+        assign desktop_path = 'M 60 195 C 240 195, 360 55, 540 105 C 680 145, 590 215, 490 155 C 400 100, 790 45, 1130 95'
+        assign mobile_path = 'M 50 185 C 380 185, 780 65, 1120 95'
+      endif
+    when 's-curve'
+      unless is_full_vertical
+        assign desktop_path = 'M 40 60 C 320 60, 420 210, 600 135 C 780 60, 880 210, 1160 200'
+        assign mobile_path = 'M 40 80 C 380 80, 820 200, 1160 190'
+      endunless
+    when 'arc'
+      unless is_full_vertical
+        assign desktop_path = 'M 40 210 Q 600 20 1160 210'
+        assign mobile_path = 'M 40 200 Q 600 60 1160 200'
+      endunless
+    when 'loop-drop'
+      unless is_full_vertical
+        assign desktop_path = 'M 40 70 C 260 60, 360 190, 560 140 C 700 105, 620 40, 520 95 C 440 140, 760 220, 1160 185'
+        assign mobile_path = 'M 40 80 Q 600 210 1160 185'
+      endunless
+    when 'road-lane'
+      unless is_full_vertical
+        assign desktop_path = 'M 40 175 L 360 175 C 520 175, 640 95, 820 95 L 1160 95'
+        assign mobile_path = 'M 40 155 Q 600 130 1160 110'
+      endunless
+  endcase
+
+  assign resolved_line_color = 'var(--bt-accent-color, #111111)'
+  case section.settings.line_color_token
+    when 'text'
+      assign resolved_line_color = 'var(--bt-text-color, rgb(var(--color-foreground)))'
+    when 'border'
+      assign resolved_line_color = 'var(--bt-border-color, rgba(var(--color-foreground), 0.25))'
+    when 'custom'
+      if section.settings.custom_line_color != blank
+        assign resolved_line_color = section.settings.custom_line_color
+      endif
+  endcase
+
+  assign first_char = section.blocks | where: 'type', 'character' | first
+  assign width_class = 'bt-container'
+  if is_full_vertical or section.settings.full_width
+    assign width_class = 'bt-scroll-path__full'
+  endif
+  assign line_opacity_dec = section.settings.line_opacity | default: 75 | times: 0.01
+-%}
+
+<section
+  class="bt-scroll-path bt-scroll-path--mode-{{ section.settings.placement_mode }} bt-scroll-path--depth-{{ section.settings.line_depth | default: 'behind_cards' | replace: 'behind_cards', 'behind' | replace: 'above_all', 'above' }}{% if section.settings.char_on_top %} bt-scroll-path--char-top{% endif %} bt-scroll-path--surface-{{ section.settings.surface_style }} bt-scroll-path--mobile-{{ section.settings.mobile_behavior }}"
+  id="bt-section-{{ section.id }}"
+  data-bt-scroll-path
+  data-full-page="{{ is_full_vertical }}"
+  data-vb-w="1200"
+  data-vb-h="{{ vb_h }}"
+  data-desktop-path="{{ desktop_path | escape }}"
+  data-mobile-path="{{ mobile_path | escape }}"
+  data-custom-path="{{ section.settings.custom_path | strip | escape }}"
+  data-scroll-start="{{ section.settings.scroll_start }}"
+  data-scroll-end="{{ section.settings.scroll_end }}"
+  data-follow-rot="{{ section.settings.follow_rotation }}"
+  data-rot-offset="{{ section.settings.rotation_offset }}"
+  data-draw-line="{{ section.settings.draw_line }}"
+  data-mobile-mode="{{ section.settings.mobile_behavior }}"
+  data-respect-global-off="{{ section.settings.respect_global_motion_off }}"
+  data-bt-css-scroll="{{ section.settings.css_scroll_enhance }}"
+  style="--bt-sp-py: {{ section.settings.padding_y }}px; --bt-sp-height: {{ section.settings.track_height }}px; --bt-sp-height-mobile: {{ section.settings.mobile_track_height }}px; --bt-sp-size: {{ section.settings.character_size }}px; --bt-sp-line-color: {{ resolved_line_color }}; --bt-sp-line-width: {{ section.settings.line_width }}; --bt-sp-line-opacity: {{ line_opacity_dec }};"
+>
+  <div class="{{ width_class }} bt-scroll-path__inner">
+    {%- if section.settings.placement_mode == 'band' -%}
+      {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+        <div class="bt-scroll-path__header">
+          {%- render 'bt-section-heading',
+            title: section.settings.heading,
+            subtitle: section.settings.subheading,
+            alignment: section.settings.heading_align
+          -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    <div class="bt-scroll-path__stage" aria-hidden="true">
+      <svg class="bt-scroll-path__svg" viewBox="0 0 1200 {{ vb_h }}" preserveAspectRatio="none">
+        {%- if section.settings.show_guide_track -%}
+          <path class="bt-scroll-path__track" data-bt-sp-track d="{{ section.settings.custom_path | strip | default: desktop_path | escape }}"></path>
+        {%- endif -%}
+        <path
+          class="bt-scroll-path__line{% if section.settings.line_style == 'dashed' %} bt-scroll-path__line--dashed{% endif %}"
+          data-bt-sp-path
+          d="{{ section.settings.custom_path | strip | default: desktop_path | escape }}"
+        ></path>
+      </svg>
+
+      <div
+        class="bt-scroll-path__char"
+        data-bt-sp-char
+        {% if first_char != blank %}{{ first_char.shopify_attributes }}{% endif %}
+      >
+        {%- if first_char != blank and first_char.settings.image != blank -%}
+          {%- assign img_w = section.settings.character_size | times: 2 -%}
+          {{
+            first_char.settings.image
+            | image_url: width: img_w
+            | image_tag:
+              loading: 'lazy',
+              widths: '64, 128, 192, 280',
+              sizes: '120px',
+              alt: ''
+          }}
+        {%- else -%}
+          {%- assign resolved_art = auto_char_art -%}
+          {%- if first_char != blank and first_char.settings.svg_preset != blank and first_char.settings.svg_preset != 'auto' -%}
+            {%- assign resolved_art = first_char.settings.svg_preset -%}
+          {%- endif -%}
+          {%- render 'bt-scroll-path-art', art: resolved_art -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_end_marker and auto_end_art != blank -%}
+        <div class="bt-scroll-path__end" data-bt-sp-end>
+          {%- render 'bt-scroll-path-art', art: auto_end_art -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.placement_mode == 'band' and section.settings.button_label != blank -%}
+      <div class="bt-scroll-path__cta">
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="bt-btn">
+          {{ section.settings.button_label | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BT Scroll Path",
+  "tag": "section",
+  "class": "bt-scroll-path-section",
+  "max_blocks": 1,
+  "settings": [
+    {
+      "type": "select",
+      "id": "placement_mode",
+      "label": "Section mode",
+      "options": [
+        { "value": "full_page_vertical", "label": "Full-page vertical scroll overlay" },
+        { "value": "band", "label": "Horizontal story band (with heading & CTA)" },
+        { "value": "compact", "label": "Compact horizontal divider" }
+      ],
+      "default": "full_page_vertical"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full-width path track (horizontal modes)",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "surface_style",
+      "label": "Background surface (horizontal modes)",
+      "options": [
+        { "value": "theme", "label": "Theme background" },
+        { "value": "secondary", "label": "Secondary" },
+        { "value": "accent", "label": "Accent" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (horizontal band mode)",
+      "default": "Crafted step by step"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subtitle (horizontal band mode)"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label (horizontal band mode)"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "SVG Path & Scroll Range"
+    },
+    {
+      "type": "select",
+      "id": "path_preset",
+      "label": "Path curve preset",
+      "options": [
+        { "value": "wave", "label": "Vertical winding wave" },
+        { "value": "coffee-pour", "label": "Coffee pour (bean to cup)" },
+        { "value": "beauty-drop", "label": "Beauty serum drop trail" },
+        { "value": "games-runner", "label": "Games pixel runner path" },
+        { "value": "auto-road", "label": "Automobiles highway curve" },
+        { "value": "fashion-ribbon", "label": "Fashion atelier ribbon" },
+        { "value": "s-curve", "label": "S-curve flow (horizontal)" },
+        { "value": "arc", "label": "Sweeping arc (horizontal)" },
+        { "value": "loop-drop", "label": "Organic loop (horizontal)" },
+        { "value": "road-lane", "label": "Stepped lane (horizontal)" }
+      ],
+      "default": "wave"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_path",
+      "label": "Custom SVG path (d attribute)",
+      "info": "Optional. Uses 1200x3200 viewBox in Full-page vertical mode, or 1200x260 in horizontal modes."
+    },
+    {
+      "type": "range",
+      "id": "scroll_start",
+      "label": "Scroll start (horizontal modes, % from top)",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 85
+    },
+    {
+      "type": "range",
+      "id": "scroll_end",
+      "label": "Scroll end (horizontal modes, % from top)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "checkbox",
+      "id": "follow_rotation",
+      "label": "Rotate character along path angle",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "rotation_offset",
+      "label": "Rotation angle offset",
+      "min": -180,
+      "max": 180,
+      "step": 15,
+      "unit": "deg",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "draw_line",
+      "label": "Draw line as character passes",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_guide_track",
+      "label": "Show faint guide track underneath",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_end_marker",
+      "label": "Show destination artwork at path end (signature presets)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "line_style",
+      "label": "Line stroke style",
+      "options": [
+        { "value": "solid", "label": "Solid (supports draw animation)" },
+        { "value": "dashed", "label": "Dashed" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "select",
+      "id": "line_color_token",
+      "label": "Line color (from design tokens)",
+      "options": [
+        { "value": "accent", "label": "Theme accent color" },
+        { "value": "text", "label": "Theme text color" },
+        { "value": "border", "label": "Theme border color" },
+        { "value": "custom", "label": "Custom color below" }
+      ],
+      "default": "accent"
+    },
+    {
+      "type": "color",
+      "id": "custom_line_color",
+      "label": "Custom line color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "line_width",
+      "label": "Line width",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "unit": "px",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "line_opacity",
+      "label": "Line opacity",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 65
+    },
+    {
+      "type": "select",
+      "id": "line_depth",
+      "label": "Path layer depth (full-page overlay)",
+      "options": [
+        { "value": "behind_cards", "label": "Behind cards, marquees & media (peeks in gaps)" },
+        { "value": "above_all", "label": "Above all sections" }
+      ],
+      "default": "behind_cards"
+    },
+    {
+      "type": "checkbox",
+      "id": "char_on_top",
+      "label": "Keep character visible above cards",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Size, Mobile & Motion Settings"
+    },
+    {
+      "type": "range",
+      "id": "character_size",
+      "label": "Character size",
+      "min": 32,
+      "max": 144,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "track_height",
+      "label": "Horizontal band desktop height",
+      "min": 120,
+      "max": 360,
+      "step": 20,
+      "unit": "px",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "mobile_track_height",
+      "label": "Horizontal band mobile height",
+      "min": 100,
+      "max": 260,
+      "step": 20,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "padding_y",
+      "label": "Horizontal band vertical padding",
+      "min": 16,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "select",
+      "id": "mobile_behavior",
+      "label": "Mobile behavior (< 750px)",
+      "options": [
+        { "value": "simplified", "label": "Simplified margin path" },
+        { "value": "static", "label": "Static end position" },
+        { "value": "hide", "label": "Hide path & character on mobile" }
+      ],
+      "default": "simplified"
+    },
+    {
+      "type": "checkbox",
+      "id": "css_scroll_enhance",
+      "label": "Progressive CSS scroll fade (supported browsers)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "respect_global_motion_off",
+      "label": "Pause when global Motion level is Off",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "character",
+      "name": "Path character",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Character image (replaces default SVG)"
+        },
+        {
+          "type": "select",
+          "id": "svg_preset",
+          "label": "Built-in SVG artwork (when no image uploaded)",
+          "options": [
+            { "value": "auto", "label": "Match path preset automatically" },
+            { "value": "coffee-bean", "label": "Coffee bean" },
+            { "value": "beauty-drop", "label": "Serum drop" },
+            { "value": "games-runner", "label": "Pixel runner" },
+            { "value": "auto-car", "label": "Coupe car" },
+            { "value": "fashion-hanger", "label": "Tailored hanger" },
+            { "value": "default-arrow", "label": "Minimal arrow" }
+          ],
+          "default": "auto"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Scroll Path",
+      "blocks": [
+        {
+          "type": "character"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

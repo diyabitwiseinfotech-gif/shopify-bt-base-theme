@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "banner": {
@@ -20,27 +11,31 @@
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
-        "products_per_page": 16,
-        "columns_desktop": 4,
+        "bt_collection_layout": "editorial-rail",
+        "bt_callout_text": "Unsure where to start? Layer Cleanse → Vitamin C Serum → Ceramide Cream morning & night.",
+        "bt_callout_label": "Routine guide",
+        "bt_callout_link": "/pages/about",
+        "products_per_page": 12,
+        "columns_desktop": 3,
         "color_scheme": "scheme-1",
-        "image_ratio": "adapt",
+        "image_ratio": "portrait",
         "image_shape": "default",
-        "show_secondary_image": false,
+        "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
         "quick_add": "none",
         "enable_filtering": true,
-        "filter_type": "horizontal",
+        "filter_type": "vertical",
         "bt_sidebar_position": "left",
-        "bt_show_view_toggle": true,
+        "bt_show_view_toggle": false,
         "bt_default_view": "grid",
         "bt_pagination_type": "pagination",
-        "bt_card_style": "default",
+        "bt_card_style": "editorial-swatch",
         "bt_show_type": true,
         "enable_sorting": true,
         "columns_mobile": "2",
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 44
       }
     }
   },
