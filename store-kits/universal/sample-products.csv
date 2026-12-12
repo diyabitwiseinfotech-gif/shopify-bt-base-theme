@@ -1,0 +1,13 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Variant SKU,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Status
+everyday-canvas-tote,Everyday Heavyweight Canvas Tote,"<p>24oz structured cotton canvas tote with reinforced interior laptop sleeve and brass snap closure.</p>",Studio Goods,Carry,"new, best-seller, carry",TRUE,Color,Obsidian Black,Size,Standard,UNI-TOT-BLK,shopify,40,deny,68.00,,TRUE,TRUE,active
+everyday-canvas-tote,,,,,,,Color,Natural Sand,Size,Standard,UNI-TOT-SND,shopify,32,deny,68.00,,TRUE,TRUE,active
+everyday-canvas-tote,,,,,,,Color,Slate Gray,Size,Large,UNI-TOT-SLG,shopify,18,deny,78.00,90.00,TRUE,TRUE,active
+insulated-travel-tumbler,Double-Wall Vacuum Tumbler (500ml),"<p>Powder-coated 18/8 stainless steel vessel built to keep drinks cold 24h or hot 12h without condensation.</p>",Studio Goods,Drinkware,"best-seller, essentials",TRUE,Finish,Charcoal,Size,500ml,UNI-TMB-CHR,shopify,55,deny,34.00,,TRUE,TRUE,active
+insulated-travel-tumbler,,,,,,,Finish,Chalk White,Size,500ml,UNI-TMB-WHT,shopify,42,deny,34.00,,TRUE,TRUE,active
+merino-knit-crewneck,Fine Merino Knit Crewneck,"<p>Breathable extra-fine Australian merino layer with ribbed cuffs and clean tailored shoulder seam.</p>",Studio Goods,Apparel,"new, apparel",TRUE,Color,Charcoal,Size,S,UNI-KNT-CS,shopify,14,deny,128.00,155.00,TRUE,TRUE,active
+merino-knit-crewneck,,,,,,,Color,Charcoal,Size,M,UNI-KNT-CM,shopify,22,deny,128.00,155.00,TRUE,TRUE,active
+merino-knit-crewneck,,,,,,,Color,Navy,Size,L,UNI-KNT-NL,shopify,16,deny,128.00,155.00,TRUE,TRUE,active
+modular-desk-organizer,Anodized Aluminum Desk Tray,"<p>Machined solid aluminum tray with cork base pad for pens, keys, and daily desk essentials.</p>",Studio Goods,Workspace,"essentials, gift",TRUE,Title,Default Title,,,UNI-DSK-01,shopify,28,deny,54.00,,TRUE,TRUE,active
+cotton-throw-blanket,Woven Organic Cotton Throw,"<p>Generously sized four-season throw blanket loomed from combed GOTS-certified cotton.</p>",Studio Goods,Home,"home, gift, best-seller",TRUE,Color,Oatmeal,Size,140x200cm,UNI-THW-OAT,shopify,19,deny,92.00,,TRUE,TRUE,active
+cotton-throw-blanket,,,,,,,Color,Forest Green,Size,140x200cm,UNI-THW-GRN,shopify,0,deny,92.00,,TRUE,TRUE,active
+ceramic-storage-jar,Matte Stoneware Canister Set,"<p>Airtight silicone-sealed ceramic jar duo with sustainably harvested beechwood lids.</p>",Studio Goods,Home,"home, sale",TRUE,Title,Default Title,,,UNI-JAR-SET,shopify,24,deny,48.00,62.00,TRUE,TRUE,active

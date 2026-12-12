@@ -4,7 +4,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execSync } = require('node:child_process');
 
-const KITS = ['beauty', 'automobiles', 'games', 'fashion', 'coffee'];
+const kitsRoot = path.join(process.cwd(), 'store-kits');
+const KITS = fs.existsSync(kitsRoot)
+  ? fs
+      .readdirSync(kitsRoot, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+      .sort()
+  : ['beauty', 'automobiles', 'games', 'fashion', 'coffee', 'universal'];
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const keepStyle = args.includes('--keep-style');

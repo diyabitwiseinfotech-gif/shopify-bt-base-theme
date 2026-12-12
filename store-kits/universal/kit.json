@@ -1,0 +1,36 @@
+{
+  "name": "universal",
+  "defaultStyle": "minimal",
+  "defaultMotion": "subtle",
+  "structure": {
+    "bt_card_style": "bordered",
+    "bt_cart_style": "standard",
+    "bt_enable_cart_drawer": true,
+    "bt_enable_atc_popup": false,
+    "cart_type": "drawer",
+    "bt_header_layout": "logo-left-menu-center",
+    "bt_footer_layout": "4-columns",
+    "bt_footer_tone": "dark",
+    "bt_container_width": 1300,
+    "bt_section_spacing": 56,
+    "bt_border_radius": 6,
+    "bt_card_radius": 8,
+    "bt_button_radius": 6,
+    "bt_card_shadow": "sm",
+    "bt_card_hover_style": "lift",
+    "bt_button_hover_style": "lift",
+    "bt_heading_style": "underline-accent",
+    "bt_free_shipping_threshold": 75,
+    "bt_free_shipping_text": "Add [amount] more for complimentary tracked shipping",
+    "bt_free_shipping_unlocked_text": "Complimentary shipping unlocked!",
+    "bt_kit_menu_handle": "main-menu",
+    "bt_kit_fallback_links": "Shop All|/collections/all :: New Arrivals|/collections/new-arrivals; Best Sellers|/collections/best-sellers; Essentials|/collections/all\nAbout|/pages/about\nFAQ|/pages/faq\nContact|/pages/contact"
+  },
+  "templates": [
+    "index.json",
+    "collection.json",
+    "product.json",
+    "blog.json",
+    "article.json"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "store": "universal",
+  "kit": "universal",
+  "style": "minimal",
+  "motion": "subtle",
+  "home": "universal",
+  "useKitTemplates": true,
+  "locales": ["en"],
+  "pages": {
+    "collection": "collection",
+    "product": "product",
+    "blog": "blog",
+    "article": "article",
+    "extra": ["about", "contact", "faq"]
+  },
+  "extraSections": ["bt-tabs", "bt-countdown", "bt-promo-banner"],
+  "features": {
+    "wishlist": true,
+    "compare": true,
+    "cartDrawer": true,
+    "atcPopup": false,
+    "newsletterPopup": true,
+    "quickView": true,
+    "demoHomeSwitcher": false,
+    "entryScreen": false
+  },
+  "keep": []
+}

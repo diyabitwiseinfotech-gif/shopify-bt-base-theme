@@ -5,6 +5,7 @@ const path = require('node:path');
 const http = require('node:http');
 const https = require('node:https');
 const vm = require('node:vm');
+const zlib = require('node:zlib');
 const { execFileSync, execSync, spawn } = require('node:child_process');
 
 const ROOT = process.cwd();
@@ -91,6 +92,11 @@ const FEATURE_AND_SMALL_JS_FILES = new Set([
   'bt-hotspot-diagram.js',
   'bt-lookbook-hotspots.js',
   'bt-roast-finder.js',
+  'bt-skin-quiz.js',
+  'bt-trim-compare.js',
+  'bt-loadout-builder.js',
+  'bt-outfit-mixer.js',
+  'bt-brew-calculator.js',
   'bt-marquee.js',
   'bt-sticker-layer.js',
   'bt-drag-gallery.js',
@@ -113,14 +119,19 @@ function parseArgs(argv) {
     manifestArg: positional,
     dryRun: flags.has('--dry-run'),
     verify: flags.has('--verify'),
+    zip: flags.has('--zip'),
+    all: flags.has('--all'),
     includeAllSections: flags.has('--include-all-sections'),
   };
 }
 
 function resolveManifestPath(arg) {
   if (!arg) return '';
+  const abs = path.resolve(ROOT, arg);
   const candidates = [
-    path.resolve(ROOT, arg),
+    abs,
+    path.join(abs, 'store.config.json'),
+    path.join(ROOT, 'store-kits', arg, 'store.config.json'),
     path.join(ROOT, 'store-manifests', arg),
     path.join(ROOT, 'store-manifests', `${arg}.config.json`),
     path.join(ROOT, 'store-manifests', `${arg}.json`),
@@ -236,7 +247,9 @@ function resolveTemplates(manifest, sourceFiles, features) {
   const homeSlug = (manifest.home || manifest.kit).replace(/^auto$/, 'auto');
   const homeVariantPath = path.join(ROOT, 'templates', `page.home-${homeSlug}.json`);
   const kitIndexPath = path.join(kitDir, 'templates', 'index.json');
-  if (manifest.home && fs.existsSync(homeVariantPath)) {
+  if (manifest.useKitTemplates && fs.existsSync(kitIndexPath)) {
+    kept.set('templates/index.json', fs.readFileSync(kitIndexPath));
+  } else if (manifest.home && fs.existsSync(homeVariantPath)) {
     kept.set('templates/index.json', fs.readFileSync(homeVariantPath));
   } else if (fs.existsSync(kitIndexPath)) {
     kept.set('templates/index.json', fs.readFileSync(kitIndexPath));
@@ -258,7 +271,9 @@ function resolveTemplates(manifest, sourceFiles, features) {
     const primary = list[0];
     const primaryKitPath = path.join(kitDir, 'templates', `${primary}.json`);
     const primaryBasePath = path.join(ROOT, 'templates', `${primary}.json`);
-    if (fs.existsSync(primaryBasePath)) {
+    if (manifest.useKitTemplates && fs.existsSync(primaryKitPath)) {
+      kept.set(`templates/${base}.json`, fs.readFileSync(primaryKitPath));
+    } else if (fs.existsSync(primaryBasePath)) {
       kept.set(`templates/${base}.json`, fs.readFileSync(primaryBasePath));
     } else if (fs.existsSync(primaryKitPath)) {
       kept.set(`templates/${base}.json`, fs.readFileSync(primaryKitPath));
@@ -1390,13 +1405,95 @@ async function verifyDistLive(distDir) {
   }
 }
 
-async function main() {
-  const args = parseArgs(process.argv.slice(2));
-  const manifestPath = resolveManifestPath(args.manifestArg);
-  if (!manifestPath) {
-    console.error('Usage: npm run build-store <manifest-or-name> [--dry-run] [--verify] [--include-all-sections]');
-    process.exit(1);
+const CRC32_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    table[i] = c >>> 0;
   }
+  return table;
+})();
+
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = CRC32_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function writeThemeZip(zipPath, outFiles) {
+  fs.mkdirSync(path.dirname(zipPath), { recursive: true });
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  const entries = Array.from(outFiles.entries())
+    .filter(([rel]) => rel !== 'BUILD-INFO.json')
+    .sort(([a], [b]) => a.localeCompare(b));
+
+  for (const [rel, rawBuf] of entries) {
+    const nameBuf = Buffer.from(rel.replace(/\\/g, '/'), 'utf8');
+    const uncompressed = Buffer.isBuffer(rawBuf) ? rawBuf : Buffer.from(rawBuf);
+    const compressed = zlib.deflateRawSync(uncompressed, { level: 9 });
+    const useStore = compressed.length >= uncompressed.length;
+    const payload = useStore ? uncompressed : compressed;
+    const method = useStore ? 0 : 8;
+    const sum = crc32(uncompressed);
+
+    const localHdr = Buffer.alloc(30);
+    localHdr.writeUInt32LE(0x04034b50, 0);
+    localHdr.writeUInt16LE(20, 4);
+    localHdr.writeUInt16LE(0x0800, 6);
+    localHdr.writeUInt16LE(method, 8);
+    localHdr.writeUInt16LE(0, 10);
+    localHdr.writeUInt16LE(0x5421, 12);
+    localHdr.writeUInt32LE(sum, 14);
+    localHdr.writeUInt32LE(payload.length, 18);
+    localHdr.writeUInt32LE(uncompressed.length, 22);
+    localHdr.writeUInt16LE(nameBuf.length, 26);
+    localHdr.writeUInt16LE(0, 28);
+
+    localParts.push(localHdr, nameBuf, payload);
+
+    const cdHdr = Buffer.alloc(46);
+    cdHdr.writeUInt32LE(0x02014b50, 0);
+    cdHdr.writeUInt16LE(20, 4);
+    cdHdr.writeUInt16LE(20, 6);
+    cdHdr.writeUInt16LE(0x0800, 8);
+    cdHdr.writeUInt16LE(method, 10);
+    cdHdr.writeUInt16LE(0, 12);
+    cdHdr.writeUInt16LE(0x5421, 14);
+    cdHdr.writeUInt32LE(sum, 16);
+    cdHdr.writeUInt32LE(payload.length, 20);
+    cdHdr.writeUInt32LE(uncompressed.length, 24);
+    cdHdr.writeUInt16LE(nameBuf.length, 28);
+    cdHdr.writeUInt16LE(0, 30);
+    cdHdr.writeUInt16LE(0, 32);
+    cdHdr.writeUInt16LE(0, 34);
+    cdHdr.writeUInt16LE(0, 36);
+    cdHdr.writeUInt32LE(0, 38);
+    cdHdr.writeUInt32LE(offset, 42);
+
+    centralParts.push(cdHdr, nameBuf);
+    offset += localHdr.length + nameBuf.length + payload.length;
+  }
+
+  const centralBuf = Buffer.concat(centralParts);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(0, 4);
+  eocd.writeUInt16LE(0, 6);
+  eocd.writeUInt16LE(entries.length, 8);
+  eocd.writeUInt16LE(entries.length, 10);
+  eocd.writeUInt32LE(centralBuf.length, 12);
+  eocd.writeUInt32LE(offset, 16);
+  eocd.writeUInt16LE(0, 20);
+
+  const zipBuf = Buffer.concat([...localParts, centralBuf, eocd]);
+  fs.writeFileSync(zipPath, zipBuf);
+  return { fileCount: entries.length, bytes: zipBuf.length };
+}
+
+async function buildSingleManifest(manifestPath, args) {
 
   const manifest = readJson(manifestPath);
   if (!manifest.store || !manifest.kit) {
@@ -1528,12 +1625,42 @@ async function main() {
   console.log(`  - Removed ${removed.length} unused/bundled files (saved ${((sourceBytes - distBytes) / 1024).toFixed(2)} KB)`);
   console.log(`  - Warnings: ${warnings.length} | Theme check: passed (pre-existing Dawn disclosure warnings: ${tcResult.preExistingDawnCount})`);
 
+  if (args.zip) {
+    const zipPath = path.join(ROOT, 'dist', `${manifest.store}.zip`);
+    const zInfo = writeThemeZip(zipPath, outFiles);
+    console.log(`  - Packaged dist/${manifest.store}.zip (${zInfo.fileCount} theme files, ${(zInfo.bytes / 1024).toFixed(2)} KB)`);
+  }
+
   if (args.verify) {
     const vRes = await verifyDistLive(distDir);
     console.log(
       `  - --verify PASSED: ${vRes.verifiedRoutes} routes checked, ${vRes.verifiedAssets} assets OK, Home CSS files = ${vRes.homeCssCount} (<= 8 limit)`
     );
   }
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  if (args.all) {
+    const kitsRoot = path.join(ROOT, 'store-kits');
+    const kitDirs = fs
+      .readdirSync(kitsRoot, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+      .sort();
+    for (const k of kitDirs) {
+      const mp = resolveManifestPath(k);
+      if (mp) await buildSingleManifest(mp, args);
+    }
+    return;
+  }
+
+  const manifestPath = resolveManifestPath(args.manifestArg);
+  if (!manifestPath) {
+    console.error('Usage: npm run build-store <manifest-or-name> [--dry-run] [--verify] [--zip] [--all] [--include-all-sections]');
+    process.exit(1);
+  }
+  await buildSingleManifest(manifestPath, args);
 }
 
 main().catch((err) => {

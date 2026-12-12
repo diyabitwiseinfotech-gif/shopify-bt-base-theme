@@ -10,6 +10,11 @@
     box-sizing: border-box;
 }
 
+.bt-collection-grid__item > .bt-card,
+.bt-carousel__slide > .bt-card {
+    height: 100%;
+}
+
 .bt-card {
     position: relative;
     display: flex;
@@ -252,9 +257,39 @@
 /* Card Info */
 .bt-card__info {
     padding-top: 1.15rem;
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.4rem;
+}
+
+.bt-card__swatches {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+}
+
+.bt-card__swatch-btn {
+    width: 1.7rem;
+    height: 1.7rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(var(--color-foreground), 0.38);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3);
+    background: var(--bt-swatch-color, var(--bt-accent-color, #64748b));
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bt-card__swatch-btn.is-active,
+.bt-card__swatch-btn:focus-visible {
+    outline: 2px solid var(--bt-accent-color, rgb(var(--color-foreground)));
+    outline-offset: 2px;
+    border-color: transparent;
+    transform: scale(1.08);
 }
 
 .bt-card__type {
@@ -294,10 +329,23 @@
     align-items: baseline;
     flex-wrap: wrap;
     gap: 0.6rem;
-    margin-top: 0.2rem;
+    margin-top: auto;
+    padding-top: 0.4rem;
     font-size: 1.45rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+}
+
+.bt-card--bag-label .bt-card__price,
+.bt-card--spec-sheet .bt-card__price {
+    margin-top: 0.2rem;
+    padding-top: 0;
+}
+
+.bt-card__bag-footer,
+.bt-card--spec-sheet .bt-card__spec-buy {
+    margin-top: auto;
+    padding-top: 0.4rem;
 }
 
 .bt-price--sale {
@@ -315,11 +363,13 @@
 .bt-card--bordered {
     border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
     background: rgb(var(--color-background));
+    box-shadow: var(--bt-card-shadow, none);
     overflow: hidden;
 }
 
 .bt-card--bordered:hover {
-    border-color: var(--bt-accent-color, rgba(var(--color-foreground), 0.32));
+    border-color: var(--bt-accent-color, rgba(var(--color-foreground), 0.36));
+    box-shadow: var(--bt-shadow-md, 0 8px 22px rgba(var(--color-shadow), 0.08));
 }
 
 .bt-card--bordered .bt-card__media {

@@ -1,0 +1,292 @@
+{
+  "sections": {
+    "bt_hero_slider": {
+      "type": "bt-hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "Curated Collection",
+            "large_heading": "Designed for Everyday Living",
+            "text": "Versatile essentials crafted with honest materials, clean lines, and lasting durability.",
+            "button_label": "Shop all products",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left",
+            "overlay_opacity": 30
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "small_heading": "New Season",
+            "large_heading": "Built to Pair Together",
+            "text": "Explore multi-variant styles ready to mix across home, carry, and daily routines.",
+            "button_label": "Explore new arrivals",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "center",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {
+        "hero_style": "full-width",
+        "full_width": true,
+        "slide_height": "large",
+        "mobile_height": "compact",
+        "effect": "fade",
+        "transition_speed": 600,
+        "autoplay": true,
+        "autoplay_speed": 6,
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "text_color": "#ffffff",
+        "overlay_color": "#111111",
+        "accessibility_label": "Featured store highlights"
+      }
+    },
+    "bt_benefits": {
+      "type": "bt-benefits",
+      "blocks": {
+        "b_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast Tracked Dispatch",
+            "text": "Orders ship within 1 business day with live tracking."
+          }
+        },
+        "b_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Quality Guaranteed",
+            "text": "Every product passes multi-point material inspection."
+          }
+        },
+        "b_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "award",
+            "title": "30-Day Easy Returns",
+            "text": "Hassle-free exchanges across colors and sizes."
+          }
+        },
+        "b_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkles",
+            "title": "Multi-Variant Ready",
+            "text": "Curated options designed for flexible everyday gifting."
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 4,
+        "layout_style": "cards",
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "bt_category_carousel": {
+      "type": "bt-category-carousel",
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "title": "All Essentials",
+            "collection": "all"
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "title": "New Arrivals",
+            "collection": "all"
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "title": "Best Sellers",
+            "collection": "all"
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "title": "Gift Sets",
+            "collection": "all"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4"
+      ],
+      "settings": {
+        "heading": "Browse by Category",
+        "subheading": "Clean collections built to adapt to any catalog",
+        "image_shape": "square",
+        "show_count": true,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "autoplay": false,
+        "use_custom_spacing": false,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "bt_featured_products": {
+      "type": "bt-featured-products",
+      "settings": {
+        "title": "Featured Products",
+        "collection": "all",
+        "limit": 8,
+        "card_style": "bordered",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "View full catalog",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "use_custom_spacing": false,
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    },
+    "bt_promo_banner": {
+      "type": "bt-promo-banner",
+      "settings": {
+        "full_width": false,
+        "min_height": 380,
+        "eyebrow": "Seasonal Feature",
+        "heading": "Built for Thoughtful Everyday Stores",
+        "text": "Pair clean bordered product cards with high-contrast typography and seamless variant selection.",
+        "button_label": "Explore Featured",
+        "button_link": "shopify://collections/all",
+        "text_alignment": "left",
+        "enable_countdown": false,
+        "text_color": "#ffffff",
+        "overlay_color": "#111111",
+        "overlay_opacity": 40,
+        "use_custom_spacing": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "bt_testimonials": {
+      "type": "bt-testimonials",
+      "blocks": {
+        "t_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Clean packaging, accurate sizing, and arrived two days ahead of schedule.",
+            "author": "Jordan M.",
+            "author_meta": "Verified Customer"
+          }
+        },
+        "t_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Everything matches the product photos and feels sturdy out of the box.",
+            "author": "Elena S.",
+            "author_meta": "Repeat Buyer"
+          }
+        },
+        "t_3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Easy checkout experience and super responsive exchange support.",
+            "author": "Devon R.",
+            "author_meta": "Verified Customer"
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3"
+      ],
+      "settings": {
+        "heading": "Trusted by Customers",
+        "subheading": "Honest feedback from recent orders",
+        "heading_alignment": "center",
+        "columns_desktop": 3,
+        "show_stars": true,
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    },
+    "bt_faq": {
+      "type": "bt-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>In-stock orders dispatch within 1 business day and typically deliver in 2 to 5 business days with full tracking.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I exchange sizes or colors?",
+            "answer": "<p>Yes. Unused items in original packaging are eligible for free size or variant exchanges within 30 days of delivery.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do multi-variant products show live stock?",
+            "answer": "<p>Yes — choosing a color or size option updates availability, pricing, and product imagery automatically.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "intro": "<p>Quick answers about shipping, variants, and returns.</p>",
+        "use_custom_spacing": false,
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "bt_hero_slider",
+    "bt_benefits",
+    "bt_category_carousel",
+    "bt_featured_products",
+    "bt_promo_banner",
+    "bt_testimonials",
+    "bt_faq"
+  ]
+}
