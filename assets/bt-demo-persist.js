@@ -32,13 +32,39 @@
     el.classList.add(`${prefix}${nextSuffix}`);
   }
 
+  function syncCatalogLinks() {
+    if (!p.catalogUrl) return;
+    const normPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    const catPath = new URL(p.catalogUrl, window.location.origin).pathname.replace(/\/+$/, '') || '/';
+    document
+      .querySelectorAll('[data-bt-catalog-link], a#HeaderMenu-catalog, a#HeaderDrawer-catalog')
+      .forEach((link) => {
+        link.setAttribute('href', p.catalogUrl);
+        const isCurrent = normPath === catPath;
+        if (isCurrent) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+        const labelSpan = link.querySelector('span');
+        if (labelSpan) labelSpan.classList.toggle('header__active-menu-item', isCurrent);
+        if (link.classList.contains('menu-drawer__menu-item')) {
+          link.classList.toggle('menu-drawer__menu-item--active', isCurrent);
+        }
+      });
+  }
+
   function applyStructuralSync() {
     ensureCss(p.headerLayout);
+    ensureCss(p.menuStyle);
     ensureCss(p.cardStyle);
     ensureCss(p.cartStyle);
 
     const hdr = document.querySelector('header.bt-header');
-    if (hdr) replacePrefixedClass(hdr, 'bt-header--', p.headerLayout);
+    if (hdr) {
+      replacePrefixedClass(hdr, 'bt-header--', p.headerLayout);
+      if (p.menuStyle) hdr.setAttribute('data-bt-menu-style', p.menuStyle);
+    }
 
     const ftr = document.querySelector('footer.bt-footer');
     if (ftr) {
@@ -57,7 +83,7 @@
       ensureCss(p.collectionLayout);
       replacePrefixedClass(col, 'bt-collection-layout--', p.collectionLayout);
       const callout = col.querySelector('.bt-collection-editorial-callout');
-      if (callout && active !== cfg.rootKey) {
+      if (callout && active !== 'beauty') {
         callout.style.display = 'none';
       }
     }
@@ -94,6 +120,9 @@
       replacePrefixedClass(cartPage, 'bt-cart-page--', p.cartStyle);
     }
 
+    // Sync Catalog link to active niche collection (and clear false active underline)
+    syncCatalogLinks();
+
     // Sync contextual Shop mega/drawer submenu when on non-home-* inner pages
     const tplWrap = document.getElementById('bt-demo-shop-templates');
     if (tplWrap) {
@@ -118,6 +147,7 @@
   }
 
   function init() {
+    syncCatalogLinks();
     if (cfg.isHomeIndex && active === cfg.rootKey) return;
     applyStructuralSync();
 

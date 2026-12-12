@@ -1,0 +1,24 @@
+/* Games Kit: Launcher Panel & Mobile Bottom Command Bar Sheet */
+.bt-header[data-bt-menu-style='launcher-panel'] [data-bt-menu-panel][hidden],
+.bt-header[data-bt-menu-style='launcher-panel'] [data-bt-menu-tabpanel][hidden],
+.bt-header[data-bt-menu-style='launcher-panel'] [data-bt-menu-overlay][hidden] {
+  display: none;
+}
+
+.bt-header[data-bt-menu-style='launcher-panel'] .bt-menu-launcher {
+  background: var(--bt-secondary-color, #111827);
+  border: 1px solid var(--bt-accent-color, rgba(var(--color-foreground), 0.24));
+  border-radius: var(--bt-border-radius, 6px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+}
+
+body.bt-menu-modal-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-header[data-bt-menu-style='launcher-panel'] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

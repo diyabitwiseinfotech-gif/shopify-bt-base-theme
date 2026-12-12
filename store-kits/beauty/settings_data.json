@@ -126,7 +126,15 @@
     "bt_motion_fly_to_cart": "auto",
     "bt_motion_page_transitions": "auto",
     "bt_motion_vt_style": "fade",
-    "bt_entry_mode": "off"
+    "bt_entry_mode": "off",
+    "bt_kit_menu_handle": "beauty-menu",
+    "bt_kit_fallback_links": "Shop Skincare|/collections/all :: Cleansers|/collections/cleansers; Serums|/collections/serums; Moisturizers|/collections/moisturizers; Masks|/collections/masks\nRoutines|/pages/about\nIngredients|/blogs/news\nFAQ|/pages/faq",
+    "bt_demo_beauty_menu": "beauty-menu",
+    "bt_demo_auto_menu": "auto-parts-menu",
+    "bt_demo_games_menu": "games-menu",
+    "bt_demo_fashion_menu": "fashion-menu",
+    "bt_demo_coffee_menu": "coffee-menu",
+    "bt_menu_style": "editorial-panel"
   },
   "presets": {
     "Dawn": {

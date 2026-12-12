@@ -127,7 +127,15 @@
     "bt_motion_fly_to_cart": "auto",
     "bt_motion_page_transitions": "auto",
     "bt_motion_vt_style": "fade",
-    "bt_entry_mode": "off"
+    "bt_entry_mode": "off",
+    "bt_kit_menu_handle": "auto-menu",
+    "bt_kit_fallback_links": "Shop Parts|/collections/all :: Brakes & Rotors|/collections/brakes-rotors; LED Lighting|/collections/led-lighting; Intake & Exhaust|/collections/intake-exhaust; Tools|/collections/tools\nFlash Deals|/collections/hot-deals\nFitment FAQ|/pages/faq\nWorkshop Guides|/blogs/news",
+    "bt_demo_beauty_menu": "beauty-menu",
+    "bt_demo_auto_menu": "auto-parts-menu",
+    "bt_demo_games_menu": "games-menu",
+    "bt_demo_fashion_menu": "fashion-menu",
+    "bt_demo_coffee_menu": "coffee-menu",
+    "bt_menu_style": "vehicle-bar-grid"
   },
   "presets": {
     "Dawn": {

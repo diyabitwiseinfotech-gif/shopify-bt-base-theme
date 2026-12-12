@@ -1,7 +1,7 @@
 {
   "name": "universal",
   "defaultStyle": "minimal",
-  "defaultMotion": "playful",
+  "defaultMotion": "expressive",
   "structure": {
     "bt_card_style": "bordered",
     "bt_cart_style": "standard",
@@ -9,6 +9,7 @@
     "bt_enable_atc_popup": false,
     "cart_type": "drawer",
     "bt_header_layout": "logo-left-menu-center",
+    "bt_menu_style": "classic-mega",
     "bt_footer_layout": "4-columns",
     "bt_footer_tone": "dark",
     "bt_secondary_color": "#F4F4F5",

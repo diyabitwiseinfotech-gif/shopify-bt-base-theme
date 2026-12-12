@@ -115,8 +115,8 @@
     "bt_button_hover_style": "lift-shadow",
     "bt_button_press_style": "none",
     "bt_reduce_transactional_intensity": false,
-    "bt_motion_level": "playful",
-    "bt_motion_speed": "fast",
+    "bt_motion_level": "expressive",
+    "bt_motion_speed": "normal",
     "bt_motion_easing": "spring",
     "bt_motion_headline": "auto",
     "bt_motion_parallax": "auto",
@@ -125,7 +125,7 @@
     "bt_motion_card_tilt": "auto",
     "bt_motion_fly_to_cart": "auto",
     "bt_motion_page_transitions": "auto",
-    "bt_motion_vt_style": "fade",
+    "bt_motion_vt_style": "slide",
     "bt_entry_mode": "off",
     "bt_kit_menu_handle": "main-menu",
     "bt_kit_fallback_links": "Shop All|/collections/all :: New Arrivals|/collections/new-arrivals; Best Sellers|/collections/best-sellers; Essentials|/collections/all\nAbout|/pages/about\nFAQ|/pages/faq\nContact|/pages/contact",
@@ -134,7 +134,8 @@
     "bt_demo_games_menu": "games-menu",
     "bt_demo_fashion_menu": "fashion-menu",
     "bt_demo_coffee_menu": "coffee-menu",
-    "bt_enable_demo_home_themes": false
+    "bt_enable_demo_home_themes": false,
+    "bt_menu_style": "classic-mega"
   },
   "presets": {
     "Dawn": {

@@ -25,6 +25,7 @@ function writeKitFixture(tmpRoot, kitName, choices, opts = {}) {
       bt_card_style: choices.productCard,
       bt_cart_style: choices.cartStyle,
       bt_header_layout: choices.headerLayout,
+      bt_menu_style: choices.menuStyle || 'classic-mega',
     },
     templates: ['index.json', 'collection.json', 'product.json', 'blog.json', 'article.json'],
   };
@@ -90,9 +91,10 @@ test('fails in main scope when two kits share 3 of 6 structural choices and sugg
     cartStyle: 'standard',
     headerLayout: 'logo-left-menu-center',
     homeHero: 'full-width',
+    menuStyle: 'classic-mega',
   });
 
-  // Shares 3 of 6: productCard, collectionLayout, productPage
+  // Shares 3 of 7: productCard, collectionLayout, productPage
   writeKitFixture(
     tmp,
     'kit-beta',
@@ -103,6 +105,7 @@ test('fails in main scope when two kits share 3 of 6 structural choices and sugg
       cartStyle: 'sub-roast-drawer',
       headerLayout: 'logo-centered',
       homeHero: 'split',
+      menuStyle: 'menu-board-panel',
     },
     { style: 'warm' }
   );
@@ -117,7 +120,7 @@ test('fails in main scope when two kits share 3 of 6 structural choices and sugg
 
   assert.equal(res.ok, false);
   assert.equal(res.hasSimilarityFailure, true);
-  assert.ok(res.errors.some((e) => e.includes('share 3/6') && e.includes('productCard=bordered')));
+  assert.ok(res.errors.some((e) => e.includes('share 3/7') && e.includes('productCard=bordered')));
   assert.ok(res.unusedVariants.productCard.includes('shadow'));
 
   const warnRes = checkKits({
@@ -128,7 +131,7 @@ test('fails in main scope when two kits share 3 of 6 structural choices and sugg
     warnOnly: true,
   });
   assert.equal(warnRes.ok, true);
-  assert.ok(warnRes.warnings.some((w) => w.includes('share 3/6')));
+  assert.ok(warnRes.warnings.some((w) => w.includes('share 3/7')));
 });
 
 test('passes when two kits share only 2 of 6 structural choices', (t) => {
@@ -142,9 +145,10 @@ test('passes when two kits share only 2 of 6 structural choices', (t) => {
     cartStyle: 'standard',
     headerLayout: 'logo-left-menu-center',
     homeHero: 'full-width',
+    menuStyle: 'classic-mega',
   });
 
-  // Shares exactly 2 of 6: productCard, collectionLayout
+  // Shares exactly 2 of 7: productCard, collectionLayout
   writeKitFixture(
     tmp,
     'kit-two',
@@ -155,6 +159,7 @@ test('passes when two kits share only 2 of 6 structural choices', (t) => {
       cartStyle: 'sub-roast-drawer',
       headerLayout: 'logo-centered',
       homeHero: 'split',
+      menuStyle: 'menu-board-panel',
     },
     { style: 'warm' }
   );
@@ -186,6 +191,7 @@ test('reports clear file and field errors for invalid kit.json / store.config.js
       cartStyle: 'standard',
       headerLayout: 'logo-left-menu-center',
       homeHero: 'full-width',
+      menuStyle: 'nonexistent-menu',
     },
     { badKitName: 'wrong-name', badLocales: 'en' }
   );
@@ -202,4 +208,5 @@ test('reports clear file and field errors for invalid kit.json / store.config.js
   assert.ok(res.errors.some((e) => e.includes('store-kits/kit-broken/kit.json') && e.includes('field "name"')));
   assert.ok(res.errors.some((e) => e.includes('store-kits/kit-broken/store.config.json') && e.includes('field "locales"')));
   assert.ok(res.errors.some((e) => e.includes('productCard="nonexistent-card"')));
+  assert.ok(res.errors.some((e) => e.includes('menuStyle="nonexistent-menu"')));
 });

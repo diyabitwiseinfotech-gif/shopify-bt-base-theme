@@ -1848,6 +1848,20 @@
       },
       {
         "type": "select",
+        "id": "bt_menu_style",
+        "label": "Menu & dropdown style",
+        "options": [
+          { "value": "classic-mega", "label": "Classic mega panel + slide drawer" },
+          { "value": "menu-board-panel", "label": "Coffee roastery menu board + tabbed drawer" },
+          { "value": "editorial-panel", "label": "Beauty editorial preview panel + accordions" },
+          { "value": "launcher-panel", "label": "Games platform launcher + bottom sheet" },
+          { "value": "vehicle-bar-grid", "label": "Automobiles vehicle bar grid + pinned drawer" },
+          { "value": "fullscreen-overlay", "label": "Fashion full-screen overlay + image swap" }
+        ],
+        "default": "classic-mega"
+      },
+      {
+        "type": "select",
         "id": "bt_header_menu_source",
         "label": "Header menu mode",
         "options": [
@@ -2160,12 +2174,193 @@
         "type": "checkbox",
         "id": "bt_enable_demo_home_themes",
         "label": "Enable per-page styling on home-* templates",
-        "info": "Allows page.home-beauty, page.home-auto, page.home-games, page.home-fashion, and page.home-coffee to switch colors, radius, button style, header layout, and footer style per page. Turn off on single-brand production stores.",
+        "info": "Allows root Home (Universal), page.home-auto, page.home-games, page.home-fashion, page.home-coffee, and page.home-beauty (Home 6) to switch colors, radius, button style, header layout, and footer style per page. Turn off on single-brand production stores.",
         "default": true
       },
       {
         "type": "header",
-        "content": "Home 1 — Beauty (page.home-beauty)"
+        "content": "Home — Universal (root index / page.home-universal)"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_universal_heading_font",
+        "label": "Heading font",
+        "default": "work_sans_n6"
+      },
+      {
+        "type": "font_picker",
+        "id": "bt_demo_universal_body_font",
+        "label": "Body font",
+        "default": "work_sans_n4"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_universal_bg",
+        "label": "Background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_universal_secondary",
+        "label": "Secondary surface",
+        "default": "#F4F4F5"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_universal_text",
+        "label": "Text",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_universal_accent",
+        "label": "Accent",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_universal_accent_text",
+        "label": "Accent text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "bt_demo_universal_border",
+        "label": "Border",
+        "default": "#E4E4E7"
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_universal_card_radius",
+        "label": "Card radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "bt_demo_universal_button_radius",
+        "label": "Button radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 40
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_universal_card_shadow",
+        "label": "Card shadow",
+        "options": [
+          { "value": "none", "label": "None" },
+          { "value": "sm", "label": "Subtle" },
+          { "value": "md", "label": "Medium" },
+          { "value": "lg", "label": "Large" }
+        ],
+        "default": "sm"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_universal_card_style",
+        "label": "Card style",
+        "options": [
+          { "value": "minimal", "label": "Minimal" },
+          { "value": "standard", "label": "Standard" },
+          { "value": "bordered", "label": "Bordered" },
+          { "value": "shadow", "label": "Shadow" },
+          { "value": "overlay", "label": "Overlay" }
+        ],
+        "default": "bordered"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_universal_button_style",
+        "label": "Button style",
+        "options": [
+          { "value": "filled", "label": "Filled" },
+          { "value": "outline", "label": "Outline" },
+          { "value": "underline", "label": "Underline" }
+        ],
+        "default": "filled"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_universal_heading_style",
+        "label": "Section heading style",
+        "options": [
+          { "value": "plain", "label": "Plain" },
+          { "value": "underline-accent", "label": "Accent underline" },
+          { "value": "centered-subtitle", "label": "Centered with subtitle" }
+        ],
+        "default": "underline-accent"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_universal_header_layout",
+        "label": "Header layout",
+        "options": [
+          { "value": "logo-left-menu-center", "label": "Logo left, centered menu" },
+          { "value": "logo-left", "label": "Logo left" },
+          { "value": "logo-centered", "label": "Logo centered" },
+          { "value": "stacked-editorial", "label": "Stacked editorial (centered logo over nav bar)" },
+          { "value": "hud-pill-center", "label": "HUD pill command bar" },
+          { "value": "vehicle-bar-header", "label": "Vehicle garage bar header" },
+          { "value": "minimal-editorial-bar", "label": "Minimal editorial monochrome bar" }
+        ],
+        "default": "logo-left-menu-center"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_universal_menu_style",
+        "label": "Menu style",
+        "options": [
+          { "value": "classic-mega", "label": "Classic mega" },
+          { "value": "menu-board-panel", "label": "Menu board" },
+          { "value": "editorial-panel", "label": "Editorial preview" },
+          { "value": "launcher-panel", "label": "Launcher HUD" },
+          { "value": "vehicle-bar-grid", "label": "Vehicle grid" },
+          { "value": "fullscreen-overlay", "label": "Fullscreen overlay" }
+        ],
+        "default": "classic-mega"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_universal_footer_layout",
+        "label": "Footer layout",
+        "options": [
+          { "value": "4-columns", "label": "4-column" },
+          { "value": "3-columns", "label": "3-column" },
+          { "value": "centered", "label": "Centered" }
+        ],
+        "default": "4-columns"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_universal_footer_tone",
+        "label": "Footer tone",
+        "options": [
+          { "value": "light", "label": "Light" },
+          { "value": "dark", "label": "Dark" },
+          { "value": "accent", "label": "Accent" }
+        ],
+        "default": "dark"
+      },
+      {
+        "type": "link_list",
+        "id": "bt_demo_universal_menu",
+        "label": "Header menu override"
+      },
+      {
+        "type": "textarea",
+        "id": "bt_demo_universal_fallback_links",
+        "label": "Fallback header links",
+        "default": "Shop All|/collections/all :: New Arrivals|/collections/new-arrivals; Best Sellers|/collections/best-sellers\nCatalog|/collections/all\nAbout|/pages/about\nFAQ|/pages/faq"
+      },
+      {
+        "type": "header",
+        "content": "Home 6 — Beauty (page.home-beauty)"
       },
       {
         "type": "font_picker",
@@ -2362,6 +2557,20 @@
           }
         ],
         "default": "logo-centered"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_beauty_menu_style",
+        "label": "Menu style",
+        "options": [
+          { "value": "classic-mega", "label": "Classic mega" },
+          { "value": "menu-board-panel", "label": "Menu board" },
+          { "value": "editorial-panel", "label": "Editorial preview" },
+          { "value": "launcher-panel", "label": "Launcher HUD" },
+          { "value": "vehicle-bar-grid", "label": "Vehicle grid" },
+          { "value": "fullscreen-overlay", "label": "Fullscreen overlay" }
+        ],
+        "default": "editorial-panel"
       },
       {
         "type": "select",
@@ -2616,6 +2825,20 @@
       },
       {
         "type": "select",
+        "id": "bt_demo_auto_menu_style",
+        "label": "Menu style",
+        "options": [
+          { "value": "classic-mega", "label": "Classic mega" },
+          { "value": "menu-board-panel", "label": "Menu board" },
+          { "value": "editorial-panel", "label": "Editorial preview" },
+          { "value": "launcher-panel", "label": "Launcher HUD" },
+          { "value": "vehicle-bar-grid", "label": "Vehicle grid" },
+          { "value": "fullscreen-overlay", "label": "Fullscreen overlay" }
+        ],
+        "default": "vehicle-bar-grid"
+      },
+      {
+        "type": "select",
         "id": "bt_demo_auto_footer_layout",
         "label": "Footer layout",
         "options": [
@@ -2864,6 +3087,20 @@
           }
         ],
         "default": "logo-left-menu-center"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_games_menu_style",
+        "label": "Menu style",
+        "options": [
+          { "value": "classic-mega", "label": "Classic mega" },
+          { "value": "menu-board-panel", "label": "Menu board" },
+          { "value": "editorial-panel", "label": "Editorial preview" },
+          { "value": "launcher-panel", "label": "Launcher HUD" },
+          { "value": "vehicle-bar-grid", "label": "Vehicle grid" },
+          { "value": "fullscreen-overlay", "label": "Fullscreen overlay" }
+        ],
+        "default": "launcher-panel"
       },
       {
         "type": "select",
@@ -3118,6 +3355,20 @@
       },
       {
         "type": "select",
+        "id": "bt_demo_fashion_menu_style",
+        "label": "Menu style",
+        "options": [
+          { "value": "classic-mega", "label": "Classic mega" },
+          { "value": "menu-board-panel", "label": "Menu board" },
+          { "value": "editorial-panel", "label": "Editorial preview" },
+          { "value": "launcher-panel", "label": "Launcher HUD" },
+          { "value": "vehicle-bar-grid", "label": "Vehicle grid" },
+          { "value": "fullscreen-overlay", "label": "Fullscreen overlay" }
+        ],
+        "default": "fullscreen-overlay"
+      },
+      {
+        "type": "select",
         "id": "bt_demo_fashion_footer_layout",
         "label": "Footer layout",
         "options": [
@@ -3366,6 +3617,20 @@
           }
         ],
         "default": "logo-centered"
+      },
+      {
+        "type": "select",
+        "id": "bt_demo_coffee_menu_style",
+        "label": "Menu style",
+        "options": [
+          { "value": "classic-mega", "label": "Classic mega" },
+          { "value": "menu-board-panel", "label": "Menu board" },
+          { "value": "editorial-panel", "label": "Editorial preview" },
+          { "value": "launcher-panel", "label": "Launcher HUD" },
+          { "value": "vehicle-bar-grid", "label": "Vehicle grid" },
+          { "value": "fullscreen-overlay", "label": "Fullscreen overlay" }
+        ],
+        "default": "menu-board-panel"
       },
       {
         "type": "select",

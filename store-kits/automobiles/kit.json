@@ -10,6 +10,7 @@
     "cart_type": "page",
     "show_cart_note": true,
     "bt_header_layout": "vehicle-bar-header",
+    "bt_menu_style": "vehicle-bar-grid",
     "bt_footer_layout": "4-columns",
     "bt_footer_tone": "dark",
     "bt_free_shipping_threshold": 150,

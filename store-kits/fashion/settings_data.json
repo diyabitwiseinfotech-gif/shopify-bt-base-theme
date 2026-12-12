@@ -126,7 +126,15 @@
     "bt_motion_fly_to_cart": "auto",
     "bt_motion_page_transitions": "auto",
     "bt_motion_vt_style": "fade",
-    "bt_entry_mode": "off"
+    "bt_entry_mode": "off",
+    "bt_kit_menu_handle": "fashion-menu",
+    "bt_kit_fallback_links": "Shop All|/collections/all :: Outerwear|/collections/outerwear; Knitwear & Tops|/collections/knitwear-tops; Trousers|/collections/trousers; Leather Goods|/collections/bags\nNew Arrivals|/collections/new-arrivals\nEditorial|/blogs/news\nAtelier|/pages/about",
+    "bt_demo_beauty_menu": "beauty-menu",
+    "bt_demo_auto_menu": "auto-parts-menu",
+    "bt_demo_games_menu": "games-menu",
+    "bt_demo_fashion_menu": "fashion-menu",
+    "bt_demo_coffee_menu": "coffee-menu",
+    "bt_menu_style": "fullscreen-overlay"
   },
   "presets": {
     "Dawn": {

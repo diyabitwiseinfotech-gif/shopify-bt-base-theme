@@ -1,0 +1,20 @@
+/* Universal Classic Mega Menu & Slide Drawer Styles */
+.bt-header[data-bt-menu-style='classic-mega'] .bt-menu-panel[hidden] {
+  display: none;
+}
+
+.bt-header[data-bt-menu-style='classic-mega'] [data-bt-preview-img],
+.bt-header[data-bt-menu-style='classic-mega'] [data-bt-lazy-src] {
+  transition: opacity 0.22s ease;
+}
+
+body.bt-menu-modal-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-header[data-bt-menu-style='classic-mega'] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

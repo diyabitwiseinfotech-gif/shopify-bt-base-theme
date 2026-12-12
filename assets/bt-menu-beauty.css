@@ -1,0 +1,22 @@
+/* Beauty Kit: Editorial Preview Panel & Accordion Drawer */
+.bt-header[data-bt-menu-style='editorial-panel'] [data-bt-menu-panel][hidden],
+.bt-header[data-bt-menu-style='editorial-panel'] [data-bt-acc-panel][hidden] {
+  display: none;
+}
+
+.bt-header[data-bt-menu-style='editorial-panel'] .bt-menu-editorial {
+  background: var(--bt-bg-color, rgb(var(--color-background)));
+  border-top: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.12));
+  box-shadow: var(--bt-card-shadow, 0 16px 40px rgba(0, 0, 0, 0.08));
+}
+
+body.bt-menu-modal-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-header[data-bt-menu-style='editorial-panel'] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -87,6 +87,7 @@ const FEATURE_AND_SMALL_JS_FILES = new Set([
   'bt-collection.js',
   'bt-product.js',
   'bt-card-variants.js',
+  'bt-menu-engine.js',
   'bt-header-vehicle.js',
   'bt-product-builders.js',
   'bt-hotspot-diagram.js',
@@ -444,20 +445,26 @@ function resolveVariantContext(manifest, resolvedConfig, keptTemplates, sourceFi
   }
 
   const headerLayouts = new Set();
+  const menuStyles = new Set();
   if (sourceFiles.has('sections/header-group.json')) {
     const hg = JSON.parse(sourceFiles.get('sections/header-group.json').buf.toString('utf8').replace(COMMENT_HEADER_RE, ''));
     const hdrSec = Object.values(hg.sections || {}).find((s) => s && s.type === 'header');
     const ov = hdrSec?.settings?.bt_header_layout;
     if (ov && ov !== 'theme') headerLayouts.add(ov);
     else headerLayouts.add(resolvedConfig.current.bt_header_layout || 'logo-left-menu-center');
+    const msOv = hdrSec?.settings?.bt_menu_style;
+    if (msOv && msOv !== 'theme') menuStyles.add(msOv);
+    else menuStyles.add(resolvedConfig.current.bt_menu_style || 'classic-mega');
   } else {
     headerLayouts.add(resolvedConfig.current.bt_header_layout || 'logo-left-menu-center');
+    menuStyles.add(resolvedConfig.current.bt_menu_style || 'classic-mega');
   }
 
   return {
     skipPruning,
     cardStyles,
     headerLayouts,
+    menuStyles,
     cartStyle: resolvedConfig.current.bt_cart_style || 'standard',
     collectionLayouts,
     productLayouts,
@@ -579,6 +586,22 @@ function applyFeatureTransforms(relPath, content, features, motionFlags, variant
       if (!variantCtx.headerLayouts.has('vehicle-bar-header')) {
         out = out.replace(/.*bt-header-vehicle\.js.*\r?\n/g, '');
         out = out.replace(/\{%-?\s*if resolved_bt_layout == 'vehicle-bar-header'\s*-?%\}[\s\S]*?\{%-?\s*endif\s*-?%\}/g, '');
+      }
+      const menuAssets = {
+        'classic-mega': 'bt-menu-classic.css',
+        'menu-board-panel': 'bt-menu-coffee.css',
+        'editorial-panel': 'bt-menu-beauty.css',
+        'launcher-panel': 'bt-menu-games.css',
+        'vehicle-bar-grid': 'bt-menu-automobiles.css',
+        'fullscreen-overlay': 'bt-menu-fashion.css',
+      };
+      for (const [msKey, msFile] of Object.entries(menuAssets)) {
+        if (!variantCtx.menuStyles.has(msKey)) {
+          out = out.replace(new RegExp(`.*${msFile.replace(/\./g, '\\.')}.*\\r?\\n`, 'g'), '');
+        }
+      }
+      if (!variantCtx.menuStyles.size || (variantCtx.menuStyles.size === 1 && variantCtx.menuStyles.has('classic-mega'))) {
+        out = out.replace(/.*bt-menu-engine\.js.*\r?\n/g, '');
       }
     }
 
@@ -987,6 +1010,7 @@ function bundleAssetsAndRewriteLiquid(outFiles, keptAssets, keptSections, keptSn
     'bt-collection.js',
     'bt-product.js',
     'bt-card-variants.js',
+    'bt-menu-engine.js',
     'bt-header-vehicle.js',
     'bt-product-builders.js',
     'bt-hotspot-diagram.js',

@@ -186,7 +186,12 @@
       assign bt_active_niche_key = settings.bt_kit_menu_handle | remove: '-menu' | strip
       if bt_active_niche_key == 'automobiles'
         assign bt_active_niche_key = 'auto'
+      elsif bt_active_niche_key == 'main'
+        assign bt_active_niche_key = 'universal'
       endif
+    endif
+    if bt_active_niche_key == blank and settings.bt_enable_demo_home_themes
+      assign bt_active_niche_key = 'universal'
     endif
 
     if bt_demo_key != blank
@@ -211,7 +216,7 @@
         endif
       endif
     else
-      if settings.bt_kit_menu_handle != blank
+      if settings.bt_kit_menu_handle != blank and settings.bt_kit_menu_handle != 'main-menu'
         assign kit_ctx_menu = linklists[settings.bt_kit_menu_handle]
       endif
       if bt_menu_mode == 'kit_auto'
@@ -253,6 +258,23 @@
     elsif resolved_bt_layout == 'logo-left' or resolved_bt_layout == 'logo-left-menu-center' or resolved_bt_layout == 'hud-pill-center' or resolved_bt_layout == 'vehicle-bar-header' or resolved_bt_layout == 'minimal-editorial-bar'
       assign resolved_logo_position = 'middle-left'
     endif
+
+    assign resolved_bt_menu_style = section.settings.bt_menu_style | default: 'theme'
+    if resolved_bt_menu_style == 'theme'
+      if bt_demo_key != blank
+        assign k_ms = 'bt_demo_' | append: bt_demo_key | append: '_menu_style'
+        assign resolved_bt_menu_style = settings[k_ms] | default: settings.bt_menu_style | default: 'classic-mega'
+      else
+        assign resolved_bt_menu_style = settings.bt_menu_style | default: 'classic-mega'
+      endif
+    endif
+
+    assign bt_need_menu_engine = false
+    if settings.bt_enable_demo_home_themes or resolved_bt_menu_style != 'classic-mega'
+      if section.settings.menu_type_desktop != 'drawer' or resolved_bt_menu_style == 'fullscreen-overlay'
+        assign bt_need_menu_engine = true
+      endif
+    endif
   -%}
   {%- case resolved_bt_layout -%}
     {%- when 'stacked-editorial' -%}
@@ -265,7 +287,24 @@
     {%- when 'minimal-editorial-bar' -%}
       {{ 'bt-header-minimal.css' | asset_url | stylesheet_tag }}
   {%- endcase -%}
-  <header class="header bt-header bt-header--{{ resolved_bt_layout }} header--{{ resolved_logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if has_menu_active %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
+  {%- case resolved_bt_menu_style -%}
+    {%- when 'menu-board-panel' -%}
+      {{ 'bt-menu-coffee.css' | asset_url | stylesheet_tag }}
+    {%- when 'editorial-panel' -%}
+      {{ 'bt-menu-beauty.css' | asset_url | stylesheet_tag }}
+    {%- when 'launcher-panel' -%}
+      {{ 'bt-menu-games.css' | asset_url | stylesheet_tag }}
+    {%- when 'vehicle-bar-grid' -%}
+      {{ 'bt-menu-automobiles.css' | asset_url | stylesheet_tag }}
+    {%- when 'fullscreen-overlay' -%}
+      {{ 'bt-menu-fashion.css' | asset_url | stylesheet_tag }}
+    {%- else -%}
+      {{ 'bt-menu-classic.css' | asset_url | stylesheet_tag }}
+  {%- endcase -%}
+  {%- if bt_need_menu_engine -%}
+    <script src="{{ 'bt-menu-engine.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+  <header class="header bt-header bt-header--{{ resolved_bt_layout }} header--{{ resolved_logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if has_menu_active %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}" data-bt-menu-style="{{ resolved_bt_menu_style }}"{% if bt_need_menu_engine %} data-bt-menu-root{% endif %}>
     {%- liquid
       assign render_search_left = false
       if resolved_logo_position == 'top-center' or has_menu_active == false or shop.customer_accounts_enabled
@@ -805,6 +844,21 @@
         { "value": "hud-pill-center", "label": "HUD pill command bar" },
         { "value": "vehicle-bar-header", "label": "Vehicle garage bar header" },
         { "value": "minimal-editorial-bar", "label": "Minimal editorial monochrome bar" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "bt_menu_style",
+      "label": "Menu & dropdown style override",
+      "options": [
+        { "value": "theme", "label": "Use theme setting" },
+        { "value": "classic-mega", "label": "Classic mega panel + slide drawer" },
+        { "value": "menu-board-panel", "label": "Coffee roastery menu board + tabbed drawer" },
+        { "value": "editorial-panel", "label": "Beauty editorial preview panel + accordions" },
+        { "value": "launcher-panel", "label": "Games platform launcher + bottom sheet" },
+        { "value": "vehicle-bar-grid", "label": "Automobiles vehicle bar grid + pinned drawer" },
+        { "value": "fullscreen-overlay", "label": "Fashion full-screen overlay + image swap" }
       ],
       "default": "theme"
     },

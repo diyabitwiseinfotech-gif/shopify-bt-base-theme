@@ -1,0 +1,22 @@
+/* Automobiles Kit: Vehicle Selector Bar & Category Grid + Pinned Mobile Drawer */
+.bt-header[data-bt-menu-style='vehicle-bar-grid'] [data-bt-menu-panel][hidden],
+.bt-header[data-bt-menu-style='vehicle-bar-grid'] [data-bt-acc-panel][hidden] {
+  display: none;
+}
+
+.bt-header[data-bt-menu-style='vehicle-bar-grid'] .bt-menu-auto-grid {
+  background: var(--bt-bg-color, rgb(var(--color-background)));
+  border-top: 2px solid var(--bt-accent-color, rgb(var(--color-foreground)));
+  box-shadow: var(--bt-card-shadow, 0 12px 30px rgba(0, 0, 0, 0.1));
+}
+
+body.bt-menu-modal-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-header[data-bt-menu-style='vehicle-bar-grid'] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -6,7 +6,7 @@ const path = require('node:path');
 const ROOT = process.cwd();
 const COMMENT_HEADER_RE = /^\s*\/\*[\s\S]*?\*\/\s*/;
 
-const DIMENSIONS = ['productCard', 'collectionLayout', 'productPage', 'cartStyle', 'headerLayout', 'homeHero'];
+const DIMENSIONS = ['productCard', 'collectionLayout', 'productPage', 'cartStyle', 'headerLayout', 'homeHero', 'menuStyle'];
 
 const UTILITY_SECTIONS = new Set([
   'bt-hero-slider',
@@ -62,6 +62,15 @@ const HEADER_ASSET_MAP = {
   'minimal-editorial-bar': 'bt-header-minimal.css',
 };
 
+const MENU_ASSET_MAP = {
+  'classic-mega': 'bt-menu-classic.css',
+  'menu-board-panel': 'bt-menu-coffee.css',
+  'editorial-panel': 'bt-menu-beauty.css',
+  'launcher-panel': 'bt-menu-games.css',
+  'vehicle-bar-grid': 'bt-menu-automobiles.css',
+  'fullscreen-overlay': 'bt-menu-fashion.css',
+};
+
 function readJsonSafe(filePath, errors) {
   try {
     const raw = fs.readFileSync(filePath, 'utf8').replace(COMMENT_HEADER_RE, '');
@@ -80,6 +89,7 @@ function getSchemaOptionValues(themeRoot) {
     cartStyle: [],
     headerLayout: [],
     homeHero: [],
+    menuStyle: [],
     styles: [],
     motions: [],
   };
@@ -101,6 +111,7 @@ function getSchemaOptionValues(themeRoot) {
         if (s.id === 'bt_card_style') result.productCard = (s.options || []).map((o) => o.value);
         if (s.id === 'bt_cart_style') result.cartStyle = (s.options || []).map((o) => o.value);
         if (s.id === 'bt_header_layout') result.headerLayout = (s.options || []).map((o) => o.value);
+        if (s.id === 'bt_menu_style') result.menuStyle = (s.options || []).map((o) => o.value);
       }
     }
   }
@@ -294,6 +305,7 @@ function checkKits(opts = {}) {
     const productPage = prodTpl?.sections?.main?.settings?.bt_product_layout || 'classic';
     const cartStyle = kitJson.structure?.bt_cart_style || sdJson?.current?.bt_cart_style || 'standard';
     const headerLayout = kitJson.structure?.bt_header_layout || sdJson?.current?.bt_header_layout || 'logo-left-menu-center';
+    const menuStyle = kitJson.structure?.bt_menu_style || sdJson?.current?.bt_menu_style || 'classic-mega';
     const heroId = (idxJson.order || [])[0];
     const homeHero = idxJson.sections?.[heroId]?.settings?.hero_style || 'full-width';
 
@@ -328,6 +340,12 @@ function checkKits(opts = {}) {
     verifyOption(library.homeHero, 'homeHero', homeHero);
     verifyAsset('bt-hero-slider.css', 'homeHero', homeHero);
 
+    verifyOption(library.menuStyle, 'menuStyle', menuStyle);
+    verifyAsset(MENU_ASSET_MAP[menuStyle] || 'bt-menu-classic.css', 'menuStyle', menuStyle);
+    if (menuStyle !== 'classic-mega') {
+      verifyAsset('bt-menu-engine.js', 'menuStyle', menuStyle);
+    }
+
     const signatureSections = (idxJson.order || [])
       .map((id) => idxJson.sections?.[id]?.type)
       .filter((t) => t && !UTILITY_SECTIONS.has(t));
@@ -343,6 +361,7 @@ function checkKits(opts = {}) {
         cartStyle,
         headerLayout,
         homeHero,
+        menuStyle,
       },
     });
   }
@@ -365,7 +384,7 @@ function checkKits(opts = {}) {
       });
 
       if (shared.length > 2) {
-        const msg = `Kits "${a.kit}" and "${b.kit}" share ${shared.length}/6 structural choices (${shared.map((d) => `${d}=${a.choices[d]}`).join(', ')}). Limit is 2/6.`;
+        const msg = `Kits "${a.kit}" and "${b.kit}" share ${shared.length}/7 structural choices (${shared.map((d) => `${d}=${a.choices[d]}`).join(', ')}). Limit is 2/7.`;
         if (warnOnly) {
           warnings.push(msg);
         } else {
@@ -445,7 +464,7 @@ function main() {
   }
 
   const maxShared = res.pairs.reduce((acc, p) => Math.max(acc, p.sharedCount), 0);
-  console.log(`PASS: All ${res.matrix.length} kits passed schema, file, variant, and difference checks (max pair overlap: ${maxShared}/6, limit: 2/6).`);
+  console.log(`PASS: All ${res.matrix.length} kits passed schema, file, variant, and difference checks (max pair overlap: ${maxShared}/7, limit: 2/7).`);
 }
 
 if (require.main === module) {

@@ -9,12 +9,18 @@
     assign bt_root_kit_key = settings.bt_kit_menu_handle | remove: '-menu' | strip
     if bt_root_kit_key == 'automobiles'
       assign bt_root_kit_key = 'auto'
-    endif
-    if bt_root_kit_key == blank
-      assign bt_root_kit_key = 'beauty'
+    elsif bt_root_kit_key == 'main' or bt_root_kit_key == blank
+      assign bt_root_kit_key = 'universal'
     endif
     assign bt_current_ssr_key = bt_demo_key | default: bt_root_kit_key | strip
+    assign bt_main_menu = linklists['main-menu']
   -%}
+  {%- capture bt_cat_universal -%}{%- render 'bt-niche-catalog-url', niche_key: 'universal', menu: bt_main_menu, fallback_url: routes.all_products_collection_url -%}{%- endcapture -%}
+  {%- capture bt_cat_beauty -%}{%- render 'bt-niche-catalog-url', niche_key: 'beauty', menu: bt_main_menu, fallback_url: routes.all_products_collection_url -%}{%- endcapture -%}
+  {%- capture bt_cat_auto -%}{%- render 'bt-niche-catalog-url', niche_key: 'auto', menu: bt_main_menu, fallback_url: routes.all_products_collection_url -%}{%- endcapture -%}
+  {%- capture bt_cat_games -%}{%- render 'bt-niche-catalog-url', niche_key: 'games', menu: bt_main_menu, fallback_url: routes.all_products_collection_url -%}{%- endcapture -%}
+  {%- capture bt_cat_fashion -%}{%- render 'bt-niche-catalog-url', niche_key: 'fashion', menu: bt_main_menu, fallback_url: routes.all_products_collection_url -%}{%- endcapture -%}
+  {%- capture bt_cat_coffee -%}{%- render 'bt-niche-catalog-url', niche_key: 'coffee', menu: bt_main_menu, fallback_url: routes.all_products_collection_url -%}{%- endcapture -%}
   <script id="bt-demo-profiles-data" type="application/json">
     {
       "ssrKey": {{ bt_current_ssr_key | json }},
@@ -23,13 +29,32 @@
       "isHomeIndex": {% if template.name == 'index' %}true{% else %}false{% endif %},
       "explicitKey": {{ bt_demo_key | json }},
       "profiles": {
+        "universal": {
+          "catalogUrl": {{ bt_cat_universal | strip | json }},
+          "buttonStyle": {{ settings.bt_demo_universal_button_style | default: 'filled' | json }},
+          "cardStyle": "bordered",
+          "collectionLayout": "standard",
+          "productLayout": "classic",
+          "cartStyle": "standard",
+          "headerLayout": {{ settings.bt_demo_universal_header_layout | default: 'logo-left-menu-center' | json }},
+          "menuStyle": {{ settings.bt_demo_universal_menu_style | default: 'classic-mega' | json }},
+          "footerLayout": {{ settings.bt_demo_universal_footer_layout | default: '4-columns' | json }},
+          "footerTone": {{ settings.bt_demo_universal_footer_tone | default: 'dark' | json }},
+          "motionLevel": "expressive",
+          "magnetic": "true",
+          "tilt": "true",
+          "flyCart": "true",
+          "viewTransitions": "true"
+        },
         "beauty": {
+          "catalogUrl": {{ bt_cat_beauty | strip | json }},
           "buttonStyle": {{ settings.bt_demo_beauty_button_style | default: 'filled' | json }},
           "cardStyle": "editorial-swatch",
           "collectionLayout": "editorial-rail",
           "productLayout": "sticky-routine",
           "cartStyle": "sample-picker-drawer",
           "headerLayout": {{ settings.bt_demo_beauty_header_layout | default: 'stacked-editorial' | json }},
+          "menuStyle": {{ settings.bt_demo_beauty_menu_style | default: 'editorial-panel' | json }},
           "footerLayout": {{ settings.bt_demo_beauty_footer_layout | default: 'centered' | json }},
           "footerTone": {{ settings.bt_demo_beauty_footer_tone | default: 'light' | json }},
           "motionLevel": "subtle",
@@ -39,12 +64,14 @@
           "viewTransitions": "false"
         },
         "auto": {
+          "catalogUrl": {{ bt_cat_auto | strip | json }},
           "buttonStyle": {{ settings.bt_demo_auto_button_style | default: 'filled' | json }},
           "cardStyle": "spec-sheet",
           "collectionLayout": "parts-catalog",
           "productLayout": "garage-spec",
           "cartStyle": "parts-po-table",
           "headerLayout": {{ settings.bt_demo_auto_header_layout | default: 'vehicle-bar-header' | json }},
+          "menuStyle": {{ settings.bt_demo_auto_menu_style | default: 'vehicle-bar-grid' | json }},
           "footerLayout": {{ settings.bt_demo_auto_footer_layout | default: '4-columns' | json }},
           "footerTone": {{ settings.bt_demo_auto_footer_tone | default: 'dark' | json }},
           "motionLevel": "playful",
@@ -54,12 +81,14 @@
           "viewTransitions": "false"
         },
         "games": {
+          "catalogUrl": {{ bt_cat_games | strip | json }},
           "buttonStyle": {{ settings.bt_demo_games_button_style | default: 'outline' | json }},
           "cardStyle": "hud-stat",
           "collectionLayout": "arcade-rows",
           "productLayout": "hud-showcase",
           "cartStyle": "loadout-xp-drawer",
           "headerLayout": {{ settings.bt_demo_games_header_layout | default: 'hud-pill-center' | json }},
+          "menuStyle": {{ settings.bt_demo_games_menu_style | default: 'launcher-panel' | json }},
           "footerLayout": {{ settings.bt_demo_games_footer_layout | default: '3-columns' | json }},
           "footerTone": {{ settings.bt_demo_games_footer_tone | default: 'dark' | json }},
           "motionLevel": "expressive",
@@ -69,12 +98,14 @@
           "viewTransitions": "true"
         },
         "fashion": {
+          "catalogUrl": {{ bt_cat_fashion | strip | json }},
           "buttonStyle": {{ settings.bt_demo_fashion_button_style | default: 'filled' | json }},
           "cardStyle": "lookbook-hover",
           "collectionLayout": "lookbook-feed",
           "productLayout": "stacked-atelier",
           "cartStyle": "minimal-editorial-page",
           "headerLayout": {{ settings.bt_demo_fashion_header_layout | default: 'minimal-editorial-bar' | json }},
+          "menuStyle": {{ settings.bt_demo_fashion_menu_style | default: 'fullscreen-overlay' | json }},
           "footerLayout": {{ settings.bt_demo_fashion_footer_layout | default: '4-columns' | json }},
           "footerTone": {{ settings.bt_demo_fashion_footer_tone | default: 'light' | json }},
           "motionLevel": "subtle",
@@ -84,12 +115,14 @@
           "viewTransitions": "false"
         },
         "coffee": {
+          "catalogUrl": {{ bt_cat_coffee | strip | json }},
           "buttonStyle": {{ settings.bt_demo_coffee_button_style | default: 'outline' | json }},
           "cardStyle": "bag-label",
           "collectionLayout": "roast-shelf",
           "productLayout": "roastery",
           "cartStyle": "sub-roast-drawer",
           "headerLayout": {{ settings.bt_demo_coffee_header_layout | default: 'logo-centered' | json }},
+          "menuStyle": {{ settings.bt_demo_coffee_menu_style | default: 'menu-board-panel' | json }},
           "footerLayout": {{ settings.bt_demo_coffee_footer_layout | default: '3-columns' | json }},
           "footerTone": {{ settings.bt_demo_coffee_footer_tone | default: 'dark' | json }},
           "motionLevel": "playful",
@@ -104,6 +137,12 @@
         "hud-pill-center": {{ 'bt-header-hud.css' | asset_url | json }},
         "vehicle-bar-header": {{ 'bt-header-vehicle.css' | asset_url | json }},
         "minimal-editorial-bar": {{ 'bt-header-minimal.css' | asset_url | json }},
+        "classic-mega": {{ 'bt-menu-classic.css' | asset_url | json }},
+        "menu-board-panel": {{ 'bt-menu-coffee.css' | asset_url | json }},
+        "editorial-panel": {{ 'bt-menu-beauty.css' | asset_url | json }},
+        "launcher-panel": {{ 'bt-menu-games.css' | asset_url | json }},
+        "vehicle-bar-grid": {{ 'bt-menu-automobiles.css' | asset_url | json }},
+        "fullscreen-overlay": {{ 'bt-menu-fashion.css' | asset_url | json }},
         "bag-label": {{ 'bt-card-bag-label.css' | asset_url | json }},
         "editorial-swatch": {{ 'bt-card-editorial-swatch.css' | asset_url | json }},
         "hud-stat": {{ 'bt-card-hud-stat.css' | asset_url | json }},

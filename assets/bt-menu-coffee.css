@@ -1,0 +1,23 @@
+/* Coffee Kit: Menu Board Panel & Tabbed Mobile Drawer */
+.bt-header[data-bt-menu-style='menu-board-panel'] [data-bt-menu-panel][hidden],
+.bt-header[data-bt-menu-style='menu-board-panel'] [data-bt-menu-tabpanel][hidden] {
+  display: none;
+}
+
+.bt-header[data-bt-menu-style='menu-board-panel'] .bt-menu-board {
+  background: var(--bt-bg-color, rgb(var(--color-background)));
+  border-top: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+  border-bottom: 2px solid var(--bt-accent-color, rgb(var(--color-foreground)));
+  box-shadow: var(--bt-card-shadow, 0 12px 32px rgba(0, 0, 0, 0.08));
+}
+
+body.bt-menu-modal-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-header[data-bt-menu-style='menu-board-panel'] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

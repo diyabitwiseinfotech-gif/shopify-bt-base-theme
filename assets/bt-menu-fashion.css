@@ -1,0 +1,24 @@
+/* Fashion Kit: Fullscreen Architectural Overlay & Image-Swap Links */
+.bt-header[data-bt-menu-style='fullscreen-overlay'] [data-bt-menu-overlay][hidden] {
+  display: none;
+}
+
+.bt-header[data-bt-menu-style='fullscreen-overlay'] .bt-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--bt-bg-color, rgb(var(--color-background)));
+  color: rgb(var(--color-foreground));
+  overflow-y: auto;
+}
+
+body.bt-menu-modal-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-header[data-bt-menu-style='fullscreen-overlay'] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

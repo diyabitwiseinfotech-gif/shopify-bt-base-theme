@@ -6,6 +6,7 @@
     "bt_card_style": "hud-stat",
     "bt_cart_style": "loadout-xp-drawer",
     "bt_header_layout": "hud-pill-center",
+    "bt_menu_style": "launcher-panel",
     "bt_footer_layout": "3-columns",
     "bt_footer_tone": "dark",
     "bt_free_shipping_threshold": 100,

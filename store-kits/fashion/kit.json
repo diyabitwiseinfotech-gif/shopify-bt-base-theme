@@ -9,6 +9,7 @@
     "bt_enable_atc_popup": true,
     "cart_type": "notification",
     "bt_header_layout": "minimal-editorial-bar",
+    "bt_menu_style": "fullscreen-overlay",
     "bt_footer_layout": "4-columns",
     "bt_footer_tone": "light",
     "bt_free_shipping_threshold": 200,

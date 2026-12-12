@@ -6,6 +6,7 @@
     "bt_card_style": "editorial-swatch",
     "bt_cart_style": "sample-picker-drawer",
     "bt_header_layout": "stacked-editorial",
+    "bt_menu_style": "editorial-panel",
     "bt_footer_layout": "centered",
     "bt_footer_tone": "light",
     "bt_free_shipping_threshold": 80,
