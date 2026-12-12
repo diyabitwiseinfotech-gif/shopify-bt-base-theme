@@ -1,0 +1,269 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-spotlight-finder.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-spotlight-finder.js' | asset_url }}" defer="defer"></script>
+
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
+
+{%- liquid
+  assign cats_raw = ''
+  for block in section.blocks
+    assign c = block.settings.category | strip
+    if c != blank
+      assign probe = '|' | append: c | append: '|'
+      unless cats_raw contains probe
+        assign cats_raw = cats_raw | append: probe
+      endunless
+    endif
+  endfor
+  assign unique_cats = cats_raw | remove_first: '|' | split: '||'
+-%}
+
+<section class="bt-spotlight-finder gradient color-{{ section.settings.color_scheme }}" id="bt-section-{{ section.id }}" data-bt-spotlight-finder {{ bt_reveal }}>
+  <div class="bt-container">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.heading,
+        subtitle: section.settings.subheading,
+        alignment: section.settings.heading_alignment,
+        headline_animation: section.settings.headline_animation
+      -%}
+    {%- endif -%}
+
+    <div class="bt-sf__controls">
+      <div class="bt-sf__group" role="group" aria-label="Filter by category">
+        <button type="button" class="bt-sf__pill is-active" data-bt-sf-cat="all" aria-pressed="true">All Picks</button>
+        {%- for cat in unique_cats -%}
+          {%- assign clean_cat = cat | remove: '|' | strip -%}
+          {%- if clean_cat != blank -%}
+            <button type="button" class="bt-sf__pill" data-bt-sf-cat="{{ clean_cat | escape }}" aria-pressed="false">{{ clean_cat | escape }}</button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="bt-sf__group" role="group" aria-label="Filter by budget">
+        <button type="button" class="bt-sf__pill is-active" data-bt-sf-budget="0" aria-pressed="true">Any Budget</button>
+        <button type="button" class="bt-sf__pill" data-bt-sf-budget="6000" aria-pressed="false">Under $60</button>
+        <button type="button" class="bt-sf__pill" data-bt-sf-budget="10000" aria-pressed="false">Under $100</button>
+      </div>
+    </div>
+
+    <div class="bt-sf__grid">
+      <div class="bt-sf__stage" aria-live="polite">
+        <div class="bt-sf__stage-media" data-bt-sf-media></div>
+        <div class="bt-sf__stage-meta">
+          <div class="bt-sf__badge-row">
+            <span class="bt-sf__badge" data-bt-sf-badge>Spotlight</span>
+            <span class="bt-sf__rating" data-bt-sf-rating>4.9 ★</span>
+          </div>
+          <h3 class="bt-sf__title" data-bt-sf-title></h3>
+          <div class="bt-sf__price" data-bt-sf-price></div>
+          <p class="bt-sf__desc" data-bt-sf-desc></p>
+          <ul class="bt-sf__bullets" data-bt-sf-bullets></ul>
+          <div class="bt-sf__actions">
+            <button type="button" class="bt-btn" data-bt-sf-atc hidden>Add to Cart</button>
+            <a href="{{ routes.all_products_collection_url }}" class="bt-btn bt-btn--outline" data-bt-sf-link>View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bt-sf__rail" role="group" aria-label="Select product to spotlight">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign prod = block.settings.product
+            assign disp_var = prod.selected_or_first_available_variant | default: prod.variants.first
+            assign item_title = block.settings.title | default: prod.title | default: 'Featured Pick'
+            assign price_cents = disp_var.price | default: block.settings.fallback_price_cents | default: 6800
+          -%}
+          <button
+            type="button"
+            class="bt-sf__item{% if forloop.first %} is-selected{% endif %}"
+            data-bt-sf-item="{{ forloop.index0 }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="bt-sf__item-thumb">
+              {%- if prod.featured_media -%}
+                {{ prod.featured_media.preview_image | image_url: width: 220 | image_tag: loading: 'lazy', sizes: '80px', alt: item_title }}
+              {%- else -%}
+                <svg viewBox="0 0 80 90" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+                  <rect x="14" y="14" width="52" height="62" rx="8"/>
+                  <circle cx="40" cy="45" r="12"/>
+                </svg>
+              {%- endif -%}
+            </div>
+            <div>
+              <span class="bt-sf__item-cat">{{ block.settings.category | escape }}</span>
+              <span class="bt-sf__item-title">{{ item_title | escape }}</span>
+            </div>
+            <span class="bt-sf__item-price">{{ price_cents | money }}</span>
+          </button>
+        {%- endfor -%}
+
+        <div class="bt-sf__empty" data-bt-sf-empty hidden>No items match this filter combination. Choose "Any Budget" or "All Picks" above.</div>
+      </div>
+
+      <script type="application/json" data-bt-sf-data>
+        [
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign prod = block.settings.product
+              assign disp_var = prod.selected_or_first_available_variant | default: prod.variants.first
+              assign item_title = block.settings.title | default: prod.title | default: 'Featured Pick'
+              assign price_cents = disp_var.price | default: block.settings.fallback_price_cents | default: 6800
+              assign p_img = ''
+              if prod.featured_media
+                assign p_img = prod.featured_media.preview_image | image_url: width: 640
+              endif
+            -%}
+            {
+              "category": {{ block.settings.category | json }},
+              "badge": {{ block.settings.badge | json }},
+              "rating": {{ block.settings.rating | json }},
+              "title": {{ item_title | json }},
+              "description": {{ block.settings.description | json }},
+              "highlights": {{ block.settings.highlights | split: ',' | json }},
+              "priceCents": {{ price_cents | json }},
+              "priceFormatted": {{ price_cents | money | json }},
+              "url": {{ prod.url | default: routes.all_products_collection_url | json }},
+              "variantId": {{ disp_var.id | default: 0 | json }},
+              "image": {{ p_img | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      </script>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BT Spotlight Finder",
+  "tag": "section",
+  "class": "bt-section-spotlight-finder",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Interactive Product Spotlight"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Filter by use case or budget and click any pick to inspect highlights live."
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        { "value": "theme", "label": "Follow theme motion level" },
+        { "value": "none", "label": "None" },
+        { "value": "fade-up", "label": "Fade up" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline animation",
+      "options": [
+        { "value": "theme", "label": "Theme default" },
+        { "value": "none", "label": "None" },
+        { "value": "words", "label": "Words" }
+      ],
+      "default": "theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spotlight_item",
+      "name": "Spotlight item",
+      "settings": [
+        { "type": "text", "id": "category", "label": "Category filter tag", "default": "Everyday" },
+        { "type": "text", "id": "badge", "label": "Spotlight badge", "default": "Top Pick" },
+        { "type": "text", "id": "rating", "label": "Rating badge", "default": "4.9 ★ (140+)" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "number", "id": "fallback_price_cents", "label": "Fallback price (cents)", "default": 6800 },
+        { "type": "textarea", "id": "description", "label": "Short pitch", "default": "Engineered for clean everyday utility with durable materials and multi-variant sizing." },
+        { "type": "text", "id": "highlights", "label": "Key highlights (comma separated)", "default": "Multi-variant options, Fast 24h dispatch, 30-day exchange guarantee" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Spotlight Finder",
+      "blocks": [
+        {
+          "type": "spotlight_item",
+          "settings": {
+            "category": "Carry",
+            "badge": "Best Seller",
+            "rating": "4.9 ★ (218)",
+            "title": "Everyday Heavyweight Canvas Tote",
+            "fallback_price_cents": 6800,
+            "description": "24oz structured cotton canvas tote with reinforced laptop sleeve and brass snap closure.",
+            "highlights": "Fits 16-inch laptops, 3 neutral colorways, Reinforced double-stitched straps"
+          }
+        },
+        {
+          "type": "spotlight_item",
+          "settings": {
+            "category": "Workspace",
+            "badge": "Studio Choice",
+            "rating": "4.8 ★ (96)",
+            "title": "Anodized Aluminum Desk Tray",
+            "fallback_price_cents": 5400,
+            "description": "CNC-machined solid aluminum tray with natural cork base to organize daily desk tools.",
+            "highlights": "Precision bead-blasted finish, Non-slip cork base, Modular layout fit"
+          }
+        },
+        {
+          "type": "spotlight_item",
+          "settings": {
+            "category": "Apparel",
+            "badge": "New Drop",
+            "rating": "5.0 ★ (74)",
+            "title": "Fine Merino Knit Crewneck",
+            "fallback_price_cents": 12800,
+            "description": "Breathable extra-fine Australian merino knit with clean tailored shoulder seams.",
+            "highlights": "Year-round breathable wool, Pre-washed softness, 4 tailored sizes"
+          }
+        },
+        {
+          "type": "spotlight_item",
+          "settings": {
+            "category": "Gifting",
+            "badge": "Gift Favorite",
+            "rating": "4.9 ★ (163)",
+            "title": "Matte Stoneware Canister Set",
+            "fallback_price_cents": 4800,
+            "description": "Airtight silicone-sealed ceramic jar duo topped with sustainably harvested beechwood lids.",
+            "highlights": "Airtight silicone gasket, Dishwasher-safe glaze, Ready-to-gift box"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

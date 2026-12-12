@@ -13,7 +13,7 @@
     "article": "article",
     "extra": ["about", "contact", "faq"]
   },
-  "extraSections": ["bt-tabs", "bt-countdown", "bt-promo-banner"],
+  "extraSections": ["bt-spotlight-finder", "bt-tabs", "bt-countdown", "bt-promo-banner"],
   "features": {
     "wishlist": true,
     "compare": true,

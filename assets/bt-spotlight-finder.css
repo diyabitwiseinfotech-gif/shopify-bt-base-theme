@@ -1,0 +1,287 @@
+/* Interactive Spotlight Finder & Live Stage Switcher */
+.bt-spotlight-finder {
+  padding-block: var(--bt-section-spacing);
+}
+
+@media (max-width: 749px) {
+  .bt-spotlight-finder {
+    padding-block: var(--bt-section-spacing-mobile);
+  }
+}
+
+.bt-sf__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 2.2rem;
+}
+
+.bt-sf__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.bt-sf__pill {
+  padding: 0.6rem 1.35rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+  border-radius: var(--bt-button-radius, 999px);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.bt-sf__pill.is-active {
+  background: var(--bt-accent-color, rgb(var(--color-button)));
+  border-color: var(--bt-accent-color, rgb(var(--color-button)));
+  color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+.bt-sf__pill:focus-visible,
+.bt-sf__item:focus-visible {
+  outline: 2px solid var(--bt-accent-color, currentColor);
+  outline-offset: 2px;
+}
+
+.bt-sf__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 2.2rem;
+  align-items: stretch;
+}
+
+@media (max-width: 899px) {
+  .bt-sf__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bt-sf__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 2.2rem;
+  align-items: center;
+  padding: 2.2rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  border-radius: var(--bt-card-radius, 10px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.03));
+  box-shadow: var(--bt-card-shadow, none);
+}
+
+@media (max-width: 649px) {
+  .bt-sf__stage {
+    grid-template-columns: 1fr;
+    padding: 1.6rem;
+    gap: 1.6rem;
+  }
+}
+
+.bt-sf__stage-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--bt-card-radius, 10px) * 0.8);
+  overflow: hidden;
+  background: rgb(var(--color-background));
+}
+
+.bt-sf__stage-media img,
+.bt-sf__stage-media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bt-sf__stage-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bt-sf__badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bt-sf__badge {
+  padding: 0.3rem 0.95rem;
+  border-radius: var(--bt-button-radius, 999px);
+  background: var(--bt-accent-color, rgb(var(--color-button)));
+  color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bt-sf__rating {
+  font-size: 1.25rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.bt-sf__title {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.bt-sf__price {
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-sf__desc {
+  margin: 0;
+  font-size: 1.4rem;
+  opacity: 0.82;
+  line-height: 1.55;
+}
+
+.bt-sf__bullets {
+  list-style: none;
+  margin: 0.2rem 0 0.6rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bt-sf__bullets li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.3rem;
+}
+
+.bt-sf__bullets li::before {
+  content: '✓';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: rgb(var(--color-background));
+  border: 1px solid rgba(var(--color-foreground), 0.16);
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bt-sf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+/* Rail items */
+.bt-sf__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bt-sf__item {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  gap: 1.2rem;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 1.1rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.15));
+  border-radius: var(--bt-card-radius, 8px);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bt-sf__item[hidden] {
+  display: none;
+}
+
+.bt-sf__item:hover {
+  transform: translateY(-2px);
+  border-color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-sf__item.is-selected {
+  border-color: var(--bt-accent-color, rgb(var(--color-button)));
+  box-shadow: var(--bt-shadow-sm, 0 4px 14px rgba(0, 0, 0, 0.06));
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.03));
+}
+
+.bt-sf__item-thumb {
+  width: 7rem;
+  height: 7.8rem;
+  border-radius: calc(var(--bt-card-radius, 8px) * 0.65);
+  overflow: hidden;
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+}
+
+.bt-sf__item-thumb img,
+.bt-sf__item-thumb svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bt-sf__item-cat {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.68;
+}
+
+.bt-sf__item-title {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.bt-sf__item-price {
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-sf__empty {
+  padding: 2rem;
+  border: 1px dashed rgba(var(--color-foreground), 0.2);
+  border-radius: var(--bt-card-radius, 8px);
+  text-align: center;
+  font-size: 1.4rem;
+  opacity: 0.78;
+}
+
+.bt-sf__empty[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-sf__pill,
+  .bt-sf__item {
+    transition: none;
+  }
+  .bt-sf__item:hover {
+    transform: none;
+  }
+}

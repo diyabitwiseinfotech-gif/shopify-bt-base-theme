@@ -1,13 +1,20 @@
-# Universal Store Kit (`Minimal` Showcase Edition)
+# Universal Store Kit (`All-Star Flagship Showcase`)
 
-A neutral, agency-grade multi-variant store built for any general retail catalog using `bordered` product cards (`10px` radius + pill CTAs + hover elevation), classic `standard` collection/product/cart layouts, `logo-left-menu-center` header, a dark 4-column footer, `Minimal` design tokens, and `Playful` motion (scroll reveals, desktop card tilt, magnetic buttons, kinetic word-split headlines, fly-to-cart, plus interactive `bt-marquee`, `bt-banner-grid`, `bt-tabbed-products`, `bt-drag-gallery`, and `bt-promo-banner` countdown).
+A neutral, agency-grade multi-variant store uniting the signature interactive modules from across the entire theme library plus its own unique **Interactive Product Spotlight (`bt-spotlight-finder`)**, built on `Minimal` tokens, `bordered` product cards (`10px` radius + pill CTAs), `Playful` motion, classic `standard` collection/product/cart layouts, `logo-left-menu-center` header, and a dark 4-column footer.
 
-## Included Templates & Files
-- `kit.json`: Structural defaults (`bordered` cards, `standard` drawer cart, `logo-left-menu-center` header, `4-columns` dark footer, `$75` free-shipping bar, `playful` motion).
-- `store.config.json`: Build manifest (`useKitTemplates: true`, `locales: ["en"]`).
-- `settings_data.json`: `Minimal` theme tokens elevated with balanced `1300px` container width, `56px` section rhythm, `#F4F4F5` / `#E4E4E7` tonal contrast, `10px` cards, pill `50px` buttons, `soft` hover shadows, and `110%` tight-tracked headings.
-- `templates/`: `index.json`, `collection.json`, `product.json`, `blog.json`, `article.json`.
-- `sample-products.csv`: 6 multi-variant products ready for Shopify Admin import.
+## Signature Sections Included on Home
+1. `bt-hero-slider` (`full-width` with kinetic word headlines)
+2. `bt-marquee` (dark interactive announcement ticker)
+3. **`bt-spotlight-finder`** *(Universal signature)* — live category & budget filter pills with instant stage preview & Add-to-Cart
+4. `bt-banner-grid` (`1_large_2_small` bento spotlights)
+5. `bt-tabbed-products` (*Featured Drops / New Arrivals / Best Sellers* carousel with `bordered` cards)
+6. `bt-lookbook-hotspots` (shop-the-scene interactive pins)
+7. `bt-before-after` (drag reveal comparison slider)
+8. `bt-trim-compare` (side-by-side edition matrix with differences toggle)
+9. `bt-loadout-builder` (4-slot custom bundle builder with combo progress bar)
+10. `bt-drag-gallery` (horizontal drag/swipe lookbook reel)
+11. `bt-scroll-path` (full-page vertical scroll curve animation)
+12. `bt-promo-banner` (live countdown timer) + `bt-benefits`, `bt-testimonials`, `bt-faq`
 
 ## Export Ready-to-Upload Theme ZIP
 

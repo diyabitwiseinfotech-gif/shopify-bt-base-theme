@@ -6,10 +6,10 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "small_heading": "Studio Edit · Season 01",
-            "large_heading": "Crafted Essentials. Built to Stand Out.",
-            "text": "Multi-variant products framed in crisp architectural cards, interactive lookbooks, and effortless checkout.",
-            "button_label": "Shop the Collection",
+            "small_heading": "Universal Showcase · All-In-One",
+            "large_heading": "Every Signature Feature. Any Store Niche.",
+            "text": "Interactive product spotlight, bundle builder, grade comparison, hotspots, drag reel, and scroll motion unified in one clean retail store.",
+            "button_label": "Explore Catalog",
             "button_link": "shopify://collections/all",
             "text_alignment": "left",
             "overlay_opacity": 35
@@ -18,10 +18,10 @@
         "slide_2": {
           "type": "slide",
           "settings": {
-            "small_heading": "Curated Releases",
-            "large_heading": "Designed for Modern Retail",
-            "text": "Tactile materials, responsive variant swatches, and smooth motion out of the box.",
-            "button_label": "Explore New Drops",
+            "small_heading": "Multi-Variant Ready",
+            "large_heading": "Built for Modern Brands",
+            "text": "Tactile bordered cards, variant swatches, and live slide-over cart drawer out of the box.",
+            "button_label": "Shop Featured",
             "button_link": "shopify://collections/all",
             "text_alignment": "center",
             "overlay_opacity": 35
@@ -55,8 +55,8 @@
       "type": "bt-marquee",
       "blocks": {
         "mq_1": { "type": "item", "settings": { "text": "Free Tracked Shipping Over $75", "icon": "truck" } },
-        "mq_2": { "type": "item", "settings": { "text": "New Multi-Variant Arrivals", "icon": "sparkle" } },
-        "mq_3": { "type": "item", "settings": { "text": "30-Day Hassle-Free Exchanges", "icon": "check" } },
+        "mq_2": { "type": "item", "settings": { "text": "Interactive Spotlight & Tier Compare", "icon": "sparkle" } },
+        "mq_3": { "type": "item", "settings": { "text": "Custom Bundle Savings Up To 15%", "icon": "tag" } },
         "mq_4": { "type": "item", "settings": { "text": "4.9 ★ Verified Customer Reviews", "icon": "star" } }
       },
       "block_order": [
@@ -81,13 +81,78 @@
         "item_gap": 44
       }
     },
+    "bt_spotlight_finder": {
+      "type": "bt-spotlight-finder",
+      "blocks": {
+        "sf_1": {
+          "type": "spotlight_item",
+          "settings": {
+            "category": "Carry",
+            "badge": "Best Seller",
+            "rating": "4.9 ★ (218)",
+            "title": "Everyday Heavyweight Canvas Tote",
+            "fallback_price_cents": 6800,
+            "description": "24oz structured cotton canvas tote with reinforced laptop sleeve and brass snap closure.",
+            "highlights": "Fits 16-inch laptops, 3 neutral colorways, Reinforced double-stitched straps"
+          }
+        },
+        "sf_2": {
+          "type": "spotlight_item",
+          "settings": {
+            "category": "Workspace",
+            "badge": "Studio Choice",
+            "rating": "4.8 ★ (96)",
+            "title": "Anodized Aluminum Desk Tray",
+            "fallback_price_cents": 5400,
+            "description": "CNC-machined solid aluminum tray with natural cork base to organize daily desk tools.",
+            "highlights": "Precision bead-blasted finish, Non-slip cork base, Modular layout fit"
+          }
+        },
+        "sf_3": {
+          "type": "spotlight_item",
+          "settings": {
+            "category": "Apparel",
+            "badge": "New Drop",
+            "rating": "5.0 ★ (74)",
+            "title": "Fine Merino Knit Crewneck",
+            "fallback_price_cents": 12800,
+            "description": "Breathable extra-fine Australian merino knit with clean tailored shoulder seams.",
+            "highlights": "Year-round breathable wool, Pre-washed softness, 4 tailored sizes"
+          }
+        },
+        "sf_4": {
+          "type": "spotlight_item",
+          "settings": {
+            "category": "Gifting",
+            "badge": "Under $50",
+            "rating": "4.9 ★ (163)",
+            "title": "Matte Stoneware Canister Set",
+            "fallback_price_cents": 4800,
+            "description": "Airtight silicone-sealed ceramic jar duo topped with sustainably harvested beechwood lids.",
+            "highlights": "Airtight silicone gasket, Dishwasher-safe glaze, Ready-to-gift box"
+          }
+        }
+      },
+      "block_order": [
+        "sf_1",
+        "sf_2",
+        "sf_3",
+        "sf_4"
+      ],
+      "settings": {
+        "heading": "Interactive Product Spotlight",
+        "subheading": "Filter by category or budget and click any item to preview highlights live.",
+        "heading_alignment": "left",
+        "color_scheme": "scheme-1"
+      }
+    },
     "bt_banner_grid": {
       "type": "bt-banner-grid",
       "blocks": {
         "bg_1": {
           "type": "banner",
           "settings": {
-            "subheading": "Signature Release",
+            "subheading": "Signature Edit",
             "heading": "Everyday Carry & Workspace",
             "link_label": "Shop Carry",
             "link": "shopify://collections/all",
@@ -132,7 +197,7 @@
         "text_color": "#ffffff",
         "overlay_color": "#111111",
         "use_custom_spacing": false,
-        "padding_top": 52,
+        "padding_top": 44,
         "padding_bottom": 36
       }
     },
@@ -168,7 +233,7 @@
       ],
       "settings": {
         "heading": "Curated Catalog",
-        "subheading": "Switch tabs to browse highlighted drops, fresh arrivals, and customer favorites.",
+        "subheading": "Switch tabs to browse highlighted drops, fresh arrivals, and best sellers.",
         "products_to_show": 8,
         "enable_carousel": true,
         "items_desktop": 4,
@@ -181,53 +246,139 @@
         "view_all_label": "Shop all products",
         "headline_animation": "words",
         "use_custom_spacing": false,
-        "padding_top": 52,
-        "padding_bottom": 52
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "bt_lookbook_hotspots": {
+      "type": "bt-lookbook-hotspots",
+      "blocks": {
+        "hs_1": { "type": "look_item", "settings": { "pos_x": 30, "pos_y": 38, "label": "01 · Everyday Carry Tote" } },
+        "hs_2": { "type": "look_item", "settings": { "pos_x": 56, "pos_y": 54, "label": "02 · Anodized Desk Tray" } },
+        "hs_3": { "type": "look_item", "settings": { "pos_x": 74, "pos_y": 72, "label": "03 · Vacuum Travel Tumbler" } }
+      },
+      "block_order": [
+        "hs_1",
+        "hs_2",
+        "hs_3"
+      ],
+      "settings": {
+        "heading": "Shop the Scene",
+        "subheading": "Tap any hotspot pin to inspect featured pieces directly from editorial photography.",
+        "padding_y": 48
+      }
+    },
+    "bt_before_after": {
+      "type": "bt-before-after",
+      "settings": {
+        "layout": "split",
+        "heading": "Compare Standard vs Studio Upgrade",
+        "subheading": "Interactive Drag Reveal",
+        "body_text": "<p>Let shoppers drag across two visuals to compare textures, finishes, room setups, or model grades in real time.</p>",
+        "button_label": "Shop All Editions",
+        "button_link": "shopify://collections/all",
+        "before_label": "Standard",
+        "after_label": "Studio Edition",
+        "initial_position": 50,
+        "aspect_ratio": "four-three",
+        "headline_animation": "words",
+        "use_custom_spacing": false,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "bt_trim_compare": {
+      "type": "bt-trim-compare",
+      "blocks": {
+        "tc_1": {
+          "type": "tier",
+          "settings": {
+            "grade_tag": "Essential",
+            "title": "Starter Edition",
+            "fallback_price_cents": 4800,
+            "spec_material": "Recycled Canvas & Steel",
+            "spec_rating": "Everyday Duty",
+            "spec_install_time": "Ready Out of Box",
+            "spec_fitment": "Standard Size",
+            "spec_warranty": "12 Months",
+            "cta_label": "Browse Starter"
+          }
+        },
+        "tc_2": {
+          "type": "tier",
+          "settings": {
+            "grade_tag": "Studio Plus",
+            "badge": "Most Popular",
+            "highlight": true,
+            "title": "Signature Edition",
+            "fallback_price_cents": 8800,
+            "spec_material": "24oz Waxed Canvas + Brass",
+            "spec_rating": "Weather-Resistant",
+            "spec_install_time": "Includes Organizer",
+            "spec_fitment": "Modular Multi-Size",
+            "spec_warranty": "24 Months",
+            "cta_label": "Choose Signature"
+          }
+        },
+        "tc_3": {
+          "type": "tier",
+          "settings": {
+            "grade_tag": "Reserve",
+            "badge": "Collectors",
+            "title": "Complete Bundle Edition",
+            "fallback_price_cents": 14800,
+            "spec_material": "Full-Grain Trim + Merino",
+            "spec_rating": "Heavy Expedition",
+            "spec_install_time": "Full Gift Packaging",
+            "spec_fitment": "All Sizes + Accessories",
+            "spec_warranty": "Lifetime Care",
+            "cta_label": "Explore Bundle"
+          }
+        }
+      },
+      "block_order": [
+        "tc_1",
+        "tc_2",
+        "tc_3"
+      ],
+      "settings": {
+        "heading": "Compare Editions Side by Side",
+        "subheading": "Toggle differences only to highlight material, sizing, and warranty upgrades.",
+        "heading_alignment": "left",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "bt_loadout_builder": {
+      "type": "bt-loadout-builder",
+      "blocks": {
+        "lb_1": { "type": "gear_item", "settings": { "slot_type": "Mouse", "title": "Everyday Heavyweight Tote", "spec_tag": "24oz Canvas · Carry", "fallback_price_cents": 6800 } },
+        "lb_2": { "type": "gear_item", "settings": { "slot_type": "Keyboard", "title": "Aluminum Desk Tray", "spec_tag": "CNC Alloy · Workspace", "fallback_price_cents": 5400 } },
+        "lb_3": { "type": "gear_item", "settings": { "slot_type": "Audio", "title": "Double-Wall Tumbler", "spec_tag": "500ml · Drinkware", "fallback_price_cents": 3400 } },
+        "lb_4": { "type": "gear_item", "settings": { "slot_type": "Surface", "title": "Organic Cotton Throw", "spec_tag": "140x200cm · Home", "fallback_price_cents": 9200 } }
+      },
+      "block_order": [
+        "lb_1",
+        "lb_2",
+        "lb_3",
+        "lb_4"
+      ],
+      "settings": {
+        "heading": "Build Your 4-Piece Custom Bundle",
+        "subheading": "Mix essentials across categories to unlock up to 15% bundle savings in one click.",
+        "heading_alignment": "left",
+        "dock_title": "Your Custom Bundle",
+        "dock_note": "Free tracked shipping unlocked on 3+ item bundles.",
+        "color_scheme": "scheme-1"
       }
     },
     "bt_drag_gallery": {
       "type": "bt-drag-gallery",
       "blocks": {
-        "dg_1": {
-          "type": "slide",
-          "settings": {
-            "caption": "Structured Carry",
-            "subcaption": "24oz Heavy Canvas",
-            "link": "shopify://collections/all"
-          }
-        },
-        "dg_2": {
-          "type": "slide",
-          "settings": {
-            "caption": "Workspace Craft",
-            "subcaption": "Anodized Aluminum",
-            "link": "shopify://collections/all"
-          }
-        },
-        "dg_3": {
-          "type": "slide",
-          "settings": {
-            "caption": "Merino Essentials",
-            "subcaption": "Four-Season Knit",
-            "link": "shopify://collections/all"
-          }
-        },
-        "dg_4": {
-          "type": "slide",
-          "settings": {
-            "caption": "Tabletop Stoneware",
-            "subcaption": "Matte Glaze Finish",
-            "link": "shopify://collections/all"
-          }
-        },
-        "dg_5": {
-          "type": "slide",
-          "settings": {
-            "caption": "Travel Hydration",
-            "subcaption": "Double-Wall Steel",
-            "link": "shopify://collections/all"
-          }
-        }
+        "dg_1": { "type": "slide", "settings": { "caption": "Structured Carry", "subcaption": "24oz Heavy Canvas", "link": "shopify://collections/all" } },
+        "dg_2": { "type": "slide", "settings": { "caption": "Workspace Craft", "subcaption": "Anodized Aluminum", "link": "shopify://collections/all" } },
+        "dg_3": { "type": "slide", "settings": { "caption": "Merino Essentials", "subcaption": "Four-Season Knit", "link": "shopify://collections/all" } },
+        "dg_4": { "type": "slide", "settings": { "caption": "Tabletop Stoneware", "subcaption": "Matte Glaze Finish", "link": "shopify://collections/all" } },
+        "dg_5": { "type": "slide", "settings": { "caption": "Travel Hydration", "subcaption": "Double-Wall Steel", "link": "shopify://collections/all" } }
       },
       "block_order": [
         "dg_1",
@@ -238,7 +389,7 @@
       ],
       "settings": {
         "heading": "Lookbook Reel — Drag to Explore",
-        "subheading": "Grab or swipe horizontally through featured editorial scenes and material close-ups.",
+        "subheading": "Grab or swipe horizontally through editorial scenes and detail frames.",
         "aspect_ratio": "4 / 5",
         "columns_desktop": 4,
         "columns_mobile": "1.5",
@@ -247,62 +398,47 @@
         "show_arrows": true,
         "headline_animation": "words",
         "use_custom_spacing": false,
-        "padding_top": 48,
-        "padding_bottom": 52
+        "padding_top": 44,
+        "padding_bottom": 48
       }
     },
-    "bt_benefits": {
-      "type": "bt-benefits",
+    "bt_scroll_path": {
+      "type": "bt-scroll-path",
       "blocks": {
-        "b_1": {
-          "type": "benefit",
+        "sp_char": {
+          "type": "character",
           "settings": {
-            "icon": "truck",
-            "title": "Fast Tracked Dispatch",
-            "text": "Orders ship within 1 business day with live tracking."
-          }
-        },
-        "b_2": {
-          "type": "benefit",
-          "settings": {
-            "icon": "shield",
-            "title": "12-Month Guarantee",
-            "text": "Every product passes multi-point material inspection."
-          }
-        },
-        "b_3": {
-          "type": "benefit",
-          "settings": {
-            "icon": "award",
-            "title": "30-Day Easy Exchanges",
-            "text": "Hassle-free returns across colors, finishes, and sizes."
-          }
-        },
-        "b_4": {
-          "type": "benefit",
-          "settings": {
-            "icon": "sparkles",
-            "title": "Built to Pair",
-            "text": "Cohesive multi-variant styles ready for everyday gifting."
+            "svg_preset": "default-arrow"
           }
         }
       },
       "block_order": [
-        "b_1",
-        "b_2",
-        "b_3",
-        "b_4"
+        "sp_char"
       ],
       "settings": {
+        "placement_mode": "full_page_vertical",
+        "full_width": true,
+        "surface_style": "theme",
         "heading": "",
         "subheading": "",
-        "heading_alignment": "center",
-        "columns_desktop": 4,
-        "layout_style": "cards",
-        "surface_style": "secondary",
-        "use_custom_spacing": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "path_preset": "wave",
+        "scroll_start": 85,
+        "scroll_end": 15,
+        "follow_rotation": true,
+        "draw_line": true,
+        "show_guide_track": false,
+        "show_end_marker": true,
+        "line_style": "solid",
+        "line_color_token": "accent",
+        "line_width": 2,
+        "line_opacity": 45,
+        "line_depth": "behind_cards",
+        "char_on_top": true,
+        "character_size": 48,
+        "track_height": 220,
+        "mobile_track_height": 140,
+        "padding_y": 32,
+        "mobile_behavior": "simplified"
       }
     },
     "bt_promo_banner": {
@@ -325,40 +461,42 @@
         "hover_zoom": true,
         "headline_animation": "words",
         "use_custom_spacing": false,
-        "padding_top": 40,
-        "padding_bottom": 40
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "bt_benefits": {
+      "type": "bt-benefits",
+      "blocks": {
+        "b_1": { "type": "benefit", "settings": { "icon": "truck", "title": "Fast Tracked Dispatch", "text": "Orders ship within 1 business day with live tracking." } },
+        "b_2": { "type": "benefit", "settings": { "icon": "shield", "title": "12-Month Guarantee", "text": "Every product passes multi-point material inspection." } },
+        "b_3": { "type": "benefit", "settings": { "icon": "award", "title": "30-Day Easy Exchanges", "text": "Hassle-free returns across colors, finishes, and sizes." } },
+        "b_4": { "type": "benefit", "settings": { "icon": "sparkles", "title": "Built to Pair", "text": "Cohesive multi-variant styles ready for everyday gifting." } }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "heading_alignment": "center",
+        "columns_desktop": 4,
+        "layout_style": "cards",
+        "surface_style": "secondary",
+        "use_custom_spacing": false,
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "bt_testimonials": {
       "type": "bt-testimonials",
       "blocks": {
-        "t_1": {
-          "type": "testimonial",
-          "settings": {
-            "rating": 5,
-            "quote": "Clean packaging, accurate sizing, and arrived two days ahead of schedule.",
-            "author": "Jordan M.",
-            "author_meta": "Verified Customer"
-          }
-        },
-        "t_2": {
-          "type": "testimonial",
-          "settings": {
-            "rating": 5,
-            "quote": "Everything matches the product photos and feels sturdy right out of the box.",
-            "author": "Elena S.",
-            "author_meta": "Repeat Buyer"
-          }
-        },
-        "t_3": {
-          "type": "testimonial",
-          "settings": {
-            "rating": 5,
-            "quote": "Easy checkout experience and super responsive exchange support.",
-            "author": "Devon R.",
-            "author_meta": "Verified Customer"
-          }
-        }
+        "t_1": { "type": "testimonial", "settings": { "rating": 5, "quote": "Clean packaging, accurate sizing, and arrived two days ahead of schedule.", "author": "Jordan M.", "author_meta": "Verified Customer" } },
+        "t_2": { "type": "testimonial", "settings": { "rating": 5, "quote": "Everything matches the product photos and feels sturdy right out of the box.", "author": "Elena S.", "author_meta": "Repeat Buyer" } },
+        "t_3": { "type": "testimonial", "settings": { "rating": 5, "quote": "Easy checkout experience and super responsive exchange support.", "author": "Devon R.", "author_meta": "Verified Customer" } }
       },
       "block_order": [
         "t_1",
@@ -373,34 +511,16 @@
         "show_stars": true,
         "surface_style": "secondary",
         "use_custom_spacing": false,
-        "padding_top": 52,
-        "padding_bottom": 52
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "bt_faq": {
       "type": "bt-faq",
       "blocks": {
-        "faq_1": {
-          "type": "faq_item",
-          "settings": {
-            "question": "How long does shipping take?",
-            "answer": "<p>In-stock orders dispatch within 1 business day and typically deliver in 2 to 5 business days with full tracking.</p>"
-          }
-        },
-        "faq_2": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Can I exchange sizes or colors?",
-            "answer": "<p>Yes. Unused items in original packaging are eligible for free size or variant exchanges within 30 days of delivery.</p>"
-          }
-        },
-        "faq_3": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Do multi-variant products show live stock?",
-            "answer": "<p>Yes — choosing a color or size option updates availability, pricing, and product imagery automatically.</p>"
-          }
-        }
+        "faq_1": { "type": "faq_item", "settings": { "question": "How long does shipping take?", "answer": "<p>In-stock orders dispatch within 1 business day and typically deliver in 2 to 5 business days with full tracking.</p>" } },
+        "faq_2": { "type": "faq_item", "settings": { "question": "Can I exchange sizes or colors?", "answer": "<p>Yes. Unused items in original packaging are eligible for free size or variant exchanges within 30 days of delivery.</p>" } },
+        "faq_3": { "type": "faq_item", "settings": { "question": "Do multi-variant products show live stock?", "answer": "<p>Yes — choosing a color or size option updates availability, pricing, and product imagery automatically.</p>" } }
       },
       "block_order": [
         "faq_1",
@@ -411,7 +531,7 @@
         "heading": "Frequently Asked Questions",
         "intro": "<p>Quick answers about shipping, variants, and returns.</p>",
         "use_custom_spacing": false,
-        "padding_top": 48,
+        "padding_top": 44,
         "padding_bottom": 56
       }
     }
@@ -419,11 +539,17 @@
   "order": [
     "bt_hero_slider",
     "bt_marquee",
+    "bt_spotlight_finder",
     "bt_banner_grid",
     "bt_tabbed_products",
+    "bt_lookbook_hotspots",
+    "bt_before_after",
+    "bt_trim_compare",
+    "bt_loadout_builder",
     "bt_drag_gallery",
-    "bt_benefits",
+    "bt_scroll_path",
     "bt_promo_banner",
+    "bt_benefits",
     "bt_testimonials",
     "bt_faq"
   ]

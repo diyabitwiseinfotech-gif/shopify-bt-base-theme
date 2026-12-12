@@ -97,6 +97,7 @@ const FEATURE_AND_SMALL_JS_FILES = new Set([
   'bt-loadout-builder.js',
   'bt-outfit-mixer.js',
   'bt-brew-calculator.js',
+  'bt-spotlight-finder.js',
   'bt-marquee.js',
   'bt-sticker-layer.js',
   'bt-drag-gallery.js',
