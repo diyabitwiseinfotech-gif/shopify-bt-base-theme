@@ -30,3 +30,12 @@
    - Switch **Header → Menu** in Theme Customizer when previewing Games.
 6. **Optional Loadout Drawer Add-on Setting**
    - In **Theme Customizer → Theme settings → Mini Cart & Free Shipping**, optionally pick a USB-C cable or mouse pad under **Loadout drawer add-on product** (defaults to complimentary Esports Cable Tie & Sticker Pack toggle).
+
+## Export Ready-to-Upload Theme ZIP
+
+Build a clean, lean theme folder and Shopify-uploadable `.zip` directly from this kit:
+
+```powershell
+npm run zip-store games
+# Output: dist/games/ and dist/games.zip (ready for Shopify Admin -> Add theme -> Upload zip file)
+```

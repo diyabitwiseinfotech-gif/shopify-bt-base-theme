@@ -29,3 +29,12 @@
    - In **Home → BT Hotspot Diagram**, upload a clean `1400x900` side/chassis diagram image and optionally link specific products to the 4 pins.
 6. **Navigation Menu (Keep your shared `main-menu` safe)**
    - Create a dedicated `Auto Parts Menu` (`auto-menu`): `Shop Parts` (`Brakes & Rotors`, `LED Lighting`, `Intake`, `Tools`), `Flash Deals`, `Fitment FAQ`, `Workshop Guides` (`/blogs/news`).
+
+## Export Ready-to-Upload Theme ZIP
+
+Build a clean, lean theme folder and Shopify-uploadable `.zip` directly from this kit:
+
+```powershell
+npm run zip-store automobiles
+# Output: dist/automobiles/ and dist/automobiles.zip (ready for Shopify Admin -> Add theme -> Upload zip file)
+```

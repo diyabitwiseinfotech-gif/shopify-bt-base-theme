@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "bt_hero_slider": {
@@ -6,6 +15,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/demo-fill-20261211-12-1.png",
             "small_heading": "Roasted Weekly",
             "large_heading": "Single-Origin & Espresso Craft",
             "text": "Traceable micro-lots roasted in small batches and dispatched fresh from our roastery.",
@@ -18,6 +28,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/demo-fill-20261211-13-1.png",
             "small_heading": "Home Barista",
             "large_heading": "Precision Grinders & Dripware",
             "text": "Manual burr grinders, stoneware drippers, and dialing-in tools for morning rituals.",
@@ -44,9 +55,14 @@
         "loop": true,
         "show_arrows": true,
         "show_dots": true,
+        "hover_zoom": false,
         "text_color": "#ffffff",
         "overlay_color": "#2c221e",
-        "accessibility_label": "Roastery highlights"
+        "accessibility_label": "Roastery highlights",
+        "entrance_animation": "theme",
+        "headline_animation": "theme",
+        "enable_parallax": "theme",
+        "parallax_depth": 24
       }
     },
     "bt_benefits": {
@@ -91,7 +107,9 @@
         "surface_style": "secondary",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_scroll_path_coffee": {
@@ -109,7 +127,17 @@
       ],
       "settings": {
         "placement_mode": "full_page_vertical",
+        "full_width": false,
+        "surface_style": "theme",
+        "heading": "Crafted step by step",
+        "subheading": "",
+        "heading_align": "center",
+        "button_label": "",
+        "button_link": "",
         "path_preset": "coffee-pour",
+        "custom_path": "",
+        "scroll_start": 85,
+        "scroll_end": 15,
         "follow_rotation": true,
         "rotation_offset": 0,
         "draw_line": true,
@@ -117,10 +145,110 @@
         "show_end_marker": true,
         "line_style": "solid",
         "line_color_token": "accent",
+        "custom_line_color": "#111111",
         "line_width": 3,
         "line_opacity": 65,
+        "line_depth": "behind_cards",
+        "char_on_top": true,
         "character_size": 56,
-        "mobile_behavior": "simplified"
+        "track_height": 200,
+        "mobile_track_height": 140,
+        "padding_y": 48,
+        "mobile_behavior": "simplified",
+        "css_scroll_enhance": true,
+        "respect_global_motion_off": false
+      }
+    },
+    "bt_brew_calculator_34jiHn": {
+      "type": "bt-brew-calculator",
+      "blocks": {
+        "method_YGTCeU": {
+          "type": "method",
+          "settings": {
+            "method_name": "Pour Over V60",
+            "ratio": 16,
+            "water_per_cup": 240,
+            "temp": "93°C",
+            "grind": "Medium-Fine",
+            "brew_time": "2:45 – 3:15",
+            "body_score": 60,
+            "acidity_score": 85,
+            "sweetness_score": 80,
+            "intensity_score": 50,
+            "product": "ethiopia-yirgacheffe-washed",
+            "fallback_roast_title": "Ethiopia Yirgacheffe Washed",
+            "tasting_notes": "Jasmine · Bergamot · Honey"
+          }
+        },
+        "method_TQRk7a": {
+          "type": "method",
+          "settings": {
+            "method_name": "Espresso",
+            "ratio": 2,
+            "water_per_cup": 22,
+            "temp": "94°C",
+            "grind": "Fine Espresso",
+            "brew_time": "27 – 32 sec",
+            "body_score": 95,
+            "acidity_score": 55,
+            "sweetness_score": 85,
+            "intensity_score": 90,
+            "product": "velvet-crema-reserve",
+            "fallback_roast_title": "Velvet Crema Reserve",
+            "tasting_notes": "Dark Cocoa · Hazelnut · Molasses"
+          }
+        },
+        "method_6MCFHH": {
+          "type": "method",
+          "settings": {
+            "method_name": "French Press",
+            "ratio": 15,
+            "water_per_cup": 250,
+            "temp": "95°C",
+            "grind": "Coarse Sea Salt",
+            "brew_time": "4:00 Steep",
+            "body_score": 90,
+            "acidity_score": 45,
+            "sweetness_score": 75,
+            "intensity_score": 80,
+            "product": "sumatra-mandheling",
+            "fallback_roast_title": "Sumatra Mandheling",
+            "tasting_notes": "Cedar · Brown Sugar · Spice"
+          }
+        },
+        "method_npJ4My": {
+          "type": "method",
+          "settings": {
+            "method_name": "Cold Brew",
+            "ratio": 8,
+            "water_per_cup": 200,
+            "temp": "4°C Cold",
+            "grind": "Extra Coarse",
+            "brew_time": "14 – 16 Hours",
+            "body_score": 85,
+            "acidity_score": 35,
+            "sweetness_score": 90,
+            "intensity_score": 75,
+            "product": "colombia-huila-caramel",
+            "fallback_roast_title": "Colombia Huila Caramel",
+            "tasting_notes": "Milk Chocolate · Caramel · Cherry"
+          }
+        }
+      },
+      "block_order": [
+        "method_YGTCeU",
+        "method_TQRk7a",
+        "method_6MCFHH",
+        "method_npJ4My"
+      ],
+      "name": "BT Brew Ratio Calculator",
+      "settings": {
+        "heading": "Dial In Your Daily Brew",
+        "subheading": "Calculate exact coffee-to-water ratios, grind, temperature, and matched single-origin lots.",
+        "heading_alignment": "left",
+        "color_scheme": "",
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_category_carousel": {
@@ -129,29 +257,33 @@
         "c_1": {
           "type": "category",
           "settings": {
+            "collection": "single-origin",
             "title": "Single Origin",
-            "collection": "single-origin"
+            "link": ""
           }
         },
         "c_2": {
           "type": "category",
           "settings": {
+            "collection": "espresso",
             "title": "Espresso Blends",
-            "collection": "espresso"
+            "link": ""
           }
         },
         "c_3": {
           "type": "category",
           "settings": {
+            "collection": "equipment",
             "title": "Pour-Over Gear",
-            "collection": "equipment"
+            "link": ""
           }
         },
         "c_4": {
           "type": "category",
           "settings": {
+            "collection": "decaf",
             "title": "Decaf",
-            "collection": "decaf"
+            "link": ""
           }
         }
       },
@@ -173,7 +305,9 @@
         "autoplay": false,
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_roast_finder": {
@@ -194,7 +328,7 @@
           "type": "roast_lot",
           "settings": {
             "title": "Espresso",
-            "collection": "espresso",
+            "collection": "espresso-blends",
             "roast_level": 4,
             "show_roast_dots": true,
             "brew_ratio": "1:2 Espresso",
@@ -230,6 +364,8 @@
         "show_type": true,
         "show_view_all": true,
         "view_all_label": "Explore full roastery",
+        "entrance_animation": "theme",
+        "headline_animation": "theme",
         "use_custom_spacing": false,
         "padding_top": 44,
         "padding_bottom": 44
@@ -244,7 +380,8 @@
             "rating": 5,
             "quote": "Best washed Ethiopia lot I've brewed all year—super bright bergamot notes.",
             "author": "Liam V.",
-            "author_meta": "Pour-over subscriber"
+            "author_meta": "Pour-over subscriber",
+            "product": ""
           }
         },
         "r_2": {
@@ -253,7 +390,8 @@
             "rating": 5,
             "quote": "The Copper Kettle blend pulls syrupy espresso shots effortlessly every morning.",
             "author": "Nora C.",
-            "author_meta": "Home barista"
+            "author_meta": "Home barista",
+            "product": ""
           }
         },
         "r_3": {
@@ -262,7 +400,8 @@
             "rating": 5,
             "quote": "Ceramic dripper arrived well-packed and holds temperature noticeably better.",
             "author": "Owen B.",
-            "author_meta": "Verified buyer"
+            "author_meta": "Verified buyer",
+            "product": ""
           }
         }
       },
@@ -280,7 +419,9 @@
         "surface_style": "secondary",
         "use_custom_spacing": false,
         "padding_top": 44,
-        "padding_bottom": 44
+        "padding_bottom": 44,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_faq": {
@@ -318,7 +459,8 @@
         "intro": "<p>Quick answers on roast freshness, grind sizing, and flexible deliveries.</p>",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 48
+        "padding_bottom": 48,
+        "entrance_animation": "theme"
       }
     }
   },
@@ -327,6 +469,7 @@
     "bt_benefits",
     "bt_scroll_path_coffee",
     "bt_category_carousel",
+    "bt_brew_calculator_34jiHn",
     "bt_roast_finder",
     "bt_testimonials",
     "bt_faq"

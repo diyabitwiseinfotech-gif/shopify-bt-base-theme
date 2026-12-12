@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const STAGGER_SELECTOR =
-    '.bt-card, .bt-benefit-card, .bt-testimonial-card, .bt-banner-card, .bt-blog-card, .bt-cat-card, .bt-top-sellers__item, .bt-carousel__slide, [data-bt-reveal-item]';
+    '.bt-card, .bt-benefit-card, .bt-testimonial-card, .bt-banner-card, .bt-blog-card, .bt-cat-card, .bt-top-sellers__item, .bt-carousel__slide, .bt-sf__stage, .bt-sf__item, .bt-tc__card, .bt-lb__item, .bt-lb__dock, .bt-drag-gallery__slide, [data-bt-reveal-item]';
 
   let observer = null;
 
@@ -58,8 +58,8 @@
           });
         },
         {
-          threshold: 0.06,
-          rootMargin: '0px 0px -4% 0px',
+          threshold: 0.01,
+          rootMargin: '120px 0px 120px 0px',
         }
       );
     }

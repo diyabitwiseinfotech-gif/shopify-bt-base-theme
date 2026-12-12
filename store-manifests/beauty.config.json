@@ -4,15 +4,23 @@
   "style": "soft",
   "motion": "subtle",
   "home": "beauty",
-  "locales": ["en"],
+  "locales": [
+    "en"
+  ],
   "pages": {
     "collection": "collection.sidebar",
     "product": "product.sticky",
     "blog": "blog",
     "article": "article",
-    "extra": ["about", "contact", "faq"]
+    "extra": [
+      "about",
+      "contact",
+      "faq"
+    ]
   },
-  "extraSections": [],
+  "extraSections": [
+    "bt-skin-quiz"
+  ],
   "features": {
     "wishlist": true,
     "compare": true,
@@ -23,5 +31,6 @@
     "demoHomeSwitcher": false,
     "entryScreen": false
   },
-  "keep": []
+  "keep": [],
+  "useKitTemplates": true
 }

@@ -41,3 +41,12 @@
    - `Wishlist` → `page.wishlist` (handle `wishlist`)
 7. **Optional Cart Cross-Sell Setting**
    - In **Theme Customizer → Theme settings → Mini Cart & Free Shipping**, optionally pick a filter/tin item in **Roastery drawer cross-sell product** (otherwise shoppers get a 1-click complimentary filter/sample request checkbox).
+
+## Export Ready-to-Upload Theme ZIP
+
+Build a clean, lean theme folder and Shopify-uploadable `.zip` directly from this kit:
+
+```powershell
+npm run zip-store coffee
+# Output: dist/coffee/ and dist/coffee.zip (ready for Shopify Admin -> Add theme -> Upload zip file)
+```

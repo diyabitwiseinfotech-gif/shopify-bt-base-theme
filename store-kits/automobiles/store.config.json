@@ -1,0 +1,36 @@
+{
+  "store": "automobiles",
+  "kit": "automobiles",
+  "style": "bold",
+  "motion": "playful",
+  "home": "auto",
+  "locales": [
+    "en"
+  ],
+  "pages": {
+    "collection": "collection.parts-catalog",
+    "product": "product.garage-spec",
+    "blog": "blog.sidebar",
+    "article": "article.sidebar",
+    "extra": [
+      "about",
+      "contact",
+      "faq"
+    ]
+  },
+  "extraSections": [
+    "bt-trim-compare"
+  ],
+  "features": {
+    "wishlist": true,
+    "compare": true,
+    "cartDrawer": false,
+    "atcPopup": false,
+    "newsletterPopup": false,
+    "quickView": true,
+    "demoHomeSwitcher": false,
+    "entryScreen": false
+  },
+  "keep": [],
+  "useKitTemplates": true
+}

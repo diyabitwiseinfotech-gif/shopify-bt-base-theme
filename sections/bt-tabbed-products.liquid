@@ -94,7 +94,8 @@
                         {% render 'bt-product-card',
                           card_product: product,
                           card_style: section.settings.card_style,
-                          show_type: section.settings.show_type
+                          show_type: section.settings.show_type,
+                          image_loading: 'eager'
                         %}
                       </div>
                     {%- endfor -%}
@@ -154,7 +155,8 @@
                   {% render 'bt-product-card',
                     card_product: product,
                     card_style: section.settings.card_style,
-                    show_type: section.settings.show_type
+                    show_type: section.settings.show_type,
+                    image_loading: 'eager'
                   %}
                 {%- endfor -%}
               {%- else -%}

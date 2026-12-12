@@ -134,9 +134,15 @@
 
 /* Catalog Quick-Filter Pills */
 .bt-quick-pills {
-    margin-bottom: 1.6rem;
-    max-width: 100%;
-    overflow: hidden;
+    margin-bottom: 2.2rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
+}
+
+@media (min-width: 750px) {
+    .bt-quick-pills {
+        margin-top: -1rem;
+    }
 }
 
 .bt-quick-pills__track {
@@ -144,6 +150,7 @@
     align-items: center;
     gap: 0.8rem;
     overflow-x: auto;
+    scroll-snap-type: x proximity;
     padding-block: 0.4rem;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -157,20 +164,29 @@
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-    padding: 0.65rem 1.4rem;
+    scroll-snap-align: start;
+    min-height: 3.8rem;
+    padding: 0.7rem 1.5rem;
     border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.18));
     border-radius: var(--bt-button-radius, 999px);
-    background: transparent;
+    background: rgb(var(--color-background));
     color: rgb(var(--color-foreground));
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     font-weight: 500;
+    line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .bt-quick-pill:hover {
+    background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.05));
     border-color: rgb(var(--color-foreground));
+}
+
+.bt-quick-pill:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 .bt-quick-pill.is-active {

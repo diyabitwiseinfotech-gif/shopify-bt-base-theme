@@ -3,7 +3,7 @@
 {%- render 'bt-stylesheet', asset: 'bt-spotlight-finder.css', blocking: bt_above_fold -%}
 <script src="{{ 'bt-spotlight-finder.js' | asset_url }}" defer="defer"></script>
 
-{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'stagger' -%}{%- endcapture -%}
 
 {%- liquid
   assign cats_raw = ''
@@ -178,7 +178,8 @@
       "options": [
         { "value": "theme", "label": "Follow theme motion level" },
         { "value": "none", "label": "None" },
-        { "value": "fade-up", "label": "Fade up" }
+        { "value": "fade-up", "label": "Fade up" },
+        { "value": "stagger", "label": "Stagger items" }
       ],
       "default": "theme"
     },

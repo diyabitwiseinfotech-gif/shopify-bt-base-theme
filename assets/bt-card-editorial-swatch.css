@@ -24,32 +24,17 @@
   backdrop-filter: blur(8px);
 }
 
-.bt-card__swatches {
-  display: flex;
-  align-items: center;
+.bt-card--editorial-swatch .bt-card__swatches {
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.2rem;
 }
 
 .bt-card__swatch-btn {
-  width: 1.6rem;
-  height: 1.6rem;
-  padding: 0;
-  border-radius: 50%;
-  border: 1.5px solid rgba(var(--color-foreground), 0.28);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22);
-  background: var(--bt-swatch-color, var(--bt-accent-color, #9B5B53));
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-color: rgba(var(--color-foreground), 0.34);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
 }
 
-.bt-card__swatch-btn.is-active,
-.bt-card__swatch-btn:focus-visible {
-  outline: 2px solid var(--bt-accent-color, #9B5B53);
-  outline-offset: 2px;
-  transform: scale(1.1);
+.bt-card:not(.bt-card--editorial-swatch) .bt-card__concern-pill {
+  display: none;
 }
 
 .bt-card__concern-pill {

@@ -1,0 +1,204 @@
+/* Interactive Brew Ratio & Flavor Profile Studio */
+.bt-brew-calc {
+  padding-block: var(--bt-section-spacing);
+}
+
+@media (max-width: 749px) {
+  .bt-brew-calc {
+    padding-block: var(--bt-section-spacing-mobile);
+  }
+}
+
+.bt-bc__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 2.4rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  border-radius: var(--bt-card-radius, 10px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.03));
+  box-shadow: var(--bt-card-shadow, none);
+  padding: clamp(2rem, 3.4vw, 3.4rem);
+}
+
+@media (max-width: 899px) {
+  .bt-bc__shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bt-bc__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.bt-bc__group-label {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-bc__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bt-bc__pill {
+  padding: 0.75rem 1.45rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.2));
+  border-radius: var(--bt-button-radius, 999px);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.bt-bc__pill.is-active {
+  background: var(--bt-accent-color, rgb(var(--color-button)));
+  border-color: var(--bt-accent-color, rgb(var(--color-button)));
+  color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+.bt-bc__pill:focus-visible {
+  outline: 2px solid var(--bt-accent-color, currentColor);
+  outline-offset: 2px;
+}
+
+.bt-bc__sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+@media (max-width: 549px) {
+  .bt-bc__sliders {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bt-bc__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bt-bc__metric {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid rgba(var(--color-foreground), 0.12);
+  border-radius: calc(var(--bt-card-radius, 8px) * 0.75);
+  background: rgb(var(--color-background));
+}
+
+.bt-bc__metric-k {
+  display: block;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  margin-bottom: 0.35rem;
+}
+
+.bt-bc__metric-v {
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-bc__right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.8rem;
+  padding: 1.8rem;
+  border: 1px solid rgba(var(--color-foreground), 0.12);
+  border-radius: calc(var(--bt-card-radius, 10px) * 0.85);
+  background: rgb(var(--color-background));
+}
+
+.bt-bc__radar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.bt-bc__radar-svg {
+  width: 22rem;
+  height: 22rem;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.bt-bc__radar-poly {
+  fill: var(--bt-accent-color, #9c5221);
+  fill-opacity: 0.22;
+  stroke: var(--bt-accent-color, #9c5221);
+  stroke-width: 2;
+  transition: points 0.3s ease;
+}
+
+.bt-bc__radar-label {
+  font-size: 1.15rem;
+  font-weight: 600;
+  fill: currentColor;
+}
+
+.bt-bc__rec-bag {
+  display: grid;
+  grid-template-columns: 7.4rem minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: center;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(var(--color-foreground), 0.12);
+}
+
+.bt-bc__bag-img {
+  width: 7.4rem;
+  height: 8.8rem;
+  border-radius: calc(var(--bt-card-radius, 6px) * 0.7);
+  overflow: hidden;
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.05));
+}
+
+.bt-bc__bag-img img,
+.bt-bc__bag-img svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bt-bc__bag-role {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-bc__bag-title {
+  margin: 0.25rem 0;
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+.bt-bc__bag-sub {
+  margin: 0 0 0.85rem;
+  font-size: 1.3rem;
+  opacity: 0.78;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-bc__pill,
+  .bt-bc__radar-poly {
+    transition: none;
+  }
+}

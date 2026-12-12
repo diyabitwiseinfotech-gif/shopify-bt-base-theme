@@ -1,0 +1,62 @@
+{%- comment -%}
+  Resolves a Shopify variant option value / swatch object to a valid CSS background value.
+  Parameters:
+    - value: product_option_value drop
+{%- endcomment -%}
+{%- liquid
+  assign swatch_bg = ''
+  if value.swatch.image
+    assign swatch_img_url = value.swatch.image | image_url: width: 64
+    assign swatch_bg = 'url(' | append: swatch_img_url | append: ') center / cover no-repeat'
+  elsif value.swatch.color != blank
+    assign swatch_bg = value.swatch.color
+  else
+    assign val_l = value | downcase | strip
+    if val_l contains 'obsidian' or val_l contains 'onyx' or val_l contains 'noir' or val_l contains 'black' or val_l contains 'midnight' or val_l contains 'carbon'
+      assign swatch_bg = '#1c1c1e'
+    elsif val_l contains 'white' or val_l contains 'ivory' or val_l contains 'pearl' or val_l contains 'snow' or val_l contains 'ghost' or val_l contains 'alabaster'
+      assign swatch_bg = '#f5f5f4'
+    elsif val_l contains 'charcoal' or val_l contains 'graphite' or val_l contains 'gunmetal'
+      assign swatch_bg = '#475569'
+    elsif val_l contains 'silver' or val_l contains 'gray' or val_l contains 'grey' or val_l contains 'titanium' or val_l contains 'slate' or val_l contains 'ash' or val_l contains 'steel'
+      assign swatch_bg = '#94a3b8'
+    elsif val_l contains 'burgundy' or val_l contains 'wine' or val_l contains 'maroon'
+      assign swatch_bg = '#7f1d1d'
+    elsif val_l contains 'crimson' or val_l contains 'ruby' or val_l contains 'cherry' or val_l contains 'red'
+      assign swatch_bg = '#dc2626'
+    elsif val_l contains 'navy'
+      assign swatch_bg = '#1e3a8a'
+    elsif val_l contains 'cyan' or val_l contains 'teal' or val_l contains 'aqua' or val_l contains 'ice' or val_l contains 'sky'
+      assign swatch_bg = '#06b6d4'
+    elsif val_l contains 'blue' or val_l contains 'cobalt' or val_l contains 'sapphire'
+      assign swatch_bg = '#2563eb'
+    elsif val_l contains 'mint' or val_l contains 'sage'
+      assign swatch_bg = '#86efac'
+    elsif val_l contains 'olive'
+      assign swatch_bg = '#65a30d'
+    elsif val_l contains 'green' or val_l contains 'emerald' or val_l contains 'forest'
+      assign swatch_bg = '#16a34a'
+    elsif val_l contains 'rose' or val_l contains 'blush'
+      assign swatch_bg = '#fda4af'
+    elsif val_l contains 'pink' or val_l contains 'berry' or val_l contains 'magenta'
+      assign swatch_bg = '#ec4899'
+    elsif val_l contains 'lavender'
+      assign swatch_bg = '#c4b5fd'
+    elsif val_l contains 'purple' or val_l contains 'violet' or val_l contains 'plum'
+      assign swatch_bg = '#9333ea'
+    elsif val_l contains 'orange' or val_l contains 'coral' or val_l contains 'peach' or val_l contains 'terracotta' or val_l contains 'rust'
+      assign swatch_bg = '#ea580c'
+    elsif val_l contains 'champagne' or val_l contains 'cream' or val_l contains 'beige' or val_l contains 'sand' or val_l contains 'oat'
+      assign swatch_bg = '#e7d3b8'
+    elsif val_l contains 'gold' or val_l contains 'amber' or val_l contains 'yellow' or val_l contains 'honey'
+      assign swatch_bg = '#eab308'
+    elsif val_l contains 'espresso' or val_l contains 'coffee' or val_l contains 'cocoa' or val_l contains 'mocha' or val_l contains 'brown' or val_l contains 'bronze'
+      assign swatch_bg = '#78350f'
+    elsif val_l contains 'tan' or val_l contains 'camel' or val_l contains 'taupe' or val_l contains 'nude'
+      assign swatch_bg = '#b08968'
+    else
+      assign swatch_bg = 'var(--bt-accent-color, #64748b)'
+    endif
+  endif
+  echo swatch_bg
+-%}

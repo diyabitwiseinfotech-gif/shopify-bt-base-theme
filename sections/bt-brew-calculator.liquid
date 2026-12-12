@@ -1,0 +1,300 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-brew-calculator.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-brew-calculator.js' | asset_url }}" defer="defer"></script>
+
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
+
+<section class="bt-brew-calc gradient color-{{ section.settings.color_scheme }}" id="bt-section-{{ section.id }}" data-bt-brew-calc {{ bt_reveal }}>
+  <div class="bt-container">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.heading,
+        subtitle: section.settings.subheading,
+        alignment: section.settings.heading_alignment,
+        headline_animation: section.settings.headline_animation
+      -%}
+    {%- endif -%}
+
+    <div class="bt-bc__shell">
+      <div class="bt-bc__controls">
+        <div>
+          <span class="bt-bc__group-label">1. Choose Brew Method</span>
+          <div class="bt-bc__pills" role="group" aria-label="Brew method">
+            {%- for block in section.blocks -%}
+              <button
+                type="button"
+                class="bt-bc__pill{% if forloop.first %} is-active{% endif %}"
+                data-bt-bc-method="{{ forloop.index0 }}"
+                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                {{ block.shopify_attributes }}
+              >{{ block.settings.method_name | escape }}</button>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <div class="bt-bc__sliders">
+          <div>
+            <span class="bt-bc__group-label">2. Cups / Servings</span>
+            <div class="bt-bc__pills" role="group" aria-label="Cups">
+              {%- for c in (1..4) -%}
+                <button
+                  type="button"
+                  class="bt-bc__pill{% if c == 2 %} is-active{% endif %}"
+                  data-bt-bc-cups="{{ c }}"
+                  aria-pressed="{% if c == 2 %}true{% else %}false{% endif %}"
+                >{{ c }} {% if c == 1 %}Cup{% else %}Cups{% endif %}</button>
+              {%- endfor -%}
+            </div>
+          </div>
+
+          <div>
+            <span class="bt-bc__group-label">3. Brew Strength</span>
+            <div class="bt-bc__pills" role="group" aria-label="Strength">
+              <button type="button" class="bt-bc__pill" data-bt-bc-strength="0.88" aria-pressed="false">Light</button>
+              <button type="button" class="bt-bc__pill is-active" data-bt-bc-strength="1" aria-pressed="true">Balanced</button>
+              <button type="button" class="bt-bc__pill" data-bt-bc-strength="1.15" aria-pressed="false">Bold</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bt-bc__metrics" aria-live="polite">
+          <div class="bt-bc__metric">
+            <span class="bt-bc__metric-k">Coffee Dose</span>
+            <span class="bt-bc__metric-v" data-bt-bc-dose>28g</span>
+          </div>
+          <div class="bt-bc__metric">
+            <span class="bt-bc__metric-k">Water &amp; Temp</span>
+            <span class="bt-bc__metric-v" data-bt-bc-water>440 ml · 93°C</span>
+          </div>
+          <div class="bt-bc__metric">
+            <span class="bt-bc__metric-k">Grind Size</span>
+            <span class="bt-bc__metric-v" data-bt-bc-grind>Medium-Fine</span>
+          </div>
+          <div class="bt-bc__metric">
+            <span class="bt-bc__metric-k">Target Time</span>
+            <span class="bt-bc__metric-v" data-bt-bc-time>2:45 – 3:15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bt-bc__right">
+        <div class="bt-bc__radar-wrap">
+          <span class="bt-bc__group-label">Live Cup Taste Profile</span>
+          <svg class="bt-bc__radar-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <polygon points="100,28 172,100 100,172 28,100" fill="none" stroke="currentColor" stroke-opacity="0.18" />
+            <polygon points="100,52 148,100 100,148 52,100" fill="none" stroke="currentColor" stroke-opacity="0.14" />
+            <line x1="100" y1="28" x2="100" y2="172" stroke="currentColor" stroke-opacity="0.14" />
+            <line x1="28" y1="100" x2="172" y2="100" stroke="currentColor" stroke-opacity="0.14" />
+            <polygon class="bt-bc__radar-poly" data-bt-bc-poly points="100,48 150,100 100,155 48,100" />
+            <text x="100" y="16" text-anchor="middle" class="bt-bc__radar-label">Body</text>
+            <text x="184" y="104" text-anchor="start" class="bt-bc__radar-label">Bright</text>
+            <text x="100" y="192" text-anchor="middle" class="bt-bc__radar-label">Sweet</text>
+            <text x="16" y="104" text-anchor="end" class="bt-bc__radar-label">Roast</text>
+          </svg>
+        </div>
+
+        <div class="bt-bc__rec-bag">
+          <div class="bt-bc__bag-img" data-bt-bc-bag-img></div>
+          <div>
+            <span class="bt-bc__bag-role">Matched Roast Bag</span>
+            <h3 class="bt-bc__bag-title" data-bt-bc-bag-title>Ethiopia Yirgacheffe Washed</h3>
+            <p class="bt-bc__bag-sub" data-bt-bc-bag-note></p>
+            <button type="button" class="bt-btn bt-btn--small" data-bt-bc-bag-atc hidden>Add Roast</button>
+            <a href="{{ routes.all_products_collection_url }}" class="bt-btn bt-btn--small bt-btn--outline" data-bt-bc-bag-link>Browse Roasts</a>
+          </div>
+        </div>
+      </div>
+
+      <script type="application/json" data-bt-bc-data>
+        [
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign prod = block.settings.product
+              assign disp_var = prod.selected_or_first_available_variant | default: prod.variants.first
+              assign p_img = ''
+              if prod.featured_media
+                assign p_img = prod.featured_media.preview_image | image_url: width: 280
+              endif
+            -%}
+            {
+              "name": {{ block.settings.method_name | json }},
+              "ratio": {{ block.settings.ratio | default: 16 | json }},
+              "waterPerCup": {{ block.settings.water_per_cup | default: 220 | json }},
+              "temp": {{ block.settings.temp | json }},
+              "grind": {{ block.settings.grind | json }},
+              "brewTime": {{ block.settings.brew_time | json }},
+              "body": {{ block.settings.body_score | default: 70 | json }},
+              "acidity": {{ block.settings.acidity_score | default: 70 | json }},
+              "sweetness": {{ block.settings.sweetness_score | default: 75 | json }},
+              "intensity": {{ block.settings.intensity_score | default: 65 | json }},
+              "tastingNotes": {{ block.settings.tasting_notes | json }},
+              "productTitle": {{ prod.title | default: block.settings.fallback_roast_title | json }},
+              "productPrice": {{ disp_var.price | default: 2200 | money | json }},
+              "productUrl": {{ prod.url | default: routes.all_products_collection_url | json }},
+              "variantId": {{ disp_var.id | default: 0 | json }},
+              "productImage": {{ p_img | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      </script>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BT Brew Ratio Calculator",
+  "tag": "section",
+  "class": "bt-section-brew-calculator",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Dial In Your Daily Brew"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Calculate exact coffee-to-water ratios, grind, temperature, and matched single-origin lots."
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        { "value": "theme", "label": "Follow theme motion level" },
+        { "value": "none", "label": "None" },
+        { "value": "fade-up", "label": "Fade up" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline animation",
+      "options": [
+        { "value": "theme", "label": "Theme default" },
+        { "value": "none", "label": "None" },
+        { "value": "words", "label": "Words" }
+      ],
+      "default": "theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "method",
+      "name": "Brew method",
+      "settings": [
+        { "type": "text", "id": "method_name", "label": "Method label", "default": "Pour Over V60" },
+        { "type": "number", "id": "ratio", "label": "Water ratio (1:X)", "default": 16 },
+        { "type": "number", "id": "water_per_cup", "label": "Water per cup (ml)", "default": 240 },
+        { "type": "text", "id": "temp", "label": "Water temp", "default": "93°C" },
+        { "type": "text", "id": "grind", "label": "Grind setting", "default": "Medium-Fine" },
+        { "type": "text", "id": "brew_time", "label": "Target time", "default": "2:45 – 3:15" },
+        { "type": "range", "id": "body_score", "min": 20, "max": 100, "step": 5, "default": 65, "label": "Body score" },
+        { "type": "range", "id": "acidity_score", "min": 20, "max": 100, "step": 5, "default": 85, "label": "Brightness score" },
+        { "type": "range", "id": "sweetness_score", "min": 20, "max": 100, "step": 5, "default": 80, "label": "Sweetness score" },
+        { "type": "range", "id": "intensity_score", "min": 20, "max": 100, "step": 5, "default": 55, "label": "Roast intensity" },
+        { "type": "product", "id": "product", "label": "Matched roast bag" },
+        { "type": "text", "id": "fallback_roast_title", "label": "Fallback roast title", "default": "Ethiopia Yirgacheffe Washed" },
+        { "type": "text", "id": "tasting_notes", "label": "Flavor notes", "default": "Jasmine · Bergamot · Honey" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Brew Ratio Calculator",
+      "blocks": [
+        {
+          "type": "method",
+          "settings": {
+            "method_name": "Pour Over V60",
+            "ratio": 16,
+            "water_per_cup": 240,
+            "temp": "93°C",
+            "grind": "Medium-Fine",
+            "brew_time": "2:45 – 3:15",
+            "body_score": 60,
+            "acidity_score": 85,
+            "sweetness_score": 80,
+            "intensity_score": 50,
+            "fallback_roast_title": "Ethiopia Yirgacheffe Washed",
+            "tasting_notes": "Jasmine · Bergamot · Honey"
+          }
+        },
+        {
+          "type": "method",
+          "settings": {
+            "method_name": "Espresso",
+            "ratio": 2,
+            "water_per_cup": 22,
+            "temp": "94°C",
+            "grind": "Fine Espresso",
+            "brew_time": "27 – 32 sec",
+            "body_score": 95,
+            "acidity_score": 55,
+            "sweetness_score": 85,
+            "intensity_score": 90,
+            "fallback_roast_title": "Velvet Crema Reserve",
+            "tasting_notes": "Dark Cocoa · Hazelnut · Molasses"
+          }
+        },
+        {
+          "type": "method",
+          "settings": {
+            "method_name": "French Press",
+            "ratio": 15,
+            "water_per_cup": 250,
+            "temp": "95°C",
+            "grind": "Coarse Sea Salt",
+            "brew_time": "4:00 Steep",
+            "body_score": 90,
+            "acidity_score": 45,
+            "sweetness_score": 75,
+            "intensity_score": 80,
+            "fallback_roast_title": "Sumatra Mandheling",
+            "tasting_notes": "Cedar · Brown Sugar · Spice"
+          }
+        },
+        {
+          "type": "method",
+          "settings": {
+            "method_name": "Cold Brew",
+            "ratio": 8,
+            "water_per_cup": 200,
+            "temp": "4°C Cold",
+            "grind": "Extra Coarse",
+            "brew_time": "14 – 16 Hours",
+            "body_score": 85,
+            "acidity_score": 35,
+            "sweetness_score": 90,
+            "intensity_score": 75,
+            "fallback_roast_title": "Colombia Huila Caramel",
+            "tasting_notes": "Milk Chocolate · Caramel · Cherry"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

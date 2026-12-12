@@ -32,3 +32,12 @@
    - Upload `2000x1200` campaign hero shots to **BT Hero slider**, a `1400x1600` styled full-body ensemble image to **BT Shop the Look**, and add secondary `4:5` lookbook photos on products so hover swap activates.
 6. **Navigation Menu (Keep your shared `main-menu` safe)**
    - Create a separate `Fashion Menu` (`fashion-menu`) with `Shop All` (Outerwear, Knitwear & Tops, Trousers, Leather Goods), `Lookbook`, `Editorial` (`/blogs/news`), `Atelier` (`/pages/about`) and select it in **Header → Menu** when previewing Fashion.
+
+## Export Ready-to-Upload Theme ZIP
+
+Build a clean, lean theme folder and Shopify-uploadable `.zip` directly from this kit:
+
+```powershell
+npm run zip-store fashion
+# Output: dist/fashion/ and dist/fashion.zip (ready for Shopify Admin -> Add theme -> Upload zip file)
+```

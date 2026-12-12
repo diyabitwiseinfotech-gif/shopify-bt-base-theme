@@ -44,6 +44,7 @@
 
   assign hover_media = card_product.media[1]
   assign featured_alt = card_product.featured_media.alt | default: card_product.title | escape
+  assign img_loading = image_loading | default: 'lazy'
 -%}
 
 {%- case resolved_style -%}
@@ -91,7 +92,7 @@
           feat_img
           | image_url: width: 1000
           | image_tag:
-            loading: 'lazy',
+            loading: img_loading,
             width: feat_img.width,
             height: feat_img.height,
             widths: '300, 450, 700, 1000',
@@ -259,6 +260,9 @@
       {%- if swatch_option != nil -%}
         <div class="bt-card__swatches" role="group" aria-label="Available shades">
           {%- for val in swatch_option.values limit: 5 -%}
+            {%- capture swatch_bg -%}
+              {%- render 'bt-swatch-color', value: val -%}
+            {%- endcapture -%}
             <button
               type="button"
               class="bt-card__swatch-btn{% if forloop.first %} is-active{% endif %}"
@@ -266,7 +270,8 @@
               {% if val.variant.featured_media %}
                 data-bt-swatch-img="{{ val.variant.featured_media.preview_image | image_url: width: 600 }}"
               {% endif %}
-              style="--bt-swatch-color: {{ val.swatch.color | default: val | downcase | escape }};"
+              style="--bt-swatch-color: {{ swatch_bg | strip | escape }};"
+              title="{{ val | escape }}"
               aria-label="Preview {{ val | escape }}"
               aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
             ></button>

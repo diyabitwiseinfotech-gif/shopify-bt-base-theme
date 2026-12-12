@@ -77,11 +77,19 @@ if (!customElements.get('bt-tabs')) {
         panel.classList.toggle('is-active', isTarget);
 
         if (isTarget) {
+          panel.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+            img.setAttribute('loading', 'eager');
+          });
           const swiperWrappers = panel.querySelectorAll('bt-swiper');
-          swiperWrappers.forEach((wrapper) => {
-            if (wrapper.swiperInstance && typeof wrapper.swiperInstance.update === 'function') {
-              wrapper.swiperInstance.update();
-            }
+          requestAnimationFrame(() => {
+            swiperWrappers.forEach((wrapper) => {
+              if (!wrapper.swiperInstance && typeof wrapper.bootSwiper === 'function') {
+                wrapper.bootSwiper();
+              }
+              if (wrapper.swiperInstance && typeof wrapper.swiperInstance.update === 'function') {
+                wrapper.swiperInstance.update();
+              }
+            });
           });
         }
       });

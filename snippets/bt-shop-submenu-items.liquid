@@ -19,6 +19,8 @@
   assign use_fallback_spec = false
   if is_shop_target and shop_menu_override != blank and shop_menu_override.links.size > 0
     assign use_links = shop_menu_override.links
+  elsif is_shop_target and shop_niche_key == 'universal'
+    assign use_links = link.links
   elsif is_shop_target and shop_niche_key != blank
     assign alias_str = shop_niche_key
     case shop_niche_key

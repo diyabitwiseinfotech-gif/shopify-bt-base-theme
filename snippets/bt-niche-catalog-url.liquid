@@ -1,0 +1,86 @@
+{% comment %}theme-check-disable UndefinedObject{% endcomment %}
+{%- comment -%}
+  Resolves the Catalog URL matching the active store/demo niche key.
+  Parameters:
+    - niche_key: 'beauty' | 'auto' | 'automobiles' | 'games' | 'fashion' | 'coffee'
+    - menu: Optional linklist object to inspect for matching niche collection links
+    - fallback_url: Fallback URL if no niche collection match is found
+{%- endcomment -%}
+{%- liquid
+  assign nk = niche_key | downcase | strip
+  assign resolved_url = ''
+  assign alias_csv = ''
+
+  case nk
+    when 'universal'
+      assign resolved_url = routes.all_products_collection_url
+    when 'beauty'
+      assign alias_csv = 'beauty,skincare,cosmetics,beauty-skincare,hair'
+    when 'auto', 'automobiles'
+      assign alias_csv = 'automobiles,auto,car-accessories,auto-parts,parts'
+    when 'games'
+      assign alias_csv = 'games,gaming,esports,gaming-gear'
+    when 'fashion'
+      assign alias_csv = 'fashion,apparel,clothing,atelier'
+    when 'coffee'
+      assign alias_csv = 'coffee,roasts,coffee-beans,roastery,espresso'
+  endcase
+
+  if alias_csv != blank
+    assign aliases = alias_csv | split: ','
+
+    for handle_cand in aliases
+      if collections[handle_cand] != blank
+        assign resolved_url = collections[handle_cand].url
+        break
+      endif
+    endfor
+
+    if resolved_url == blank and menu != blank
+      for top_link in menu.links
+        assign top_lc = top_link.title | downcase | handleize
+        for al in aliases
+          if top_link.url contains '/collections/' and top_lc contains al
+            assign resolved_url = top_link.url
+            break
+          endif
+        endfor
+        if resolved_url != blank
+          break
+        endif
+        for child in top_link.links
+          assign child_lc = child.title | downcase | handleize
+          for al in aliases
+            if child_lc contains al or child.handle contains al
+              if child.url contains '/collections/'
+                assign resolved_url = child.url
+                break
+              endif
+              for grand in child.links
+                if grand.url contains '/collections/'
+                  assign resolved_url = grand.url
+                  break
+                endif
+              endfor
+            endif
+            if resolved_url != blank
+              break
+            endif
+          endfor
+          if resolved_url != blank
+            break
+          endif
+        endfor
+        if resolved_url != blank
+          break
+        endif
+      endfor
+    endif
+  endif
+
+  if resolved_url == blank
+    assign resolved_url = fallback_url | default: routes.all_products_collection_url
+  endif
+
+  echo resolved_url
+-%}

@@ -91,8 +91,8 @@ bt-swiper .swiper-slide *::after {
     .bt-carousel__slider .bt-slider-arrow {
         width: 2.8rem;
         height: 2.8rem;
-        top: 1.4rem;
-        transform: none;
+        top: 38%;
+        transform: translateY(-50%);
     }
 
     .bt-carousel__slider .bt-slider-arrow--prev {

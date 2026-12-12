@@ -1,6 +1,6 @@
 # Universal Store Kit (`All-Star Flagship Showcase`)
 
-A neutral, agency-grade multi-variant store uniting the signature interactive modules from across the entire theme library plus its own unique **Interactive Product Spotlight (`bt-spotlight-finder`)**, built on `Minimal` tokens, `bordered` product cards (`10px` radius + pill CTAs), `Playful` motion, classic `standard` collection/product/cart layouts, `logo-left-menu-center` header, and a dark 4-column footer.
+A neutral, agency-grade multi-variant store uniting the signature interactive modules from across the entire theme library plus its own unique **Interactive Product Spotlight (`bt-spotlight-finder`)**, built on `Minimal` tokens (`Work Sans`, `#FFFFFF` canvas, `#F4F4F5` surface cards, `#111111` ink/accent), `bordered` product cards (`10px` radius + pill CTAs), `Expressive` spring motion, classic `standard` collection/product/cart layouts, `logo-left-menu-center` header, and a dark 4-column footer.
 
 ## Signature Sections Included on Home
 1. `bt-hero-slider` (`full-width` with kinetic word headlines)

@@ -1,0 +1,286 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-trim-compare.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-trim-compare.js' | asset_url }}" defer="defer"></script>
+
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'stagger' -%}{%- endcapture -%}
+
+<section class="bt-trim-compare gradient color-{{ section.settings.color_scheme }}" id="bt-section-{{ section.id }}" data-bt-trim-compare {{ bt_reveal }}>
+  <div class="bt-container">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.heading,
+        subtitle: section.settings.subheading,
+        alignment: section.settings.heading_alignment,
+        headline_animation: section.settings.headline_animation
+      -%}
+    {%- endif -%}
+
+    {%- if section.blocks.size > 1 -%}
+      <div class="bt-tc__toolbar">
+        <button type="button" class="bt-tc__filter-pill" data-bt-tc-diff-toggle aria-pressed="false">
+          Show spec differences only
+        </button>
+      </div>
+    {%- endif -%}
+
+    <div class="bt-tc__grid" style="--bt-tc-cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }};">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign prod = block.settings.product
+          assign disp_var = prod.selected_or_first_available_variant | default: prod.variants.first
+          assign item_title = block.settings.title | default: prod.title | default: 'Performance Kit'
+          assign item_price = disp_var.price | default: block.settings.fallback_price_cents
+        -%}
+        <article class="bt-tc__card{% if block.settings.highlight %} is-highlighted{% endif %}" data-bt-tc-card {{ block.shopify_attributes }}>
+          <div class="bt-tc__head">
+            <div class="bt-tc__top-tags">
+              <span class="bt-tc__grade">{{ block.settings.grade_tag | escape }}</span>
+              {%- if block.settings.badge != blank -%}
+                <span class="bt-tc__badge">{{ block.settings.badge | escape }}</span>
+              {%- endif -%}
+            </div>
+
+            <div class="bt-tc__media">
+              {%- if prod.featured_media -%}
+                {{ prod.featured_media.preview_image | image_url: width: 640 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 32vw, 100vw', alt: item_title }}
+              {%- else -%}
+                <svg viewBox="0 0 180 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+                  <circle cx="90" cy="55" r="36"/>
+                  <circle cx="90" cy="55" r="14"/>
+                  <path d="M90 19v12m0 48v12M54 55h12m48 0h12"/>
+                </svg>
+              {%- endif -%}
+            </div>
+
+            <h3 class="bt-tc__title">{{ item_title | escape }}</h3>
+            <div class="bt-tc__price">{{ item_price | default: 14900 | money }}</div>
+          </div>
+
+          <dl class="bt-tc__specs">
+            {%- assign lbl_material = section.settings.spec_label_material | default: 'Material' -%}
+            {%- assign lbl_rating = section.settings.spec_label_rating | default: 'Performance Rating' -%}
+            {%- assign lbl_install = section.settings.spec_label_install | default: 'Install Time' -%}
+            {%- assign lbl_fitment = section.settings.spec_label_fitment | default: 'Fitment' -%}
+            {%- assign lbl_warranty = section.settings.spec_label_warranty | default: 'Warranty' -%}
+            {%- if block.settings.spec_material != blank -%}
+              <div class="bt-tc__spec-row" data-bt-spec-key="material">
+                <dt>{{ lbl_material | escape }}</dt>
+                <dd>{{ block.settings.spec_material | escape }}</dd>
+              </div>
+            {%- endif -%}
+            {%- if block.settings.spec_rating != blank -%}
+              <div class="bt-tc__spec-row" data-bt-spec-key="rating">
+                <dt>{{ lbl_rating | escape }}</dt>
+                <dd>{{ block.settings.spec_rating | escape }}</dd>
+              </div>
+            {%- endif -%}
+            {%- if block.settings.spec_install_time != blank -%}
+              <div class="bt-tc__spec-row" data-bt-spec-key="install">
+                <dt>{{ lbl_install | escape }}</dt>
+                <dd>{{ block.settings.spec_install_time | escape }}</dd>
+              </div>
+            {%- endif -%}
+            {%- if block.settings.spec_fitment != blank -%}
+              <div class="bt-tc__spec-row" data-bt-spec-key="fitment">
+                <dt>{{ lbl_fitment | escape }}</dt>
+                <dd>{{ block.settings.spec_fitment | escape }}</dd>
+              </div>
+            {%- endif -%}
+            {%- if block.settings.spec_warranty != blank -%}
+              <div class="bt-tc__spec-row" data-bt-spec-key="warranty">
+                <dt>{{ lbl_warranty | escape }}</dt>
+                <dd>{{ block.settings.spec_warranty | escape }}</dd>
+              </div>
+            {%- endif -%}
+          </dl>
+
+          <div class="bt-tc__foot">
+            {%- if section.settings.cta_mode == 'link' and prod != blank -%}
+              <a href="{{ prod.url }}" class="bt-btn">{{ block.settings.cta_label | default: 'View Product' | escape }}</a>
+            {%- elsif prod != blank and prod.available and prod.has_only_default_variant -%}
+              <form action="{{ routes.cart_add_url }}" method="post" data-bt-atc-form>
+                <input type="hidden" name="id" value="{{ disp_var.id }}">
+                <button type="submit" class="bt-btn" data-bt-add-to-cart>{{ block.settings.cta_label | default: 'Add Part to Cart' | escape }}</button>
+              </form>
+            {%- elsif prod != blank -%}
+              <a href="{{ prod.url }}" class="bt-btn">{{ block.settings.cta_label | default: 'Select Fitment' | escape }}</a>
+            {%- else -%}
+              <a href="{{ routes.all_products_collection_url }}" class="bt-btn bt-btn--outline">{{ block.settings.cta_label | default: 'Browse Catalog' | escape }}</a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BT Trim & Spec Compare",
+  "tag": "section",
+  "class": "bt-section-trim-compare",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Compare Performance Grades"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Inspect materials, thermal tolerance, and direct-fit install metrics side by side."
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "spec_label_material",
+      "label": "Spec 1 label",
+      "default": "Material"
+    },
+    {
+      "type": "text",
+      "id": "spec_label_rating",
+      "label": "Spec 2 label",
+      "default": "Performance Rating"
+    },
+    {
+      "type": "text",
+      "id": "spec_label_install",
+      "label": "Spec 3 label",
+      "default": "Install Time"
+    },
+    {
+      "type": "text",
+      "id": "spec_label_fitment",
+      "label": "Spec 4 label",
+      "default": "Fitment"
+    },
+    {
+      "type": "text",
+      "id": "spec_label_warranty",
+      "label": "Spec 5 label",
+      "default": "Warranty"
+    },
+    {
+      "type": "select",
+      "id": "cta_mode",
+      "label": "Card button behavior",
+      "options": [
+        { "value": "auto", "label": "Quick add single-variant / Link multi-variant" },
+        { "value": "link", "label": "Link to product page" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        { "value": "theme", "label": "Follow theme motion level" },
+        { "value": "none", "label": "None" },
+        { "value": "stagger", "label": "Stagger" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline animation",
+      "options": [
+        { "value": "theme", "label": "Theme default" },
+        { "value": "none", "label": "None" },
+        { "value": "words", "label": "Words" }
+      ],
+      "default": "theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Part grade tier",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "grade_tag", "label": "Grade label", "default": "Stage 1 · Street" },
+        { "type": "text", "id": "badge", "label": "Highlight badge" },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight border", "default": false },
+        { "type": "text", "id": "title", "label": "Custom title (overrides product if blank)" },
+        { "type": "number", "id": "fallback_price_cents", "label": "Fallback price (cents)", "default": 13900 },
+        { "type": "text", "id": "spec_material", "label": "Material", "default": "G3000 Cast Iron" },
+        { "type": "text", "id": "spec_rating", "label": "Performance rating", "default": "550°C Fade-Free" },
+        { "type": "text", "id": "spec_install_time", "label": "Install time", "default": "45 min Bolt-On" },
+        { "type": "text", "id": "spec_fitment", "label": "Fitment", "default": "Direct OEM Bolt-On" },
+        { "type": "text", "id": "spec_warranty", "label": "Warranty", "default": "24 Months" },
+        { "type": "text", "id": "cta_label", "label": "Button label", "default": "Add Part to Cart" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Trim & Spec Compare",
+      "blocks": [
+        {
+          "type": "tier",
+          "settings": {
+            "grade_tag": "Stage 1 · OEM+",
+            "title": "Daily Commuter Rotor Kit",
+            "fallback_price_cents": 12900,
+            "spec_material": "G3000 Cast Iron + Zinc",
+            "spec_rating": "520°C Thermal Limit",
+            "spec_install_time": "45 min Bolt-On",
+            "spec_fitment": "Direct OEM Bolt-On",
+            "spec_warranty": "24 Months"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "grade_tag": "Stage 2 · Sport",
+            "badge": "Best Value",
+            "highlight": true,
+            "title": "Drilled & Slotted Sport Kit",
+            "fallback_price_cents": 18900,
+            "spec_material": "High-Carbon Alloy",
+            "spec_rating": "720°C Fade-Free",
+            "spec_install_time": "45 min Bolt-On",
+            "spec_fitment": "Direct OEM Bolt-On",
+            "spec_warranty": "36 Months"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "grade_tag": "Stage 3 · Track",
+            "badge": "Pro Spec",
+            "title": "2-Piece Floating Track Kit",
+            "fallback_price_cents": 34900,
+            "spec_material": "7075 Hat + Cryo Carbon",
+            "spec_rating": "900°C Endurance",
+            "spec_install_time": "60 min Bolt-On",
+            "spec_fitment": "Big Brake / OEM+",
+            "spec_warranty": "Lifetime Structural"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

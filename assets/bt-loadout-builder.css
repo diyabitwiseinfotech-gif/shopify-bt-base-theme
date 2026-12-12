@@ -1,0 +1,292 @@
+/* Pro Gaming Setup Loadout Configurator */
+.bt-loadout-builder {
+  padding-block: var(--bt-section-spacing);
+}
+
+@media (max-width: 749px) {
+  .bt-loadout-builder {
+    padding-block: var(--bt-section-spacing-mobile);
+  }
+}
+
+.bt-lb__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(28rem, 0.9fr);
+  gap: 2.2rem;
+  align-items: start;
+}
+
+@media (max-width: 989px) {
+  .bt-lb__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bt-lb__slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+@media (max-width: 649px) {
+  .bt-lb__slots {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bt-lb__slot-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bt-lb__slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-lb__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 1.1rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+  border-radius: var(--bt-card-radius, 6px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  color: rgb(var(--color-foreground));
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bt-lb__item:hover {
+  transform: translateY(-2px);
+  border-color: var(--bt-accent-color, rgb(var(--color-button)));
+}
+
+.bt-lb__item:focus-visible {
+  outline: 2px solid var(--bt-accent-color, currentColor);
+  outline-offset: 2px;
+}
+
+.bt-lb__item.is-equipped {
+  border-color: var(--bt-accent-color, rgb(var(--color-button)));
+  box-shadow: 0 0 0 1px var(--bt-accent-color, rgb(var(--color-button)));
+}
+
+.bt-lb__thumb {
+  width: 7.2rem;
+  height: 7.2rem;
+  border-radius: calc(var(--bt-card-radius, 6px) * 0.7);
+  overflow: hidden;
+  background: rgb(var(--color-background));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bt-lb__thumb img,
+.bt-lb__thumb svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bt-lb__thumb svg {
+  padding: 1.4rem;
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+  background: rgb(var(--color-background));
+}
+
+.bt-lb__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.bt-lb__spec {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+
+.bt-lb__title {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bt-lb__price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-lb__check {
+  position: absolute;
+  top: 0.65rem;
+  inset-inline-end: 0.65rem;
+  z-index: 2;
+  padding: 0.15rem 0.55rem;
+  border-radius: 2px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: rgba(var(--color-foreground), 0.08);
+  color: rgb(var(--color-foreground));
+}
+
+@media (max-width: 479px) {
+  .bt-lb__item {
+    grid-template-columns: 5.8rem minmax(0, 1fr);
+    padding: 0.9rem;
+    padding-top: 2.2rem;
+  }
+
+  .bt-lb__thumb {
+    width: 5.8rem;
+    height: 5.8rem;
+  }
+}
+
+.bt-lb__item.is-equipped .bt-lb__check {
+  background: var(--bt-accent-color, rgb(var(--color-button)));
+  color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+/* Loadout summary dock */
+.bt-lb__dock {
+  position: sticky;
+  top: 9rem;
+  padding: 2rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-accent-color, var(--bt-border-color, rgba(var(--color-foreground), 0.2)));
+  border-radius: var(--bt-card-radius, 8px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.05));
+  box-shadow: var(--bt-card-shadow, none);
+}
+
+.bt-lb__dock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.bt-lb__dock-title {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.bt-lb__tier-badge {
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--bt-button-radius, 4px);
+  background: var(--bt-accent-color, rgb(var(--color-button)));
+  color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bt-lb__xp-track {
+  height: 0.7rem;
+  border-radius: 999px;
+  background: rgba(var(--color-foreground), 0.12);
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+}
+
+.bt-lb__xp-bar {
+  height: 100%;
+  width: 0;
+  background: var(--bt-accent-color, rgb(var(--color-button)));
+  transition: width 0.3s ease;
+}
+
+.bt-lb__xp-hint {
+  margin: 0 0 1.4rem;
+  font-size: 1.25rem;
+  opacity: 0.82;
+}
+
+.bt-lb__list {
+  list-style: none;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bt-lb__list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+  font-size: 1.35rem;
+}
+
+.bt-lb__list-slot {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  opacity: 0.68;
+  display: block;
+}
+
+.bt-lb__totals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.6rem;
+}
+
+.bt-lb__total-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.4rem;
+}
+
+.bt-lb__total-line--main {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.bt-lb__cta {
+  width: 100%;
+}
+
+.bt-lb__status-msg {
+  margin: 0.8rem 0 0;
+  font-size: 1.25rem;
+  opacity: 0.8;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-lb__item,
+  .bt-lb__xp-bar {
+    transition: none;
+  }
+  .bt-lb__item:hover {
+    transform: none;
+  }
+}

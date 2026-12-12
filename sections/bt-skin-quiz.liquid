@@ -1,0 +1,340 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-skin-quiz.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-skin-quiz.js' | asset_url }}" defer="defer"></script>
+
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
+
+<section class="bt-skin-quiz gradient color-{{ section.settings.color_scheme }}" id="bt-section-{{ section.id }}" data-bt-skin-quiz {{ bt_reveal }}>
+  <div class="bt-container">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.heading,
+        subtitle: section.settings.subheading,
+        alignment: section.settings.heading_alignment,
+        headline_animation: section.settings.headline_animation
+      -%}
+    {%- endif -%}
+
+    <div class="bt-sq__shell">
+      <div class="bt-sq__top">
+        <span class="bt-sq__step-label" data-bt-sq-step-label>Step 1 of 3</span>
+        <button type="button" class="bt-sq__back" data-bt-sq-back hidden>&larr; Back</button>
+      </div>
+
+      <div class="bt-sq__progress" aria-hidden="true">
+        <div class="bt-sq__progress-bar" data-bt-sq-progress></div>
+      </div>
+
+      <div class="bt-sq__step" data-bt-sq-step="1">
+        <h3 class="bt-sq__question">{{ section.settings.q1_title | escape }}</h3>
+        <div class="bt-sq__options" role="group" aria-label="{{ section.settings.q1_title | escape }}">
+          <button type="button" class="bt-sq__option" data-bt-sq-key="goal" data-bt-sq-choice="Glow">
+            <span class="bt-sq__option-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17.07-7.07-1.41 1.41M6.34 17.66l-1.41 1.41m14.14 0-1.41-1.41M6.34 6.34 4.93 4.93"/></svg>
+            </span>
+            <span class="bt-sq__option-title">Radiance &amp; Glow</span>
+            <span class="bt-sq__option-desc">Brighten dull tone, smooth fine texture, boost natural luminosity.</span>
+          </button>
+          <button type="button" class="bt-sq__option" data-bt-sq-key="goal" data-bt-sq-choice="Hydration">
+            <span class="bt-sq__option-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5Z"/></svg>
+            </span>
+            <span class="bt-sq__option-title">Deep Hydration</span>
+            <span class="bt-sq__option-desc">Plump dehydrated skin with long-wear moisture and peptides.</span>
+          </button>
+          <button type="button" class="bt-sq__option" data-bt-sq-key="goal" data-bt-sq-choice="Barrier">
+            <span class="bt-sq__option-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3Z"/></svg>
+            </span>
+            <span class="bt-sq__option-title">Calm &amp; Barrier</span>
+            <span class="bt-sq__option-desc">Soothe redness and strengthen sensitive skin with ceramides.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bt-sq__step" data-bt-sq-step="2" hidden>
+        <h3 class="bt-sq__question">{{ section.settings.q2_title | escape }}</h3>
+        <div class="bt-sq__options" role="group" aria-label="{{ section.settings.q2_title | escape }}">
+          <button type="button" class="bt-sq__option" data-bt-sq-key="skin" data-bt-sq-choice="Dry">
+            <span class="bt-sq__option-title">Dry / Tight</span>
+            <span class="bt-sq__option-desc">Needs cushiony lipid-rich nourishment that lasts all day.</span>
+          </button>
+          <button type="button" class="bt-sq__option" data-bt-sq-key="skin" data-bt-sq-choice="Combination">
+            <span class="bt-sq__option-title">Balanced / Combo</span>
+            <span class="bt-sq__option-desc">Light hydration in the T-zone without heavy residue.</span>
+          </button>
+          <button type="button" class="bt-sq__option" data-bt-sq-key="skin" data-bt-sq-choice="Sensitive">
+            <span class="bt-sq__option-title">Reactive / Sensitive</span>
+            <span class="bt-sq__option-desc">Minimal fragrance-free actives that respect the skin barrier.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bt-sq__step" data-bt-sq-step="3" hidden>
+        <h3 class="bt-sq__question">{{ section.settings.q3_title | escape }}</h3>
+        <div class="bt-sq__options" role="group" aria-label="{{ section.settings.q3_title | escape }}">
+          <button type="button" class="bt-sq__option" data-bt-sq-key="finish" data-bt-sq-choice="Dewy">
+            <span class="bt-sq__option-title">Glass-Skin Dewy</span>
+            <span class="bt-sq__option-desc">Fast-absorbing serum mist + bouncy essence glow.</span>
+          </button>
+          <button type="button" class="bt-sq__option" data-bt-sq-key="finish" data-bt-sq-choice="Velvet">
+            <span class="bt-sq__option-title">Soft Velvet Cream</span>
+            <span class="bt-sq__option-desc">Satin cushion cream ideal for under-makeup prep.</span>
+          </button>
+          <button type="button" class="bt-sq__option" data-bt-sq-key="finish" data-bt-sq-choice="Lightweight">
+            <span class="bt-sq__option-title">Weightless Fluid</span>
+            <span class="bt-sq__option-desc">Breathable gel-milk layer for humid days and minimalists.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bt-sq__result" data-bt-sq-result aria-live="polite" hidden>
+        <div>
+          <div class="bt-sq__badge-row">
+            <span class="bt-sq__badge" data-bt-sq-badge>Tailored Match</span>
+            <span class="bt-sq__score" data-bt-sq-score></span>
+          </div>
+          <h3 class="bt-sq__match-title" data-bt-sq-title></h3>
+          <p class="bt-sq__match-desc" data-bt-sq-desc></p>
+          <div class="bt-sq__tags" data-bt-sq-tags></div>
+          <div class="bt-sq__actions">
+            <button type="button" class="bt-btn" data-bt-sq-add-bundle hidden>Add Matched Routine</button>
+            <a href="{{ routes.all_products_collection_url }}" class="bt-btn bt-btn--outline" data-bt-sq-explore>Explore Routine</a>
+            <button type="button" class="bt-btn bt-btn--small" data-bt-sq-retake>Retake Quiz</button>
+          </div>
+        </div>
+        <div class="bt-sq__products" data-bt-sq-products></div>
+      </div>
+
+      <script type="application/json" data-bt-sq-matches>
+        [
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign p1 = block.settings.product_primary
+              assign p2 = block.settings.product_secondary
+              assign p1_var = p1.selected_or_first_available_variant | default: p1.variants.first
+              assign p2_var = p2.selected_or_first_available_variant | default: p2.variants.first
+              assign p1_img = ''
+              assign p2_img = ''
+              if p1.featured_media
+                assign p1_img = p1.featured_media.preview_image | image_url: width: 520
+              endif
+              if p2.featured_media
+                assign p2_img = p2.featured_media.preview_image | image_url: width: 520
+              endif
+            -%}
+            {
+              "goal": {{ block.settings.match_goal | json }},
+              "skin": {{ block.settings.match_skin | json }},
+              "finish": {{ block.settings.match_finish | json }},
+              "badge": {{ block.settings.badge | json }},
+              "title": {{ block.settings.title | json }},
+              "description": {{ block.settings.description | json }},
+              "notes": {{ block.settings.routine_notes | split: ',' | json }},
+              "collectionUrl": {{ block.settings.collection.url | default: routes.all_products_collection_url | json }},
+              "ctaLabel": {{ block.settings.cta_label | default: 'Shop Collection' | json }},
+              "primary": {
+                "title": {{ p1.title | default: block.settings.fallback_primary_title | json }},
+                "price": {{ p1_var.price | default: 3800 | money | json }},
+                "url": {{ p1.url | default: block.settings.collection.url | default: routes.all_products_collection_url | json }},
+                "variantId": {{ p1_var.id | json }},
+                "image": {{ p1_img | json }}
+              },
+              "secondary": {
+                "title": {{ p2.title | default: block.settings.fallback_secondary_title | json }},
+                "price": {{ p2_var.price | default: 4400 | money | json }},
+                "url": {{ p2.url | default: block.settings.collection.url | default: routes.all_products_collection_url | json }},
+                "variantId": {{ p2_var.id | json }},
+                "image": {{ p2_img | json }}
+              }
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      </script>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BT Skin & Shade Quiz",
+  "tag": "section",
+  "class": "bt-section-skin-quiz",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find Your 60-Second Ritual"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Answer 3 quick questions to match actives, hydration level, and finish."
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "q1_title",
+      "label": "Question 1 title",
+      "default": "What is your top skin goal right now?"
+    },
+    {
+      "type": "text",
+      "id": "q2_title",
+      "label": "Question 2 title",
+      "default": "How does your skin feel midday?"
+    },
+    {
+      "type": "text",
+      "id": "q3_title",
+      "label": "Question 3 title",
+      "default": "Which finish feels best for you?"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        { "value": "theme", "label": "Follow theme motion level" },
+        { "value": "none", "label": "None" },
+        { "value": "fade-up", "label": "Fade up" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline animation",
+      "options": [
+        { "value": "theme", "label": "Theme default" },
+        { "value": "none", "label": "None" },
+        { "value": "words", "label": "Words" }
+      ],
+      "default": "theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "match_profile",
+      "name": "Matched routine profile",
+      "settings": [
+        {
+          "type": "select",
+          "id": "match_goal",
+          "label": "Best for goal",
+          "options": [
+            { "value": "Glow", "label": "Glow" },
+            { "value": "Hydration", "label": "Hydration" },
+            { "value": "Barrier", "label": "Barrier" }
+          ],
+          "default": "Glow"
+        },
+        {
+          "type": "select",
+          "id": "match_skin",
+          "label": "Best for skin type",
+          "options": [
+            { "value": "Dry", "label": "Dry" },
+            { "value": "Combination", "label": "Combination" },
+            { "value": "Sensitive", "label": "Sensitive" }
+          ],
+          "default": "Combination"
+        },
+        {
+          "type": "select",
+          "id": "match_finish",
+          "label": "Best for finish",
+          "options": [
+            { "value": "Dewy", "label": "Dewy" },
+            { "value": "Velvet", "label": "Velvet" },
+            { "value": "Lightweight", "label": "Lightweight" }
+          ],
+          "default": "Dewy"
+        },
+        { "type": "text", "id": "badge", "label": "Match badge", "default": "Dermatologist Pick" },
+        { "type": "text", "id": "title", "label": "Match title", "default": "Vitamin C + Rosewater Dew Duo" },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Match explanation",
+          "default": "A featherlight brightening duo designed to revive dullness and leave a glass-skin finish without heaviness."
+        },
+        { "type": "text", "id": "routine_notes", "label": "Key notes (comma separated)", "default": "15% Vitamin C, Niacinamide, AM/PM Safe" },
+        { "type": "product", "id": "product_primary", "label": "Primary matched product" },
+        { "type": "product", "id": "product_secondary", "label": "Secondary matched product" },
+        { "type": "text", "id": "fallback_primary_title", "label": "Fallback product 1 name", "default": "Luminous C+ Drops" },
+        { "type": "text", "id": "fallback_secondary_title", "label": "Fallback product 2 name", "default": "Dewy Rosewater Mist" },
+        { "type": "collection", "id": "collection", "label": "Matched collection link" },
+        { "type": "text", "id": "cta_label", "label": "Explore CTA label", "default": "Explore Radiance Edit" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Skin & Shade Quiz",
+      "blocks": [
+        {
+          "type": "match_profile",
+          "settings": {
+            "match_goal": "Glow",
+            "match_skin": "Combination",
+            "match_finish": "Dewy",
+            "badge": "Radiance Formula",
+            "title": "Brightening Dew Routine",
+            "description": "Targets uneven tone and midday dullness with antioxidant drops paired with weightless botanical mist.",
+            "routine_notes": "Vitamin C, Botanical Ferment, Non-Comedogenic",
+            "fallback_primary_title": "Brightening Serum Drops",
+            "fallback_secondary_title": "Rosewater Essence Mist"
+          }
+        },
+        {
+          "type": "match_profile",
+          "settings": {
+            "match_goal": "Hydration",
+            "match_skin": "Dry",
+            "match_finish": "Velvet",
+            "badge": "Deep Moisture Edit",
+            "title": "Plumping Peptide Velvet Kit",
+            "description": "Locks in multi-molecular hydration with biomimetic squalane for soft, makeup-ready cushion all day.",
+            "routine_notes": "Hyaluronic Tri-Complex, Squalane, 24h Lock",
+            "fallback_primary_title": "Peptide Hydra Serum",
+            "fallback_secondary_title": "Velvet Squalane Cream"
+          }
+        },
+        {
+          "type": "match_profile",
+          "settings": {
+            "match_goal": "Barrier",
+            "match_skin": "Sensitive",
+            "match_finish": "Lightweight",
+            "badge": "Barrier Recovery",
+            "title": "Soothing Ceramide Calm Duo",
+            "description": "Fragrance-free barrier support formulated to reduce visible redness and restore calm comfort.",
+            "routine_notes": "5-Ceramide Blend, Oat Lipid, pH Balanced",
+            "fallback_primary_title": "Cica Soothing Gel",
+            "fallback_secondary_title": "Ceramide Barrier Milk"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -11,11 +11,12 @@
 
 @media (min-width: 990px) {
   .bt-lookbook__grid {
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
 }
 
 .bt-lookbook__frame {
+  min-width: 0;
   position: relative;
   overflow: hidden;
   background: var(--bt-secondary-color, #f4f4f5);
@@ -27,6 +28,14 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.bt-lookbook__frame .placeholder-svg {
+  background:
+    radial-gradient(circle at 76% 24%, rgba(255, 255, 255, 0.09) 0%, transparent 54%),
+    linear-gradient(140deg, #18181b 0%, #27272a 60%, #111113 100%);
+  fill: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.28);
 }
 
 .bt-lookbook__dot {

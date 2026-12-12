@@ -4,8 +4,8 @@
 An agency flagship, industry-neutral retail storefront built on `#FFFFFF` canvas, `#F4F4F5` neutral surfaces, `#111111` high-contrast ink/accent, `#E4E4E7` `1px` borders, `10px` bordered cards contrasted with `50px` pill buttons, and a dark `#111111` 4-column footer. Unites the standout interactive capabilities from all 5 niche kits plus `universal`'s exclusive **Spotlight Finder** in one cohesive showcase.
 
 ## 2. Typography & Motion Direction
-- **Headings:** `Work Sans` (`600`), `110%` scale, `-1` tracking, kinetic word reveals (`words`), and `underline-accent` headings (`1300px` container width).
-- **Motion (`playful`):** Scroll entrance reveals, desktop card tilt, magnetic buttons, fly-to-cart feedback, plus vertical scroll-path animation.
+- **Headings:** `Work Sans` (`600`), `110%` scale, `-1` tracking, kinetic split headlines (`words` / `letters`), and `underline-accent` headings (`1300px` container width).
+- **Motion (`expressive`, `spring`):** Full scroll entrance & stagger card reveals across all interactive modules, desktop 3D card tilt, magnetic buttons, fly-to-cart feedback, View Transitions page switches, plus vertical scroll-path animation.
 
 ## 3. Home Page All-Star Showcase Flow
 1. `bt-hero-slider` (`full-width` fade slider with kinetic headlines & zoom)

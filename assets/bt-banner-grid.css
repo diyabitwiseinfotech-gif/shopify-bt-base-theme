@@ -56,6 +56,14 @@
     transition: transform 0.45s ease;
 }
 
+.bt-banner-card__placeholder.placeholder-svg {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 54%),
+        linear-gradient(145deg, #18181b 0%, #27272a 60%, #111113 100%);
+    fill: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.28);
+}
+
 .bt-banner-grid--zoom .bt-banner-card:hover .bt-banner-card__img,
 .bt-banner-grid--zoom .bt-banner-card:focus-visible .bt-banner-card__img {
     transform: scale(1.06);

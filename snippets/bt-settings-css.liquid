@@ -33,6 +33,9 @@
     assign k_card_radius = bt_prefix | append: 'card_radius'
     assign k_button_radius = bt_prefix | append: 'button_radius'
     assign k_card_shadow = bt_prefix | append: 'card_shadow'
+    assign k_footer_tone = bt_prefix | append: 'footer_tone'
+
+    assign resolved_demo_footer_tone = settings[k_footer_tone] | default: 'light'
 
     if settings[k_hfont] != blank
       assign resolved_heading_font = settings[k_hfont]
@@ -233,7 +236,7 @@
     --bt-motion-duration: {{ bt_motion_dur }};
     --bt-motion-stagger: {{ bt_motion_stagger }};
     --bt-motion-ease: {{ bt_motion_ease }};
-    --bt-reveal-dist: 24px;
+    --bt-reveal-dist: 32px;
 
     /* Dawn overrides */
     --font-heading-family: var(--bt-font-heading);
@@ -268,17 +271,50 @@
   }
 
   {%- if resolved_demo_bg != blank and resolved_demo_text != blank -%}
-    .color-scheme-2 {
+    .color-scheme-2,
+    .color-scheme-3 {
       --color-background: var(--bt-secondary-rgb);
       --gradient-background: rgb(var(--color-background));
       --color-foreground: {{ resolved_demo_text.red }}, {{ resolved_demo_text.green }}, {{ resolved_demo_text.blue }};
+      --color-link: {{ resolved_demo_text.red }}, {{ resolved_demo_text.green }}, {{ resolved_demo_text.blue }};
       --color-button: var(--bt-accent-rgb);
       --color-button-text: var(--bt-accent-text-rgb);
+    }
+
+    .color-scheme-4,
+    .color-scheme-5 {
+      {%- if resolved_demo_footer_tone == 'dark' -%}
+        {%- if bt_demo_key == 'universal' -%}
+          --color-background: 17, 17, 17;
+        {%- elsif bt_demo_key == 'coffee' -%}
+          --color-background: 42, 31, 26;
+        {%- elsif bt_demo_key == 'games' -%}
+          --color-background: 11, 17, 30;
+        {%- else -%}
+          --color-background: 15, 23, 42;
+        {%- endif -%}
+        --color-foreground: 248, 250, 252;
+        --color-link: 248, 250, 252;
+      {%- else -%}
+        --color-background: var(--bt-secondary-rgb);
+        --color-foreground: {{ resolved_demo_text.red }}, {{ resolved_demo_text.green }}, {{ resolved_demo_text.blue }};
+        --color-link: {{ resolved_demo_text.red }}, {{ resolved_demo_text.green }}, {{ resolved_demo_text.blue }};
+      {%- endif -%}
+      --gradient-background: rgb(var(--color-background));
+      --color-button: var(--bt-accent-rgb);
+      --color-button-text: var(--bt-accent-text-rgb);
+    }
+
+    .bt-footer.gradient:not(.bt-footer--tone-accent) {
+      --color-button: var(--bt-accent-rgb);
+      --color-button-text: var(--bt-accent-text-rgb);
+      background: rgb(var(--color-background));
+      color: rgb(var(--color-foreground));
     }
   {%- endif -%}
 
   {%- if settings.bt_enable_demo_home_themes and bt_demo_key == blank -%}
-    {%- assign bt_demo_keys = 'beauty,auto,games,fashion,coffee' | split: ',' -%}
+    {%- assign bt_demo_keys = 'universal,beauty,auto,games,fashion,coffee' | split: ',' -%}
     {%- for dk in bt_demo_keys -%}
       {%- liquid
         assign dk_prefix = 'bt_demo_' | append: dk | append: '_'
@@ -405,10 +441,15 @@
           color: {{ d_txt }};
         }
 
-        html[data-bt-demo="{{ dk }}"] .bt-footer {
+        html[data-bt-demo="{{ dk }}"] .bt-footer:not(.bt-footer--tone-accent),
+        html[data-bt-demo="{{ dk }}"] .bt-footer.gradient:not(.bt-footer--tone-accent) {
           {%- if d_ft == 'dark' -%}
-            {%- if dk == 'coffee' -%}
+            {%- if dk == 'universal' -%}
+              --color-background: 17, 17, 17;
+            {%- elsif dk == 'coffee' -%}
               --color-background: 42, 31, 26;
+            {%- elsif dk == 'games' -%}
+              --color-background: 11, 17, 30;
             {%- else -%}
               --color-background: 15, 23, 42;
             {%- endif -%}
@@ -419,9 +460,16 @@
             --color-foreground: {{ d_txt.red }}, {{ d_txt.green }}, {{ d_txt.blue }};
             --color-link: {{ d_txt.red }}, {{ d_txt.green }}, {{ d_txt.blue }};
           {%- endif -%}
+          --color-button: var(--bt-accent-rgb);
+          --color-button-text: var(--bt-accent-text-rgb);
           --gradient-background: rgb(var(--color-background));
           background: rgb(var(--color-background));
           color: rgb(var(--color-foreground));
+        }
+
+        html[data-bt-demo="{{ dk }}"] .bt-footer--tone-accent {
+          --color-foreground: var(--bt-accent-text-rgb);
+          --color-link: var(--bt-accent-text-rgb);
         }
       {%- endif -%}
     {%- endfor -%}

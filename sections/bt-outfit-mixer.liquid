@@ -1,0 +1,202 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-outfit-mixer.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-outfit-mixer.js' | asset_url }}" defer="defer"></script>
+
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'fade-up' -%}{%- endcapture -%}
+
+<section class="bt-outfit-mixer gradient color-{{ section.settings.color_scheme }}" id="bt-section-{{ section.id }}" data-bt-outfit-mixer {{ bt_reveal }}>
+  <div class="bt-container">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.heading,
+        subtitle: section.settings.subheading,
+        alignment: section.settings.heading_alignment,
+        headline_animation: section.settings.headline_animation
+      -%}
+    {%- endif -%}
+
+    {%- assign slot_labels = 'Tops,Bottoms,Layers' | split: ',' -%}
+    <div class="bt-om__grid">
+      <div class="bt-om__rails">
+        {%- for slot_name in slot_labels -%}
+          <div class="bt-om__slot" data-bt-om-slot>
+            <div class="bt-om__slot-bar">
+              <span class="bt-om__slot-label">{{ slot_name }}</span>
+              <div class="bt-om__nav">
+                <button type="button" class="bt-om__arrow" data-bt-om-prev aria-label="Previous {{ slot_name | escape }}">&lsaquo;</button>
+                <button type="button" class="bt-om__arrow" data-bt-om-next aria-label="Next {{ slot_name | escape }}">&rsaquo;</button>
+              </div>
+            </div>
+
+            {%- assign first_piece = true -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.slot_category == slot_name -%}
+                {%- liquid
+                  assign prod = block.settings.product
+                  assign disp_var = prod.selected_or_first_available_variant | default: prod.variants.first
+                  assign piece_title = block.settings.title | default: prod.title | default: slot_name
+                  assign price_cents = disp_var.price | default: block.settings.fallback_price_cents | default: 9500
+                -%}
+                <article
+                  class="bt-om__piece{% if first_piece %} is-active{% endif %}"
+                  data-bt-om-piece
+                  data-slot-label="{{ slot_name | escape }}"
+                  data-title="{{ piece_title | escape }}"
+                  data-price-cents="{{ price_cents }}"
+                  data-price-formatted="{{ price_cents | money | escape }}"
+                  data-default-variant-id="{{ disp_var.id | default: 0 }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <div class="bt-om__media">
+                    {%- if prod.featured_media -%}
+                      {{ prod.featured_media.preview_image | image_url: width: 500 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 22vw, 90vw', alt: piece_title }}
+                    {%- else -%}
+                      <svg viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                        <path d="M36 28 60 40 84 28 98 48 84 62 80 54v78H40V54l-4 8-14-14 14-20Z"/>
+                      </svg>
+                    {%- endif -%}
+                  </div>
+                  <h3 class="bt-om__title">{{ piece_title | escape }}</h3>
+                  <div class="bt-om__price">{{ price_cents | money }}</div>
+                  <div class="bt-om__sizes" role="group" aria-label="Select size for {{ piece_title | escape }}">
+                    {%- if prod != blank and prod.has_only_default_variant == false -%}
+                      {%- for v in prod.variants limit: 4 -%}
+                        <button
+                          type="button"
+                          class="bt-om__size-btn{% if forloop.first %} is-active{% endif %}"
+                          data-variant-id="{{ v.id }}"
+                          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                        >{{ v.option1 | default: v.title | truncate: 5, '' | escape }}</button>
+                      {%- endfor -%}
+                    {%- else -%}
+                      {%- assign fallback_sizes = 'S,M,L,XL' | split: ',' -%}
+                      {%- for sz in fallback_sizes -%}
+                        <button
+                          type="button"
+                          class="bt-om__size-btn{% if sz == 'M' %} is-active{% endif %}"
+                          aria-pressed="{% if sz == 'M' %}true{% else %}false{% endif %}"
+                        >{{ sz }}</button>
+                      {%- endfor -%}
+                    {%- endif -%}
+                  </div>
+                </article>
+                {%- assign first_piece = false -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <aside class="bt-om__summary" aria-label="Curated Outfit Summary">
+        <h3 class="bt-om__summary-title">{{ section.settings.summary_title | default: 'Your Capsule Edit' | escape }}</h3>
+        <p class="bt-om__summary-sub">{{ section.settings.summary_sub | default: 'Cycle each piece, pick your tailored sizes, and add the complete styling look at once.' | escape }}</p>
+        <ul class="bt-om__look-list" data-bt-om-list></ul>
+        <div class="bt-om__look-total">
+          <span>Complete Look</span>
+          <span data-bt-om-total>$0.00</span>
+        </div>
+        <button type="button" class="bt-btn bt-om__cta" data-bt-om-cta>Shop Complete Look</button>
+        <p class="bt-om__note" data-bt-om-note aria-live="polite"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BT Capsule Outfit Mixer",
+  "tag": "section",
+  "class": "bt-section-outfit-mixer",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Capsule Mix & Match Studio"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Pair tops, tailored bottoms, and outerwear layers to preview your complete outfit."
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    { "type": "text", "id": "summary_title", "label": "Summary heading", "default": "Your Capsule Edit" },
+    { "type": "text", "id": "summary_sub", "label": "Summary subtitle", "default": "Mix pieces across layers and add the full look directly to your bag." },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        { "value": "theme", "label": "Follow theme motion level" },
+        { "value": "none", "label": "None" },
+        { "value": "fade-up", "label": "Fade up" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline animation",
+      "options": [
+        { "value": "theme", "label": "Theme default" },
+        { "value": "none", "label": "None" },
+        { "value": "words", "label": "Words" }
+      ],
+      "default": "theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "piece",
+      "name": "Garment piece",
+      "settings": [
+        {
+          "type": "select",
+          "id": "slot_category",
+          "label": "Outfit slot",
+          "options": [
+            { "value": "Tops", "label": "Tops" },
+            { "value": "Bottoms", "label": "Bottoms" },
+            { "value": "Layers", "label": "Layers" }
+          ],
+          "default": "Tops"
+        },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "number", "id": "fallback_price_cents", "label": "Fallback price (cents)", "default": 11500 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Capsule Outfit Mixer",
+      "blocks": [
+        { "type": "piece", "settings": { "slot_category": "Tops", "title": "Ribbed Merino Knit Polo", "fallback_price_cents": 11000 } },
+        { "type": "piece", "settings": { "slot_category": "Tops", "title": "Poplin Relaxed Shirt", "fallback_price_cents": 9500 } },
+        { "type": "piece", "settings": { "slot_category": "Bottoms", "title": "Pleated Wide Wool Trouser", "fallback_price_cents": 15500 } },
+        { "type": "piece", "settings": { "slot_category": "Bottoms", "title": "Selvedge Straight Denim", "fallback_price_cents": 13500 } },
+        { "type": "piece", "settings": { "slot_category": "Layers", "title": "Double-Faced Trench Coat", "fallback_price_cents": 24000 } },
+        { "type": "piece", "settings": { "slot_category": "Layers", "title": "Cashmere Wrap Scarf", "fallback_price_cents": 8500 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

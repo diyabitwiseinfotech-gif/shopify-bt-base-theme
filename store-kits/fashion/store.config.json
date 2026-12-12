@@ -1,0 +1,36 @@
+{
+  "store": "fashion",
+  "kit": "fashion",
+  "style": "minimal",
+  "motion": "subtle",
+  "home": "fashion",
+  "locales": [
+    "en"
+  ],
+  "pages": {
+    "collection": "collection.list",
+    "product": "product.stacked",
+    "blog": "blog",
+    "article": "article",
+    "extra": [
+      "about",
+      "contact",
+      "faq"
+    ]
+  },
+  "extraSections": [
+    "bt-outfit-mixer"
+  ],
+  "features": {
+    "wishlist": true,
+    "compare": false,
+    "cartDrawer": true,
+    "atcPopup": true,
+    "newsletterPopup": false,
+    "quickView": false,
+    "demoHomeSwitcher": false,
+    "entryScreen": false
+  },
+  "keep": [],
+  "useKitTemplates": true
+}

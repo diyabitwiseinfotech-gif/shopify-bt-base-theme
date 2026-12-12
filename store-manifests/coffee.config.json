@@ -4,15 +4,23 @@
   "style": "warm",
   "motion": "playful",
   "home": "coffee",
-  "locales": ["en"],
+  "locales": [
+    "en"
+  ],
   "pages": {
     "collection": "collection.roast-shelf",
     "product": "product.roastery",
     "blog": "blog.sidebar",
     "article": "article.sidebar",
-    "extra": ["about", "contact", "faq"]
+    "extra": [
+      "about",
+      "contact",
+      "faq"
+    ]
   },
-  "extraSections": [],
+  "extraSections": [
+    "bt-brew-calculator"
+  ],
   "features": {
     "wishlist": true,
     "compare": false,
@@ -23,5 +31,6 @@
     "demoHomeSwitcher": false,
     "entryScreen": false
   },
-  "keep": []
+  "keep": [],
+  "useKitTemplates": true
 }

@@ -16,7 +16,7 @@
 
   {%- if shop_link_item != blank -%}
     <div id="bt-demo-shop-templates" hidden>
-      {%- assign demo_keys = 'beauty,auto,games,fashion,coffee' | split: ',' -%}
+      {%- assign demo_keys = 'universal,beauty,auto,games,fashion,coffee' | split: ',' -%}
       {%- for dk in demo_keys -%}
         {%- liquid
           assign k_menu = 'bt_demo_' | append: dk | append: '_menu'

@@ -16,11 +16,16 @@
 
 .bt-tabs__nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.8rem;
-    overflow-x: auto;
-    padding-bottom: 0.4rem;
-    scrollbar-width: thin;
+    overflow: visible;
+    padding-bottom: 0;
+    scrollbar-width: none;
+}
+
+.bt-tabs__nav::-webkit-scrollbar {
+    display: none;
 }
 
 @media (max-width: 749px) {

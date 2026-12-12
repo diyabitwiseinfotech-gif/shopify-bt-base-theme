@@ -94,6 +94,15 @@
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.bt-hero__placeholder.placeholder-svg {
+    background:
+        radial-gradient(circle at 78% 24%, rgba(255, 255, 255, 0.1) 0%, transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(255, 255, 255, 0.06) 0%, transparent 48%),
+        linear-gradient(135deg, #18181b 0%, #27272a 56%, #09090b 100%);
+    fill: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.28);
+}
+
 .bt-hero--zoom .bt-hero__slide:hover .bt-hero__img {
     transform: scale(1.045);
 }
@@ -243,20 +252,20 @@ div.bt-hero__overlay:empty,
 
 @media (max-width: 749px) {
     .bt-hero__slider .bt-slider-arrow {
-        width: 3.2rem;
-        height: 3.2rem;
+        width: 3rem;
+        height: 3rem;
     }
 
     .bt-hero__slider .bt-slider-arrow--prev {
-        inset-inline-start: 0.6rem;
+        inset-inline-start: 0.5rem;
     }
 
     .bt-hero__slider .bt-slider-arrow--next {
-        inset-inline-end: 0.6rem;
+        inset-inline-end: 0.5rem;
     }
 
     .bt-hero__content {
-        padding-inline: 5rem;
+        padding-inline: 5.2rem;
     }
 }
 

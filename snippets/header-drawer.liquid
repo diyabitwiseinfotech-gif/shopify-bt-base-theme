@@ -82,11 +82,36 @@
                       </div>
                     </details>
                   {%- else -%}
+                    {%- liquid
+                      assign resolved_link_url = link.url
+                      assign is_catalog_link = false
+                      assign is_link_active = link.current
+                      if link.handle == 'catalog' or link_title_lc == 'catalog'
+                        assign is_catalog_link = true
+                        if shop_niche_key != blank
+                          capture resolved_cat_url
+                            render 'bt-niche-catalog-url', niche_key: shop_niche_key, menu: active_menu, fallback_url: link.url
+                          endcapture
+                          assign resolved_cat_url = resolved_cat_url | strip
+                          if resolved_cat_url != blank
+                            assign resolved_link_url = resolved_cat_url
+                            if resolved_link_url != link.url
+                              if request.path == resolved_link_url
+                                assign is_link_active = true
+                              else
+                                assign is_link_active = false
+                              endif
+                            endif
+                          endif
+                        endif
+                      endif
+                    -%}
                     <a
                       id="HeaderDrawer-{{ link.handle }}"
-                      href="{{ link.url }}"
-                      class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
-                      {% if link.current %}
+                      href="{{ resolved_link_url }}"
+                      class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if is_link_active %} menu-drawer__menu-item--active{% endif %}"
+                      {% if is_catalog_link %}data-bt-catalog-link{% endif %}
+                      {% if is_link_active %}
                         aria-current="page"
                       {% endif %}
                     >

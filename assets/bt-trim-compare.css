@@ -1,0 +1,178 @@
+/* Automotive Parts Grade & Spec Comparison Matrix */
+.bt-trim-compare {
+  padding-block: var(--bt-section-spacing);
+}
+
+@media (max-width: 749px) {
+  .bt-trim-compare {
+    padding-block: var(--bt-section-spacing-mobile);
+  }
+}
+
+.bt-tc__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.bt-tc__filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.35rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.18));
+  border-radius: var(--bt-button-radius, 4px);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-size: 1.3rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bt-tc__filter-pill[aria-pressed='true'] {
+  background: var(--bt-accent-color, rgb(var(--color-button)));
+  border-color: var(--bt-accent-color, rgb(var(--color-button)));
+  color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+}
+
+.bt-tc__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--bt-tc-cols, 3), minmax(0, 1fr));
+  gap: 1.8rem;
+  align-items: stretch;
+}
+
+@media (max-width: 899px) {
+  .bt-tc__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bt-tc__card {
+  display: flex;
+  flex-direction: column;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  border-radius: var(--bt-card-radius, 6px);
+  background: rgb(var(--color-background));
+  box-shadow: var(--bt-card-shadow, none);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.bt-tc__card.is-highlighted {
+  border-color: var(--bt-accent-color, rgb(var(--color-button)));
+  border-width: max(2px, var(--bt-border-width, 1px));
+}
+
+.bt-tc__head {
+  padding: 1.8rem 1.8rem 1.4rem;
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+  border-bottom: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.1));
+}
+
+.bt-tc__top-tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.bt-tc__grade {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.bt-tc__badge {
+  padding: 0.25rem 0.8rem;
+  border-radius: var(--bt-button-radius, 4px);
+  background: var(--bt-accent-color, rgb(var(--color-button)));
+  color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.bt-tc__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--bt-card-radius, 6px) * 0.6);
+  overflow: hidden;
+  background: rgb(var(--color-background));
+  margin-bottom: 1.2rem;
+}
+
+.bt-tc__media img,
+.bt-tc__media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bt-tc__media svg {
+  padding: 1.4rem;
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+  background: rgb(var(--color-background));
+}
+
+.bt-tc__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.85rem;
+}
+
+.bt-tc__price {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-tc__specs {
+  margin: 0;
+  padding: 0 1.8rem;
+  flex: 1 1 auto;
+}
+
+.bt-tc__spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
+  font-size: 1.35rem;
+}
+
+.bt-tc__spec-row[hidden] {
+  display: none;
+}
+
+.bt-tc__spec-row dt {
+  opacity: 0.72;
+}
+
+.bt-tc__spec-row dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-tc__foot {
+  padding: 1.6rem 1.8rem 1.8rem;
+}
+
+.bt-tc__foot .bt-btn {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-tc__card {
+    transition: none;
+  }
+}

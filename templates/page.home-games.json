@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "bt_hero_slider": {
@@ -6,6 +15,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/next-generation-gaming-setup-hero.png",
             "small_heading": "Next-Gen Releases",
             "large_heading": "Level Up Your Setup",
             "text": "Pre-orders, collector editions, precision controllers, and pro audio gear.",
@@ -18,6 +28,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/tournament-gaming-peripherals-hero.png",
             "small_heading": "Tournament Grade",
             "large_heading": "Pro Peripherals & Gear",
             "text": "Ultra-low latency headsets, mechanical keyboards, and custom pads.",
@@ -44,20 +55,58 @@
         "loop": true,
         "show_arrows": true,
         "show_dots": true,
+        "hover_zoom": false,
         "text_color": "#ffffff",
         "overlay_color": "#05070d",
-        "accessibility_label": "Featured game drops"
+        "accessibility_label": "Featured game drops",
+        "entrance_animation": "theme",
+        "headline_animation": "theme",
+        "enable_parallax": "theme",
+        "parallax_depth": 24
       }
     },
     "bt_marquee_games": {
       "type": "bt-marquee",
       "blocks": {
-        "m_1": { "type": "item", "settings": { "text": "NEXT-GEN DROPS", "icon": "bolt" } },
-        "m_2": { "type": "item", "settings": { "text": "0% STICK DRIFT HALL-EFFECT", "icon": "check" } },
-        "m_3": { "type": "item", "settings": { "text": "EXPRESS DISPATCH", "icon": "truck" } },
-        "m_4": { "type": "item", "settings": { "text": "1000HZ TELEMETRY GEAR", "icon": "sparkle" } }
+        "m_1": {
+          "type": "item",
+          "settings": {
+            "text": "NEXT-GEN DROPS",
+            "icon": "bolt",
+            "link": ""
+          }
+        },
+        "m_2": {
+          "type": "item",
+          "settings": {
+            "text": "0% STICK DRIFT HALL-EFFECT",
+            "icon": "check",
+            "link": ""
+          }
+        },
+        "m_3": {
+          "type": "item",
+          "settings": {
+            "text": "EXPRESS DISPATCH",
+            "icon": "truck",
+            "link": ""
+          }
+        },
+        "m_4": {
+          "type": "item",
+          "settings": {
+            "text": "1000HZ TELEMETRY GEAR",
+            "icon": "sparkle",
+            "link": ""
+          }
+        }
       },
-      "block_order": ["m_1", "m_2", "m_3", "m_4"],
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4"
+      ],
       "settings": {
         "accessibility_label": "Games launch announcements",
         "surface_style": "accent",
@@ -67,9 +116,12 @@
         "direction": "left",
         "pause_on_hover": true,
         "show_pause_button": true,
+        "pause_label": "Pause",
+        "play_label": "Play",
         "show_borders": true,
         "padding_y": 10,
-        "item_gap": 40
+        "item_gap": 40,
+        "entrance_animation": "theme"
       }
     },
     "bt_release_countdown": {
@@ -77,6 +129,8 @@
       "settings": {
         "layout_style": "split",
         "surface_style": "secondary",
+        "image": "shopify://shop_images/collector-edition-games-precision-controller-and-premium-audio-hero.png",
+        "featured_product": "",
         "overlay_opacity": 45,
         "eyebrow": "Upcoming Launch",
         "title": "Collector's Edition Drop",
@@ -87,7 +141,10 @@
         "cta_link": "shopify://collections/pre-orders",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "enable_parallax": "theme",
+        "parallax_depth": 24
       }
     },
     "bt_platform_tabs": {
@@ -151,7 +208,129 @@
         "show_type": true,
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
+      }
+    },
+    "bt_loadout_builder_TAVh3T": {
+      "type": "bt-loadout-builder",
+      "blocks": {
+        "gear_item_7zEGgY": {
+          "type": "gear_item",
+          "settings": {
+            "slot_type": "Mouse",
+            "product": "8k-polling-wireless-esports-mouse",
+            "title": "8K Polling Esports Mouse",
+            "spec_tag": "8000 Hz · Magnesium",
+            "fallback_price_cents": 12900
+          }
+        },
+        "gear_item_9eaJKy": {
+          "type": "gear_item",
+          "settings": {
+            "slot_type": "Mouse",
+            "product": "ultralight-carbon-mouse",
+            "title": "Ultralight Carbon Mouse",
+            "spec_tag": "4K Hz · 42g",
+            "fallback_price_cents": 9900
+          }
+        },
+        "gear_item_MCH9Vz": {
+          "type": "gear_item",
+          "settings": {
+            "slot_type": "Keyboard",
+            "product": "hall-effect-65-rapid-trigger",
+            "title": "Hall-Effect 65% Rapid Trigger",
+            "spec_tag": "0.1mm Actuation",
+            "fallback_price_cents": 17900
+          }
+        },
+        "gear_item_34EDrr": {
+          "type": "gear_item",
+          "settings": {
+            "slot_type": "Audio",
+            "product": "lossless-2-4ghz-planar-headset",
+            "title": "Lossless 2.4GHz Planar Headset",
+            "spec_tag": "Dual Wireless · ANC",
+            "fallback_price_cents": 19900
+          }
+        },
+        "gear_item_3kzmEq": {
+          "type": "gear_item",
+          "settings": {
+            "slot_type": "Surface",
+            "product": "gaming-mousepad",
+            "title": "Poron Speed Control XL Pad",
+            "spec_tag": "490x420mm · Stitched",
+            "fallback_price_cents": 4500
+          }
+        }
+      },
+      "block_order": [
+        "gear_item_7zEGgY",
+        "gear_item_9eaJKy",
+        "gear_item_MCH9Vz",
+        "gear_item_34EDrr",
+        "gear_item_3kzmEq"
+      ],
+      "name": "BT Gaming Loadout Builder",
+      "settings": {
+        "heading": "Build Your Tournament Loadout",
+        "subheading": "Equip all 4 slots to unlock up to 15% bundle synergy and deploy in one click.",
+        "heading_alignment": "left",
+        "dock_title": "Active Loadout",
+        "dock_note": "Free priority gear dispatch on 3+ slot loadouts.",
+        "color_scheme": "",
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
+      }
+    },
+    "bt_scroll_path_games": {
+      "type": "bt-scroll-path",
+      "blocks": {
+        "char": {
+          "type": "character",
+          "settings": {
+            "svg_preset": "auto"
+          }
+        }
+      },
+      "block_order": [
+        "char"
+      ],
+      "settings": {
+        "placement_mode": "full_page_vertical",
+        "full_width": false,
+        "surface_style": "theme",
+        "heading": "Crafted step by step",
+        "subheading": "",
+        "heading_align": "center",
+        "button_label": "",
+        "button_link": "",
+        "path_preset": "games-runner",
+        "custom_path": "",
+        "scroll_start": 85,
+        "scroll_end": 15,
+        "follow_rotation": false,
+        "rotation_offset": 0,
+        "draw_line": true,
+        "show_guide_track": true,
+        "show_end_marker": true,
+        "line_style": "dashed",
+        "line_color_token": "accent",
+        "custom_line_color": "#111111",
+        "line_width": 3,
+        "line_opacity": 70,
+        "line_depth": "behind_cards",
+        "char_on_top": true,
+        "character_size": 64,
+        "track_height": 200,
+        "mobile_track_height": 140,
+        "padding_y": 48,
+        "mobile_behavior": "simplified",
+        "css_scroll_enhance": true,
+        "respect_global_motion_off": false
       }
     },
     "bt_top_sellers": {
@@ -159,7 +338,7 @@
       "settings": {
         "heading": "Top Sellers This Week",
         "subheading": "Most-played releases and fan-favorite hardware",
-        "collection": "best-sellers",
+        "collection": "games",
         "products_to_show": 4,
         "columns_desktop": 4,
         "columns_mobile": "2",
@@ -170,7 +349,9 @@
         "view_all_label": "Full leaderboard",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_banner_grid": {
@@ -179,6 +360,7 @@
         "b_1": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/esports-headsets-and-audio-banner.png",
             "subheading": "Pro Gear",
             "heading": "Esports Headsets & Audio",
             "link_label": "Shop audio",
@@ -190,6 +372,7 @@
         "b_2": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/custom-controller-and-grips-banner.png",
             "subheading": "Precision Control",
             "heading": "Custom Controllers & Grips",
             "link_label": "Explore controllers",
@@ -213,7 +396,10 @@
         "overlay_color": "#0b0f19",
         "use_custom_spacing": false,
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 36,
+        "entrance_animation": "theme",
+        "enable_parallax": "theme",
+        "parallax_depth": 24
       }
     },
     "bt_product_carousel": {
@@ -221,7 +407,7 @@
       "settings": {
         "heading": "Pre-Orders & Deluxe Bundles",
         "subheading": "Reserve upcoming hardware and collector bundles",
-        "collection": "all",
+        "collection": "pre-orders",
         "products_to_show": 8,
         "items_desktop": 4,
         "items_tablet": 3,
@@ -237,7 +423,9 @@
         "view_all_label": "View all drops",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_blog_posts": {
@@ -258,36 +446,9 @@
         "view_all_label": "All dispatches",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
-    "bt_scroll_path_games": {
-      "type": "bt-scroll-path",
-      "blocks": {
-        "char": {
-          "type": "character",
-          "settings": {
-            "svg_preset": "auto"
-          }
-        }
-      },
-      "block_order": [
-        "char"
-      ],
-      "settings": {
-        "placement_mode": "full_page_vertical",
-        "path_preset": "games-runner",
-        "follow_rotation": false,
-        "rotation_offset": 0,
-        "draw_line": true,
-        "show_guide_track": true,
-        "show_end_marker": true,
-        "line_style": "dashed",
-        "line_color_token": "accent",
-        "line_width": 3,
-        "line_opacity": 70,
-        "character_size": 64,
-        "mobile_behavior": "simplified"
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     }
   },
@@ -296,6 +457,7 @@
     "bt_marquee_games",
     "bt_release_countdown",
     "bt_platform_tabs",
+    "bt_loadout_builder_TAVh3T",
     "bt_scroll_path_games",
     "bt_top_sellers",
     "bt_banner_grid",

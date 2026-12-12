@@ -1,0 +1,290 @@
+/* Interactive Skin & Shade Finder Quiz */
+.bt-skin-quiz {
+  padding-block: var(--bt-section-spacing);
+}
+
+@media (max-width: 749px) {
+  .bt-skin-quiz {
+    padding-block: var(--bt-section-spacing-mobile);
+  }
+}
+
+.bt-sq__shell {
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+  border-radius: var(--bt-card-radius, 12px);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.03));
+  box-shadow: var(--bt-card-shadow, none);
+  padding: clamp(2rem, 3.5vw, 3.6rem);
+}
+
+.bt-sq__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+}
+
+.bt-sq__step-label {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-sq__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.2));
+  border-radius: var(--bt-button-radius, 999px);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.bt-sq__back:focus-visible,
+.bt-sq__option:focus-visible {
+  outline: 2px solid var(--bt-accent-color, currentColor);
+  outline-offset: 2px;
+}
+
+.bt-sq__progress {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgba(var(--color-foreground), 0.1);
+  overflow: hidden;
+  margin-bottom: 2.4rem;
+}
+
+.bt-sq__progress-bar {
+  height: 100%;
+  width: 33.333%;
+  border-radius: 999px;
+  background: var(--bt-accent-color, rgb(var(--color-button)));
+  transition: width 0.35s var(--bt-motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.bt-sq__question {
+  margin: 0 0 1.8rem;
+  font-size: clamp(2rem, 2.5vw, 2.6rem);
+  line-height: 1.25;
+}
+
+.bt-sq__options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+@media (max-width: 749px) {
+  .bt-sq__options {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.bt-sq__option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.65rem;
+  padding: 1.8rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  border-radius: var(--bt-card-radius, 10px);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bt-sq__option:hover,
+.bt-sq__option.is-selected {
+  border-color: var(--bt-accent-color, rgb(var(--color-button)));
+  box-shadow: var(--bt-shadow-md, 0 8px 20px rgba(0, 0, 0, 0.08));
+  transform: translateY(-2px);
+}
+
+.bt-sq__option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.06));
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-sq__option-icon svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.bt-sq__option-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.bt-sq__option-desc {
+  font-size: 1.3rem;
+  opacity: 0.78;
+  line-height: 1.45;
+}
+
+/* Match result panel */
+.bt-sq__result {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 2.6rem;
+  align-items: center;
+}
+
+.bt-sq__result[hidden],
+.bt-sq__step[hidden] {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .bt-sq__result {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+}
+
+.bt-sq__badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.bt-sq__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 1rem;
+  border-radius: var(--bt-button-radius, 999px);
+  background: var(--bt-accent-color, rgb(var(--color-button)));
+  color: var(--bt-accent-text-color, rgb(var(--color-button-text)));
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bt-sq__score {
+  font-size: 1.25rem;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+.bt-sq__match-title {
+  margin: 0 0 0.8rem;
+  font-size: clamp(2.1rem, 2.8vw, 2.9rem);
+}
+
+.bt-sq__match-desc {
+  margin: 0 0 1.4rem;
+  font-size: 1.45rem;
+  opacity: 0.84;
+  line-height: 1.6;
+}
+
+.bt-sq__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.8rem;
+}
+
+.bt-sq__tag {
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--bt-border-color, rgba(var(--color-foreground), 0.16));
+  border-radius: var(--bt-button-radius, 999px);
+  background: rgb(var(--color-background));
+  font-size: 1.2rem;
+}
+
+.bt-sq__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bt-sq__products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+@media (max-width: 549px) {
+  .bt-sq__products {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bt-sq__prod-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.2rem;
+  border: var(--bt-border-width, 1px) solid var(--bt-border-color, rgba(var(--color-foreground), 0.14));
+  border-radius: var(--bt-card-radius, 10px);
+  background: rgb(var(--color-background));
+}
+
+.bt-sq__prod-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: calc(var(--bt-card-radius, 8px) * 0.75);
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+}
+
+.bt-sq__prod-media img,
+.bt-sq__prod-media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bt-sq__prod-role {
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+}
+
+.bt-sq__prod-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bt-sq__prod-price {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-sq__progress-bar,
+  .bt-sq__option {
+    transition: none;
+  }
+  .bt-sq__option:hover {
+    transform: none;
+  }
+}

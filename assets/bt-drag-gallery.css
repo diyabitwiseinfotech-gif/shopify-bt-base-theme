@@ -123,6 +123,14 @@
   -webkit-user-drag: none;
 }
 
+.bt-drag-gallery__media .placeholder-svg {
+  background:
+    radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.1) 0%, transparent 54%),
+    linear-gradient(145deg, #18181b 0%, #27272a 64%, #111113 100%);
+  fill: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.3);
+}
+
 .bt-drag-gallery__link {
   display: block;
   color: inherit;

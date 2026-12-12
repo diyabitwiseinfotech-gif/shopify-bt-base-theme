@@ -4,15 +4,23 @@
   "style": "bold",
   "motion": "playful",
   "home": "auto",
-  "locales": ["en"],
+  "locales": [
+    "en"
+  ],
   "pages": {
     "collection": "collection.parts-catalog",
     "product": "product.garage-spec",
     "blog": "blog.sidebar",
     "article": "article.sidebar",
-    "extra": ["about", "contact", "faq"]
+    "extra": [
+      "about",
+      "contact",
+      "faq"
+    ]
   },
-  "extraSections": [],
+  "extraSections": [
+    "bt-trim-compare"
+  ],
   "features": {
     "wishlist": true,
     "compare": true,
@@ -23,5 +31,6 @@
     "demoHomeSwitcher": false,
     "entryScreen": false
   },
-  "keep": []
+  "keep": [],
+  "useKitTemplates": true
 }

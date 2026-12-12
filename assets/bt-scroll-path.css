@@ -56,7 +56,7 @@
 
 #MainContent:has(.bt-scroll-path--depth-behind) > .shopify-section:not(:has(.bt-scroll-path--mode-full_page_vertical)) > * {
   position: relative;
-  z-index: 3;
+  z-index: 5;
 }
 
 @media (max-width: 989px) {

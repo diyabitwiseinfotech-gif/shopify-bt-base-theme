@@ -4,15 +4,23 @@
   "style": "minimal",
   "motion": "subtle",
   "home": "fashion",
-  "locales": ["en"],
+  "locales": [
+    "en"
+  ],
   "pages": {
     "collection": "collection.list",
     "product": "product.stacked",
     "blog": "blog",
     "article": "article",
-    "extra": ["about", "contact", "faq"]
+    "extra": [
+      "about",
+      "contact",
+      "faq"
+    ]
   },
-  "extraSections": [],
+  "extraSections": [
+    "bt-outfit-mixer"
+  ],
   "features": {
     "wishlist": true,
     "compare": false,
@@ -23,5 +31,6 @@
     "demoHomeSwitcher": false,
     "entryScreen": false
   },
-  "keep": []
+  "keep": [],
+  "useKitTemplates": true
 }

@@ -99,6 +99,12 @@
   display: block;
 }
 
+.bt-sf__stage-media svg {
+  padding: 2.4rem;
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
+}
+
 .bt-sf__stage-meta {
   display: flex;
   flex-direction: column;
@@ -239,6 +245,12 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.bt-sf__item-thumb svg {
+  padding: 1.2rem;
+  color: var(--bt-accent-color, rgb(var(--color-foreground)));
+  background: var(--bt-secondary-color, rgba(var(--color-foreground), 0.04));
 }
 
 .bt-sf__item-cat {

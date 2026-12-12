@@ -1,0 +1,273 @@
+{%- assign bt_above_fold = false -%}
+{%- if section.index <= 1 -%}{%- assign bt_above_fold = true -%}{%- endif -%}
+{%- render 'bt-stylesheet', asset: 'bt-loadout-builder.css', blocking: bt_above_fold -%}
+<script src="{{ 'bt-loadout-builder.js' | asset_url }}" defer="defer"></script>
+
+{%- capture bt_reveal -%}{%- render 'bt-reveal-attr', animation: section.settings.entrance_animation, default_anim: 'stagger' -%}{%- endcapture -%}
+
+{%- liquid
+  assign slot_names = 'Mouse,Keyboard,Audio,Surface' | split: ','
+  assign slot_display_csv = section.settings.slot_display_names_csv | default: 'Mouse,Keyboard,Audio,Surface'
+  assign slot_display_names = slot_display_csv | split: ','
+  assign tier_names_csv = section.settings.tier_names_csv | default: 'Recruit,Squad,Pro,Apex'
+  assign cta_prefix = section.settings.cta_prefix | default: 'Add Full Loadout'
+  assign check_on_label = section.settings.check_on_label | default: 'Equipped'
+  assign check_off_label = section.settings.check_off_label | default: 'Equip'
+-%}
+<section
+  class="bt-loadout-builder gradient color-{{ section.settings.color_scheme }}"
+  id="bt-section-{{ section.id }}"
+  data-bt-loadout-builder
+  data-tier-names="{{ tier_names_csv | escape }}"
+  data-cta-prefix="{{ cta_prefix | escape }}"
+  data-check-on="{{ check_on_label | escape }}"
+  data-check-off="{{ check_off_label | escape }}"
+  {{ bt_reveal }}
+>
+  <div class="bt-container">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      {%- render 'bt-section-heading',
+        title: section.settings.heading,
+        subtitle: section.settings.subheading,
+        alignment: section.settings.heading_alignment,
+        headline_animation: section.settings.headline_animation
+      -%}
+    {%- endif -%}
+
+    <div class="bt-lb__layout">
+      <div class="bt-lb__slots">
+        {%- for slot_label in slot_names -%}
+          {%- assign display_slot = slot_display_names[forloop.index0] | default: slot_label | strip -%}
+          <div class="bt-lb__slot-group">
+            <div class="bt-lb__slot-head">
+              <span>Slot 0{{ forloop.index }} · {{ display_slot | escape }}</span>
+            </div>
+            {%- assign first_in_slot = true -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.slot_type == slot_label -%}
+                {%- liquid
+                  assign prod = block.settings.product
+                  assign disp_var = prod.selected_or_first_available_variant | default: prod.variants.first
+                  assign item_title = block.settings.title | default: prod.title | default: display_slot
+                  assign price_cents = disp_var.price | default: block.settings.fallback_price_cents | default: 8900
+                -%}
+                <button
+                  type="button"
+                  class="bt-lb__item{% if first_in_slot %} is-equipped{% endif %}"
+                  data-bt-lb-item
+                  data-slot-name="{{ display_slot | escape }}"
+                  data-item-title="{{ item_title | escape }}"
+                  data-price-cents="{{ price_cents }}"
+                  data-price-formatted="{{ price_cents | money | escape }}"
+                  data-variant-id="{{ disp_var.id | default: 0 }}"
+                  aria-pressed="{% if first_in_slot %}true{% else %}false{% endif %}"
+                  {{ block.shopify_attributes }}
+                >
+                  <span class="bt-lb__check" data-bt-lb-check>{% if first_in_slot %}{{ check_on_label | escape }}{% else %}{{ check_off_label | escape }}{% endif %}</span>
+                  <div class="bt-lb__thumb">
+                    {%- if prod.featured_media -%}
+                      {{ prod.featured_media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', sizes: '80px', alt: item_title }}
+                    {%- else -%}
+                      <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+                        <rect x="14" y="18" width="52" height="44" rx="8"/>
+                        <circle cx="40" cy="40" r="10"/>
+                      </svg>
+                    {%- endif -%}
+                  </div>
+                  <div class="bt-lb__meta">
+                    <span class="bt-lb__spec">{{ block.settings.spec_tag | escape }}</span>
+                    <span class="bt-lb__title">{{ item_title | escape }}</span>
+                    <span class="bt-lb__price">{{ price_cents | money }}</span>
+                  </div>
+                </button>
+                {%- assign first_in_slot = false -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <aside class="bt-lb__dock" aria-label="Active Loadout Summary">
+        <div class="bt-lb__dock-top">
+          <h3 class="bt-lb__dock-title">{{ section.settings.dock_title | default: 'Active Loadout' | escape }}</h3>
+          <span class="bt-lb__tier-badge" data-bt-lb-tier>Apex (15% Bonus)</span>
+        </div>
+
+        <div class="bt-lb__xp-track" aria-hidden="true">
+          <div class="bt-lb__xp-bar" data-bt-lb-xp-bar></div>
+        </div>
+        <p class="bt-lb__xp-hint" data-bt-lb-xp-hint aria-live="polite"></p>
+
+        <ul class="bt-lb__list" data-bt-lb-list></ul>
+
+        <div class="bt-lb__totals">
+          <div class="bt-lb__total-line">
+            <span>Combo Bonus</span>
+            <strong data-bt-lb-savings>$0.00 (0%)</strong>
+          </div>
+          <div class="bt-lb__total-line bt-lb__total-line--main">
+            <span>Estimated Total</span>
+            <span data-bt-lb-total>$0.00</span>
+          </div>
+        </div>
+
+        <button type="button" class="bt-btn bt-lb__cta" data-bt-lb-cta>Add Full Loadout</button>
+        <p class="bt-lb__status-msg" data-bt-lb-msg aria-live="polite">{{ section.settings.dock_note | escape }}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BT Gaming Loadout Builder",
+  "tag": "section",
+  "class": "bt-section-loadout-builder",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Build Your Tournament Loadout"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Equip all 4 slots to unlock up to 15% bundle synergy and deploy in one click."
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "dock_title",
+      "label": "Dock heading",
+      "default": "Active Loadout"
+    },
+    {
+      "type": "text",
+      "id": "dock_note",
+      "label": "Footer helper note",
+      "default": "Free priority gear dispatch on 3+ slot loadouts."
+    },
+    {
+      "type": "text",
+      "id": "slot_display_names_csv",
+      "label": "Slot display labels (4 comma-separated)",
+      "default": "Mouse,Keyboard,Audio,Surface"
+    },
+    {
+      "type": "text",
+      "id": "tier_names_csv",
+      "label": "Tier names (0%, 5%, 10%, 15% comma-separated)",
+      "default": "Recruit,Squad,Pro,Apex"
+    },
+    {
+      "type": "text",
+      "id": "cta_prefix",
+      "label": "Add bundle button label",
+      "default": "Add Full Loadout"
+    },
+    {
+      "type": "text",
+      "id": "check_on_label",
+      "label": "Selected badge text",
+      "default": "Equipped"
+    },
+    {
+      "type": "text",
+      "id": "check_off_label",
+      "label": "Unselected badge text",
+      "default": "Equip"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "Entrance animation",
+      "options": [
+        { "value": "theme", "label": "Follow theme motion level" },
+        { "value": "none", "label": "None" },
+        { "value": "stagger", "label": "Stagger" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "headline_animation",
+      "label": "Headline animation",
+      "options": [
+        { "value": "theme", "label": "Theme default" },
+        { "value": "none", "label": "None" },
+        { "value": "words", "label": "Words" }
+      ],
+      "default": "theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "gear_item",
+      "name": "Loadout gear item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "slot_type",
+          "label": "Slot",
+          "options": [
+            { "value": "Mouse", "label": "Mouse" },
+            { "value": "Keyboard", "label": "Keyboard" },
+            { "value": "Audio", "label": "Audio" },
+            { "value": "Surface", "label": "Surface" }
+          ],
+          "default": "Mouse"
+        },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "text", "id": "spec_tag", "label": "Spec badge", "default": "8K Hz · 49g" },
+        { "type": "number", "id": "fallback_price_cents", "label": "Fallback price (cents)", "default": 12900 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BT Gaming Loadout Builder",
+      "blocks": [
+        {
+          "type": "gear_item",
+          "settings": { "slot_type": "Mouse", "title": "8K Polling Esports Mouse", "spec_tag": "8000 Hz · Magnesium", "fallback_price_cents": 12900 }
+        },
+        {
+          "type": "gear_item",
+          "settings": { "slot_type": "Mouse", "title": "Ultralight Carbon Mouse", "spec_tag": "4K Hz · 42g", "fallback_price_cents": 9900 }
+        },
+        {
+          "type": "gear_item",
+          "settings": { "slot_type": "Keyboard", "title": "Hall-Effect 65% Rapid Trigger", "spec_tag": "0.1mm Actuation", "fallback_price_cents": 17900 }
+        },
+        {
+          "type": "gear_item",
+          "settings": { "slot_type": "Audio", "title": "Lossless 2.4GHz Planar Headset", "spec_tag": "Dual Wireless · ANC", "fallback_price_cents": 19900 }
+        },
+        {
+          "type": "gear_item",
+          "settings": { "slot_type": "Surface", "title": "Poron Speed Control XL Pad", "spec_tag": "490x420mm · Stitched", "fallback_price_cents": 4500 }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

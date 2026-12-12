@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "bt_hero_slider": {
@@ -6,6 +15,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/architectural-tailoring-hero.png",
             "small_heading": "Season Capsule",
             "large_heading": "Architectural Tailoring",
             "text": "Clean proportions crafted in brushed wool, organic cotton, and supple calfskin.",
@@ -18,6 +28,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/modern-wardrobe-staples-hero.png",
             "small_heading": "Monochrome Edit",
             "large_heading": "Modern Wardrobe Staples",
             "text": "Understated silhouettes built to pair effortlessly season after season.",
@@ -44,9 +55,14 @@
         "loop": true,
         "show_arrows": true,
         "show_dots": true,
+        "hover_zoom": false,
         "text_color": "#ffffff",
         "overlay_color": "#111111",
-        "accessibility_label": "Seasonal lookbook"
+        "accessibility_label": "Seasonal lookbook",
+        "entrance_animation": "theme",
+        "headline_animation": "theme",
+        "enable_parallax": "theme",
+        "parallax_depth": 24
       }
     },
     "bt_lookbook_hotspots": {
@@ -55,25 +71,28 @@
         "lk_1": {
           "type": "look_item",
           "settings": {
-            "pos_x": 48,
+            "pos_x": 17,
             "pos_y": 36,
-            "label": "Double-Faced Wool Overcoat"
+            "label": "Double-Faced Wool Overcoat",
+            "product": "double-faced-wool-blend-overcoat"
           }
         },
         "lk_2": {
           "type": "look_item",
           "settings": {
             "pos_x": 52,
-            "pos_y": 66,
-            "label": "Relaxed Pleated Wool Trouser"
+            "pos_y": 39,
+            "label": "Relaxed Pleated Wool Trouser",
+            "product": "oversized-poplin-button-shirt"
           }
         },
         "lk_3": {
           "type": "look_item",
           "settings": {
-            "pos_x": 34,
-            "pos_y": 54,
-            "label": "Minimalist Calfskin Tote"
+            "pos_x": 75,
+            "pos_y": 46,
+            "label": "Minimalist Calfskin Tote",
+            "product": "relaxed-tailored-pleat-trousers"
           }
         }
       },
@@ -85,14 +104,16 @@
       "settings": {
         "heading": "Shop the Look",
         "subheading": "Select a numbered pin on the campaign frame to inspect or add each piece.",
-        "padding_y": 56
+        "image": "shopify://shop_images/portrait-cover-for-shop-the-look.png",
+        "padding_y": 56,
+        "entrance_animation": "theme"
       }
     },
     "bt_featured_products": {
       "type": "bt-featured-products",
       "settings": {
         "title": "New Season Arrivals",
-        "collection": "all",
+        "collection": "fashion-new-arrivals",
         "limit": 4,
         "card_style": "lookbook-hover",
         "show_type": false,
@@ -102,7 +123,9 @@
         "columns_mobile": "2",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_scroll_path_fashion": {
@@ -120,7 +143,17 @@
       ],
       "settings": {
         "placement_mode": "full_page_vertical",
+        "full_width": false,
+        "surface_style": "theme",
+        "heading": "Crafted step by step",
+        "subheading": "",
+        "heading_align": "center",
+        "button_label": "",
+        "button_link": "",
         "path_preset": "fashion-ribbon",
+        "custom_path": "",
+        "scroll_start": 85,
+        "scroll_end": 15,
         "follow_rotation": true,
         "rotation_offset": 0,
         "draw_line": true,
@@ -128,10 +161,96 @@
         "show_end_marker": true,
         "line_style": "solid",
         "line_color_token": "text",
+        "custom_line_color": "#111111",
         "line_width": 2,
         "line_opacity": 50,
+        "line_depth": "behind_cards",
+        "char_on_top": true,
         "character_size": 56,
-        "mobile_behavior": "simplified"
+        "track_height": 200,
+        "mobile_track_height": 140,
+        "padding_y": 48,
+        "mobile_behavior": "simplified",
+        "css_scroll_enhance": true,
+        "respect_global_motion_off": false
+      }
+    },
+    "bt_outfit_mixer_UDe43n": {
+      "type": "bt-outfit-mixer",
+      "blocks": {
+        "piece_nnAY6U": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Tops",
+            "product": "ribbed-merino-knit-polo",
+            "title": "Ribbed Merino Knit Polo",
+            "fallback_price_cents": 11000
+          }
+        },
+        "piece_jpzTdk": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Tops",
+            "product": "oversized-poplin-button-shirt",
+            "title": "Poplin Relaxed Shirt",
+            "fallback_price_cents": 9500
+          }
+        },
+        "piece_8tehxV": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Bottoms",
+            "product": "relaxed-tailored-pleat-trousers",
+            "title": "Pleated Wide Wool Trouser",
+            "fallback_price_cents": 15500
+          }
+        },
+        "piece_TPMjBz": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Bottoms",
+            "product": "selvedge-straight-denim",
+            "title": "Selvedge Straight Denim",
+            "fallback_price_cents": 13500
+          }
+        },
+        "piece_WByNLL": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Layers",
+            "product": "double-faced-wool-blend-overcoat",
+            "title": "Double-Faced Trench Coat",
+            "fallback_price_cents": 24000
+          }
+        },
+        "piece_aVYHmw": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Layers",
+            "product": "cashmere-wrap-scarf",
+            "title": "Cashmere Wrap Scarf",
+            "fallback_price_cents": 8500
+          }
+        }
+      },
+      "block_order": [
+        "piece_nnAY6U",
+        "piece_jpzTdk",
+        "piece_8tehxV",
+        "piece_TPMjBz",
+        "piece_WByNLL",
+        "piece_aVYHmw"
+      ],
+      "name": "BT Capsule Outfit Mixer",
+      "settings": {
+        "heading": "Capsule Mix & Match Studio",
+        "subheading": "Pair tops, tailored bottoms, and outerwear layers to preview your complete outfit.",
+        "heading_alignment": "left",
+        "summary_title": "Your Capsule Edit",
+        "summary_sub": "Mix pieces across layers and add the full look directly to your bag.",
+        "color_scheme": "",
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_banner_grid": {
@@ -140,6 +259,7 @@
         "b_1": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/coats-and-trench-layers-fashion-banner.png",
             "subheading": "Outerwear",
             "heading": "Coats & Trench Layers",
             "link_label": "Shop outerwear",
@@ -151,6 +271,7 @@
         "b_2": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/heavyweight-knitwear-and-tees-fashion-banner.png",
             "subheading": "Essentials",
             "heading": "Heavyweight Knitwear & Tees",
             "link_label": "Shop knitwear",
@@ -162,6 +283,7 @@
         "b_3": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/structured-leather-totes-fashion-banner.png",
             "subheading": "Objects",
             "heading": "Structured Leather Totes",
             "link_label": "Shop bags",
@@ -186,7 +308,10 @@
         "overlay_color": "#111111",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "enable_parallax": "theme",
+        "parallax_depth": 24
       }
     },
     "bt_product_carousel": {
@@ -194,7 +319,7 @@
       "settings": {
         "heading": "Curated Wardrobe Staples",
         "subheading": "Hover to swap lookbook angle or pick your size directly",
-        "collection": "all",
+        "collection": "fashion-new-arrivals",
         "products_to_show": 8,
         "items_desktop": 4,
         "items_tablet": 3,
@@ -210,13 +335,16 @@
         "view_all_label": "View collection",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_promo_banner": {
       "type": "bt-promo-banner",
       "settings": {
         "full_width": true,
+        "image": "shopify://shop_images/coats-and-trench-layers-banner.png",
         "min_height": 400,
         "eyebrow": "Atelier Craftsmanship",
         "heading": "Precision Wardrobe Foundations",
@@ -230,9 +358,14 @@
         "text_color": "#ffffff",
         "overlay_color": "#111111",
         "overlay_opacity": 40,
+        "hover_zoom": true,
         "use_custom_spacing": false,
         "padding_top": 24,
-        "padding_bottom": 24
+        "padding_bottom": 24,
+        "entrance_animation": "theme",
+        "headline_animation": "theme",
+        "enable_parallax": "theme",
+        "parallax_depth": 24
       }
     },
     "bt_blog_posts": {
@@ -253,7 +386,9 @@
         "view_all_label": "All stories",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 48
+        "padding_bottom": 48,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     }
   },
@@ -262,6 +397,7 @@
     "bt_lookbook_hotspots",
     "bt_featured_products",
     "bt_scroll_path_fashion",
+    "bt_outfit_mixer_UDe43n",
     "bt_banner_grid",
     "bt_product_carousel",
     "bt_promo_banner",

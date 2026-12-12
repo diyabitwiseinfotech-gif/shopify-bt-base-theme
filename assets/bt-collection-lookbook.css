@@ -27,6 +27,6 @@
     background: rgba(var(--color-foreground), 0.03);
   }
   .bt-collection-layout--lookbook-feed .bt-collection-grid__item:nth-child(5n + 1) .bt-card__img {
-    object-fit: contain;
+    object-fit: cover;
   }
 }

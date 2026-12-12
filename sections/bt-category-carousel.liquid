@@ -79,7 +79,7 @@
                 <h3 class="bt-cat-card__title">{{ cat_title | escape }}</h3>
 
                 {%- if section.settings.show_count and col != blank -%}
-                  <p class="bt-cat-card__count">{{ col.all_products_count }} items</p>
+                  <p class="bt-cat-card__count">{{ col.all_products_count }} {% if col.all_products_count == 1 %}item{% else %}items{% endif %}</p>
                 {%- endif -%}
               </a>
             </div>

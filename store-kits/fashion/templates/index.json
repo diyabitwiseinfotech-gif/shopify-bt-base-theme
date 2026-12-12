@@ -255,12 +255,80 @@
         "padding_top": 40,
         "padding_bottom": 48
       }
+    },
+    "bt_outfit_mixer": {
+      "type": "bt-outfit-mixer",
+      "blocks": {
+        "om_1": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Tops",
+            "title": "Ribbed Merino Knit Polo",
+            "fallback_price_cents": 11000
+          }
+        },
+        "om_2": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Tops",
+            "title": "Poplin Relaxed Shirt",
+            "fallback_price_cents": 9500
+          }
+        },
+        "om_3": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Bottoms",
+            "title": "Pleated Wide Wool Trouser",
+            "fallback_price_cents": 15500
+          }
+        },
+        "om_4": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Bottoms",
+            "title": "Selvedge Straight Denim",
+            "fallback_price_cents": 13500
+          }
+        },
+        "om_5": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Layers",
+            "title": "Double-Faced Trench Coat",
+            "fallback_price_cents": 24000
+          }
+        },
+        "om_6": {
+          "type": "piece",
+          "settings": {
+            "slot_category": "Layers",
+            "title": "Cashmere Wrap Scarf",
+            "fallback_price_cents": 8500
+          }
+        }
+      },
+      "block_order": [
+        "om_1",
+        "om_2",
+        "om_3",
+        "om_4",
+        "om_5",
+        "om_6"
+      ],
+      "settings": {
+        "heading": "Capsule Mix & Match Studio",
+        "subheading": "Pair tops, tailored bottoms, and outerwear layers to preview your complete outfit.",
+        "heading_alignment": "left",
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
     "bt_hero_slider",
     "bt_lookbook_hotspots",
     "bt_featured_products",
+    "bt_outfit_mixer",
     "bt_scroll_path_fashion",
     "bt_banner_grid",
     "bt_product_carousel",

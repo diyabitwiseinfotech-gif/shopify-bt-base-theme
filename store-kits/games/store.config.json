@@ -1,0 +1,37 @@
+{
+  "store": "games",
+  "kit": "games",
+  "style": "bold-dark",
+  "motion": "expressive",
+  "home": "games",
+  "locales": [
+    "en"
+  ],
+  "pages": {
+    "collection": "collection.arcade-rows",
+    "product": "product.hud-showcase",
+    "blog": "blog",
+    "article": "article",
+    "extra": [
+      "about",
+      "contact",
+      "faq"
+    ]
+  },
+  "extraSections": [
+    "bt-marquee",
+    "bt-loadout-builder"
+  ],
+  "features": {
+    "wishlist": true,
+    "compare": true,
+    "cartDrawer": true,
+    "atcPopup": true,
+    "newsletterPopup": false,
+    "quickView": true,
+    "demoHomeSwitcher": false,
+    "entryScreen": false
+  },
+  "keep": [],
+  "useKitTemplates": true
+}

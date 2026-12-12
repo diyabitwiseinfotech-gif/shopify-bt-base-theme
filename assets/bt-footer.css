@@ -8,6 +8,7 @@
 .bt-footer__grid {
     display: grid;
     grid-template-columns: 1fr;
+    align-items: start;
     gap: 3rem;
     padding-bottom: 4rem;
 }
@@ -244,6 +245,95 @@
 
 
 /* Footer Variants: 3-column, 4-column, Centered + Light / Dark / Accent */
+.bt-footer--tone-dark {
+    border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.bt-footer--tone-dark .bt-footer__heading {
+    color: rgb(var(--color-foreground));
+}
+
+.bt-footer--tone-dark .bt-footer__link,
+.bt-footer--tone-dark .bt-footer__policy-link {
+    color: rgba(248, 250, 252, 0.78);
+}
+
+.bt-footer--tone-dark .bt-footer__link:hover,
+.bt-footer--tone-dark .bt-footer__policy-link:hover {
+    color: #ffffff;
+}
+
+.bt-footer--tone-dark .bt-footer__input {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #f8fafc;
+}
+
+.bt-footer--tone-dark .bt-footer__input::placeholder {
+    color: rgba(248, 250, 252, 0.62);
+}
+
+.bt-footer--tone-dark .bt-footer__form-msg--error {
+    color: #fca5a5;
+}
+
+.bt-footer--tone-dark .bt-footer__bottom {
+    border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.bt-footer__submit {
+    background: rgb(var(--color-button));
+    border-color: rgb(var(--color-button));
+    color: rgb(var(--color-button-text));
+}
+
+.bt-footer:not(.bt-footer--tone-dark):not(.bt-footer--tone-accent) .bt-footer__input {
+    background: #ffffff;
+    border-color: rgba(17, 17, 17, 0.28);
+    color: #111111;
+}
+
+.bt-footer--tone-dark .bt-footer__submit {
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    color: #111111;
+}
+
+.bt-footer--tone-dark .bt-footer__submit:hover {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(255, 255, 255, 0.88);
+    color: #111111;
+}
+
+[data-bt-button-style='outline'] .bt-footer__submit {
+    background: transparent;
+    color: var(--bt-accent-color, currentColor);
+    border-color: var(--bt-accent-color, currentColor);
+}
+
+[data-bt-button-style='outline'] .bt-footer:not(.bt-footer--tone-dark):not(.bt-footer--tone-accent) .bt-footer__input {
+    background: #ffffff;
+    border-color: rgba(17, 17, 17, 0.28);
+    color: #111111;
+}
+
+.bt-footer--tone-dark .bt-footer__submit {
+    background: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.72);
+}
+
+[data-bt-button-style='outline'] .bt-footer--tone-dark .bt-footer__submit:hover {
+    background: #ffffff;
+    color: #111111;
+    border-color: #ffffff;
+}
+
+[data-bt-button-style='outline'] .bt-footer__submit:hover {
+    background: var(--bt-accent-color, currentColor);
+    color: var(--bt-accent-text-color, rgb(var(--color-background)));
+}
+
 .bt-footer--tone-accent {
     background: var(--bt-accent-color, #111111);
     color: var(--bt-accent-text-color, #ffffff);
@@ -259,16 +349,14 @@
     opacity: 1;
 }
 
-[data-bt-button-style='outline'] .bt-footer--tone-dark .bt-footer__submit,
 [data-bt-button-style='outline'] .bt-footer--tone-accent .bt-footer__submit {
     color: currentColor;
     border-color: currentColor;
 }
 
-[data-bt-button-style='outline'] .bt-footer--tone-dark .bt-footer__submit:hover,
 [data-bt-button-style='outline'] .bt-footer--tone-accent .bt-footer__submit:hover {
     background: currentColor;
-    color: rgb(var(--color-background));
+    color: var(--bt-accent-color, #111111);
 }
 
 .bt-footer--layout-3-columns .bt-footer__menu-col ~ .bt-footer__menu-col ~ .bt-footer__menu-col {
@@ -277,21 +365,26 @@
 
 @media (min-width: 990px) {
     .bt-footer--layout-3-columns .bt-footer__grid {
-        grid-template-columns: minmax(22rem, 1.3fr) minmax(18rem, 1fr) minmax(24rem, 1.3fr);
+        grid-template-columns: minmax(22rem, 1.3fr) repeat(var(--bt-footer-menu-count, 2), minmax(13rem, 1fr)) minmax(24rem, 1.3fr);
+        gap: 3.2rem 3.6rem;
     }
 
     .bt-footer--layout-3-columns .bt-footer__about {
         grid-column: 1;
-        grid-row: 1 / span 2;
     }
 
     .bt-footer--layout-3-columns .bt-footer__menu-col {
-        grid-column: 2;
+        grid-column: auto;
     }
 
     .bt-footer--layout-3-columns .bt-footer__newsletter-col {
-        grid-column: 3;
-        grid-row: 1 / span 2;
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 749px) {
+    .bt-footer {
+        padding-bottom: 7.5rem;
     }
 }
 
@@ -303,10 +396,15 @@
 }
 
 @media (min-width: 750px) {
+    .bt-footer--layout-centered .bt-footer__grid {
+        grid-template-columns: repeat(var(--bt-footer-menu-count, 2), minmax(16rem, auto));
+        justify-content: center;
+        column-gap: 5rem;
+    }
 
     .bt-footer--layout-centered .bt-footer__about,
     .bt-footer--layout-centered .bt-footer__newsletter-col {
-        grid-column: auto;
+        grid-column: 1 / -1;
         max-width: 52rem;
     }
 }

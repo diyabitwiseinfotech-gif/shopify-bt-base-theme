@@ -34,3 +34,12 @@
    - **Footer menu (`footer`)**: Search, About, FAQ, Contact.
 6. **Theme Editor Media & Routine Picks**
    - Upload `1600x900` hero botanical photos to **BT Hero slider**, Week 1 / Week 4 skin close-ups to **BT Before & after**, and optionally bind Step 1–3 products in **BT 3-Step Routine Builder** (defaults to first 3 products in `all` if left blank).
+
+## Export Ready-to-Upload Theme ZIP
+
+Build a clean, lean theme folder and Shopify-uploadable `.zip` directly from this kit:
+
+```powershell
+npm run zip-store beauty
+# Output: dist/beauty/ and dist/beauty.zip (ready for Shopify Admin -> Add theme -> Upload zip file)
+```

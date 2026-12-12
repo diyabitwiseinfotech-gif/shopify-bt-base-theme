@@ -18,6 +18,21 @@
     render 'bt-demo-home-key'
   endcapture
   assign bt_demo_key = bt_demo_key | strip
+  assign bt_footer_niche_key = ''
+  if bt_demo_key != blank
+    assign bt_footer_niche_key = bt_demo_key
+  else
+    assign bt_footer_niche_key = settings.bt_kit_menu_handle | remove: '-menu' | strip
+    if bt_footer_niche_key == 'automobiles'
+      assign bt_footer_niche_key = 'auto'
+    elsif bt_footer_niche_key == 'main' or bt_footer_niche_key == blank
+      assign bt_footer_niche_key = 'universal'
+    endif
+  endif
+  capture bt_footer_catalog_url
+    render 'bt-niche-catalog-url', niche_key: bt_footer_niche_key, menu: linklists['main-menu'], fallback_url: routes.all_products_collection_url
+  endcapture
+  assign bt_footer_catalog_url = bt_footer_catalog_url | strip
 
   assign footer_layout = section.settings.bt_footer_layout | default: 'theme'
   if footer_layout == 'theme'
@@ -117,10 +132,22 @@
               {%- if block.settings.menu != blank -%}
                 <ul class="bt-footer__menu list-unstyled" role="list">
                   {%- for link in block.settings.menu.links -%}
+                    {%- liquid
+                      assign footer_link_lc = link.title | downcase | strip
+                      assign footer_link_url = link.url
+                      assign is_footer_catalog = false
+                      if footer_link_lc == 'catalog' or footer_link_lc == 'shop' and link.url contains '/pages/contact'
+                        assign is_footer_catalog = true
+                        if bt_footer_catalog_url != blank
+                          assign footer_link_url = bt_footer_catalog_url
+                        endif
+                      endif
+                    -%}
                     <li>
                       <a
-                        href="{{ link.url }}"
+                        href="{{ footer_link_url }}"
                         class="bt-footer__link{% if link.active %} bt-footer__link--active{% endif %}"
+                        {% if is_footer_catalog %}data-bt-catalog-link="true"{% endif %}
                         {% if link.active %}
                           aria-current="page"
                         {% endif %}

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "bt_hero_slider": {
@@ -6,6 +15,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/gentle-daily-radiance-hero.png",
             "small_heading": "Botanical Skincare",
             "large_heading": "Gentle Daily Radiance",
             "text": "Clean formulas crafted for hydration, balance, and luminous everyday skin.",
@@ -18,6 +28,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/barrier-care-essentials-hero.png",
             "small_heading": "New Rituals",
             "large_heading": "Barrier Care Essentials",
             "text": "Discover lightweight serums and creams tested for sensitive skin.",
@@ -44,9 +55,14 @@
         "loop": true,
         "show_arrows": true,
         "show_dots": true,
+        "hover_zoom": false,
         "text_color": "#ffffff",
         "overlay_color": "#2d2322",
-        "accessibility_label": "Botanical skincare highlights"
+        "accessibility_label": "Botanical skincare highlights",
+        "entrance_animation": "theme",
+        "headline_animation": "theme",
+        "enable_parallax": "theme",
+        "parallax_depth": 24
       }
     },
     "bt_benefits": {
@@ -100,7 +116,9 @@
         "surface_style": "default",
         "use_custom_spacing": false,
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 36,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_category_carousel": {
@@ -109,36 +127,41 @@
         "cat_1": {
           "type": "category",
           "settings": {
+            "collection": "cleansers",
             "title": "Cleansers",
-            "collection": "cleansers"
+            "link": ""
           }
         },
         "cat_2": {
           "type": "category",
           "settings": {
+            "collection": "serums",
             "title": "Serums",
-            "collection": "serums"
+            "link": ""
           }
         },
         "cat_3": {
           "type": "category",
           "settings": {
+            "collection": "moisturizers",
             "title": "Moisturizers",
-            "collection": "moisturizers"
+            "link": ""
           }
         },
         "cat_4": {
           "type": "category",
           "settings": {
+            "collection": "masks",
             "title": "Masks",
-            "collection": "masks"
+            "link": ""
           }
         },
         "cat_5": {
           "type": "category",
           "settings": {
-            "title": "Gift Sets",
-            "collection": "all"
+            "collection": "calming",
+            "title": "Calming Edit",
+            "link": ""
           }
         }
       },
@@ -161,14 +184,92 @@
         "autoplay": false,
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
+      }
+    },
+    "bt_skin_quiz_Df3WVf": {
+      "type": "bt-skin-quiz",
+      "blocks": {
+        "match_profile_pT9t4w": {
+          "type": "match_profile",
+          "settings": {
+            "match_goal": "Glow",
+            "match_skin": "Combination",
+            "match_finish": "Dewy",
+            "badge": "Radiance Formula",
+            "title": "Brightening Dew Routine",
+            "description": "Targets uneven tone and midday dullness with antioxidant drops paired with weightless botanical mist.",
+            "routine_notes": "Vitamin C, Botanical Ferment, Non-Comedogenic",
+            "product_primary": "face-serum",
+            "product_secondary": "rosewater-hydrating-mist",
+            "fallback_primary_title": "Brightening Serum Drops",
+            "fallback_secondary_title": "Rosewater Essence Mist",
+            "collection": "beauty",
+            "cta_label": "Explore Radiance Edit"
+          }
+        },
+        "match_profile_MWBaCf": {
+          "type": "match_profile",
+          "settings": {
+            "match_goal": "Hydration",
+            "match_skin": "Dry",
+            "match_finish": "Velvet",
+            "badge": "Deep Moisture Edit",
+            "title": "Plumping Peptide Velvet Kit",
+            "description": "Locks in multi-molecular hydration with biomimetic squalane for soft, makeup-ready cushion all day.",
+            "routine_notes": "Hyaluronic Tri-Complex, Squalane, 24h Lock",
+            "product_primary": "peptide-hydra-serum",
+            "product_secondary": "velvet-squalane-cream",
+            "fallback_primary_title": "Peptide Hydra Serum",
+            "fallback_secondary_title": "Velvet Squalane Cream",
+            "collection": "beauty",
+            "cta_label": "Explore Radiance Edit"
+          }
+        },
+        "match_profile_XAXxHW": {
+          "type": "match_profile",
+          "settings": {
+            "match_goal": "Barrier",
+            "match_skin": "Sensitive",
+            "match_finish": "Lightweight",
+            "badge": "Barrier Recovery",
+            "title": "Soothing Ceramide Calm Duo",
+            "description": "Fragrance-free barrier support formulated to reduce visible redness and restore calm comfort.",
+            "routine_notes": "5-Ceramide Blend, Oat Lipid, pH Balanced",
+            "product_primary": "cica-soothing-gel",
+            "product_secondary": "ceramide-barrier-milk",
+            "fallback_primary_title": "Cica Soothing Gel",
+            "fallback_secondary_title": "Ceramide Barrier Milk",
+            "collection": "beauty",
+            "cta_label": "Explore Radiance Edit"
+          }
+        }
+      },
+      "block_order": [
+        "match_profile_pT9t4w",
+        "match_profile_MWBaCf",
+        "match_profile_XAXxHW"
+      ],
+      "name": "BT Skin & Shade Quiz",
+      "settings": {
+        "heading": "Find Your 60-Second Ritual",
+        "subheading": "Answer 3 quick questions to match actives, hydration level, and finish.",
+        "heading_alignment": "left",
+        "q1_title": "What is your top skin goal right now?",
+        "q2_title": "How does your skin feel midday?",
+        "q3_title": "Which finish feels best for you?",
+        "color_scheme": "",
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_featured_products": {
       "type": "bt-featured-products",
       "settings": {
         "title": "Daily Botanical Essentials",
-        "collection": "all",
+        "collection": "beauty",
         "limit": 4,
         "card_style": "editorial-swatch",
         "show_type": true,
@@ -178,7 +279,9 @@
         "columns_mobile": "2",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_before_after": {
@@ -190,55 +293,17 @@
         "body_text": "<p>Compare skin texture and barrier calm between Week 1 and Week 4 of consistent botanical care.</p>",
         "button_label": "Explore serums",
         "button_link": "shopify://collections/serums",
+        "before_image": "shopify://shop_images/Before.png",
         "before_label": "Week 1",
+        "after_image": "shopify://shop_images/Gemini_Generated_Image_i43ari43ari43ari-Photoroom_fb0e05d4-c05b-4094-a6cf-edf39e719de6.png",
         "after_label": "Week 4",
         "initial_position": 50,
         "aspect_ratio": "four-three",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
-    "bt_routine_builder": {
-      "type": "bt-routine-builder",
-      "blocks": {
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "step_label": "Step 1 · Cleanse",
-            "fallback_title": "Gentle Cloud Gel Cleanser"
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "step_label": "Step 2 · Treat",
-            "fallback_title": "Vitamin C Radiance Serum"
-          }
-        },
-        "step_3": {
-          "type": "step",
-          "settings": {
-            "step_label": "Step 3 · Seal",
-            "fallback_title": "Ceramide Barrier Cream"
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3"
-      ],
-      "settings": {
-        "eyebrow": "Daily Botanical Ritual",
-        "heading": "Build Your 3-Step Routine",
-        "subheading": "Select Cleanse, Treat, and Seal essentials—then add your custom set in one click.",
-        "collection": "all",
-        "button_label": "Add Selected Routine Steps",
-        "columns_mobile": "1",
-        "use_custom_spacing": false,
-        "padding_top": 44,
-        "padding_bottom": 44
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_scroll_path_beauty": {
@@ -256,7 +321,17 @@
       ],
       "settings": {
         "placement_mode": "full_page_vertical",
+        "full_width": false,
+        "surface_style": "theme",
+        "heading": "Crafted step by step",
+        "subheading": "",
+        "heading_align": "center",
+        "button_label": "",
+        "button_link": "",
         "path_preset": "beauty-drop",
+        "custom_path": "",
+        "scroll_start": 85,
+        "scroll_end": 15,
         "follow_rotation": false,
         "rotation_offset": 0,
         "draw_line": true,
@@ -264,10 +339,65 @@
         "show_end_marker": true,
         "line_style": "solid",
         "line_color_token": "accent",
+        "custom_line_color": "#111111",
         "line_width": 3,
         "line_opacity": 60,
+        "line_depth": "behind_cards",
+        "char_on_top": true,
         "character_size": 56,
-        "mobile_behavior": "simplified"
+        "track_height": 200,
+        "mobile_track_height": 140,
+        "padding_y": 48,
+        "mobile_behavior": "simplified",
+        "css_scroll_enhance": true,
+        "respect_global_motion_off": false
+      }
+    },
+    "bt_routine_builder": {
+      "type": "bt-routine-builder",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 1 · Cleanse",
+            "product": "gentle-oat-cream-cleanser-150ml",
+            "fallback_title": "Gentle Cloud Gel Cleanser"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 2 · Treat",
+            "product": "peptide-eye-contour-balm",
+            "fallback_title": "Vitamin C Radiance Serum"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 3 · Seal",
+            "product": "lip-balm",
+            "fallback_title": "Ceramide Barrier Cream"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "eyebrow": "Daily Botanical Ritual",
+        "heading": "Build Your 3-Step Routine",
+        "subheading": "Select Cleanse, Treat, and Seal essentials—then add your custom set in one click.",
+        "collection": "beauty",
+        "button_label": "Add Selected Routine Steps",
+        "columns_mobile": "1",
+        "entrance_animation": "theme",
+        "headline_animation": "theme",
+        "use_custom_spacing": false,
+        "padding_top": 44,
+        "padding_bottom": 44
       }
     },
     "bt_testimonials": {
@@ -279,7 +409,8 @@
             "rating": 5,
             "quote": "Lightweight feel that layers effortlessly under sunscreen without any heaviness.",
             "author": "Maya R.",
-            "author_meta": "Sensitive skin routine"
+            "author_meta": "Sensitive skin routine",
+            "product": ""
           }
         },
         "t_2": {
@@ -288,7 +419,8 @@
             "rating": 5,
             "quote": "Calmed redness within days. Gentle fragrance-free care that actually lasts.",
             "author": "Elena S.",
-            "author_meta": "Verified buyer"
+            "author_meta": "Verified buyer",
+            "product": ""
           }
         },
         "t_3": {
@@ -297,7 +429,8 @@
             "rating": 5,
             "quote": "Refillable glass vessels feel calming on my vanity and already on bottle three.",
             "author": "Priya K.",
-            "author_meta": "Verified buyer"
+            "author_meta": "Verified buyer",
+            "product": ""
           }
         }
       },
@@ -315,7 +448,9 @@
         "surface_style": "secondary",
         "use_custom_spacing": false,
         "padding_top": 48,
-        "padding_bottom": 48
+        "padding_bottom": 48,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     },
     "bt_blog_posts": {
@@ -336,7 +471,9 @@
         "view_all_label": "All articles",
         "use_custom_spacing": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "entrance_animation": "theme",
+        "headline_animation": "theme"
       }
     }
   },
@@ -344,6 +481,7 @@
     "bt_hero_slider",
     "bt_benefits",
     "bt_category_carousel",
+    "bt_skin_quiz_Df3WVf",
     "bt_featured_products",
     "bt_before_after",
     "bt_scroll_path_beauty",
