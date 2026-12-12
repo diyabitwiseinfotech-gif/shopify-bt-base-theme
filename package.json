@@ -4,12 +4,16 @@
   "description": "A reusable, multi-niche Shopify base theme built on top of **Dawn**. Designed to be adapted across different storefronts (fashion, electronics, beauty, coffee, etc.) through theme settings and sections rather than hard-coded branding or niche content.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test tests/check-kits.test.js",
     "use-home": "node scripts/use-home.js",
     "use-kit": "node scripts/use-kit.js",
     "use-style": "node scripts/use-style.js",
     "use-motion": "node scripts/use-motion.js",
-    "build-store": "node scripts/build-store.js"
+    "new-kit": "node scripts/new-kit.js",
+    "check-kits": "node scripts/check-kits.js",
+    "build-store": "node scripts/build-store.js",
+    "zip-store": "node scripts/build-store.js --zip",
+    "package-kits": "node scripts/build-store.js --all --zip"
   },
   "keywords": [],
   "author": "",
