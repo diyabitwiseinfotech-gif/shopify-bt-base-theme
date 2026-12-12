@@ -6,25 +6,25 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "small_heading": "Curated Collection",
-            "large_heading": "Designed for Everyday Living",
-            "text": "Versatile essentials crafted with honest materials, clean lines, and lasting durability.",
-            "button_label": "Shop all products",
+            "small_heading": "Studio Edit · Season 01",
+            "large_heading": "Crafted Essentials. Built to Stand Out.",
+            "text": "Multi-variant products framed in crisp architectural cards, interactive lookbooks, and effortless checkout.",
+            "button_label": "Shop the Collection",
             "button_link": "shopify://collections/all",
             "text_alignment": "left",
-            "overlay_opacity": 30
+            "overlay_opacity": 35
           }
         },
         "slide_2": {
           "type": "slide",
           "settings": {
-            "small_heading": "New Season",
-            "large_heading": "Built to Pair Together",
-            "text": "Explore multi-variant styles ready to mix across home, carry, and daily routines.",
-            "button_label": "Explore new arrivals",
+            "small_heading": "Curated Releases",
+            "large_heading": "Designed for Modern Retail",
+            "text": "Tactile materials, responsive variant swatches, and smooth motion out of the box.",
+            "button_label": "Explore New Drops",
             "button_link": "shopify://collections/all",
             "text_alignment": "center",
-            "overlay_opacity": 30
+            "overlay_opacity": 35
           }
         }
       },
@@ -44,9 +44,211 @@
         "loop": true,
         "show_arrows": true,
         "show_dots": true,
+        "hover_zoom": true,
         "text_color": "#ffffff",
         "overlay_color": "#111111",
+        "headline_animation": "words",
         "accessibility_label": "Featured store highlights"
+      }
+    },
+    "bt_marquee": {
+      "type": "bt-marquee",
+      "blocks": {
+        "mq_1": { "type": "item", "settings": { "text": "Free Tracked Shipping Over $75", "icon": "truck" } },
+        "mq_2": { "type": "item", "settings": { "text": "New Multi-Variant Arrivals", "icon": "sparkle" } },
+        "mq_3": { "type": "item", "settings": { "text": "30-Day Hassle-Free Exchanges", "icon": "check" } },
+        "mq_4": { "type": "item", "settings": { "text": "4.9 ★ Verified Customer Reviews", "icon": "star" } }
+      },
+      "block_order": [
+        "mq_1",
+        "mq_2",
+        "mq_3",
+        "mq_4"
+      ],
+      "settings": {
+        "accessibility_label": "Store highlights ticker",
+        "surface_style": "dark",
+        "text_style": "display",
+        "font_size": 15,
+        "speed": 24,
+        "direction": "left",
+        "pause_on_hover": true,
+        "show_pause_button": true,
+        "pause_label": "Pause",
+        "play_label": "Play",
+        "show_borders": true,
+        "padding_y": 14,
+        "item_gap": 44
+      }
+    },
+    "bt_banner_grid": {
+      "type": "bt-banner-grid",
+      "blocks": {
+        "bg_1": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Signature Release",
+            "heading": "Everyday Carry & Workspace",
+            "link_label": "Shop Carry",
+            "link": "shopify://collections/all",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 40
+          }
+        },
+        "bg_2": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Home & Living",
+            "heading": "Organic Textures",
+            "link_label": "Explore Home",
+            "link": "shopify://collections/all",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 35
+          }
+        },
+        "bg_3": {
+          "type": "banner",
+          "settings": {
+            "subheading": "Seasonal Bundles",
+            "heading": "Ready-to-Gift Sets",
+            "link_label": "View Sets",
+            "link": "shopify://collections/all",
+            "text_alignment": "bottom-left",
+            "overlay_opacity": 35
+          }
+        }
+      },
+      "block_order": [
+        "bg_1",
+        "bg_2",
+        "bg_3"
+      ],
+      "settings": {
+        "layout": "1_large_2_small",
+        "hover_zoom": true,
+        "full_width": false,
+        "gap": 16,
+        "corner_radius": 10,
+        "text_color": "#ffffff",
+        "overlay_color": "#111111",
+        "use_custom_spacing": false,
+        "padding_top": 52,
+        "padding_bottom": 36
+      }
+    },
+    "bt_tabbed_products": {
+      "type": "bt-tabbed-products",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "title": "Featured Drops",
+            "collection": "all"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "title": "New Arrivals",
+            "collection": "new-arrivals"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "title": "Best Sellers",
+            "collection": "best-sellers"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3"
+      ],
+      "settings": {
+        "heading": "Curated Catalog",
+        "subheading": "Switch tabs to browse highlighted drops, fresh arrivals, and customer favorites.",
+        "products_to_show": 8,
+        "enable_carousel": true,
+        "items_desktop": 4,
+        "items_tablet": 3,
+        "items_mobile": "2",
+        "show_arrows": true,
+        "card_style": "bordered",
+        "show_type": true,
+        "show_view_all": true,
+        "view_all_label": "Shop all products",
+        "headline_animation": "words",
+        "use_custom_spacing": false,
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    },
+    "bt_drag_gallery": {
+      "type": "bt-drag-gallery",
+      "blocks": {
+        "dg_1": {
+          "type": "slide",
+          "settings": {
+            "caption": "Structured Carry",
+            "subcaption": "24oz Heavy Canvas",
+            "link": "shopify://collections/all"
+          }
+        },
+        "dg_2": {
+          "type": "slide",
+          "settings": {
+            "caption": "Workspace Craft",
+            "subcaption": "Anodized Aluminum",
+            "link": "shopify://collections/all"
+          }
+        },
+        "dg_3": {
+          "type": "slide",
+          "settings": {
+            "caption": "Merino Essentials",
+            "subcaption": "Four-Season Knit",
+            "link": "shopify://collections/all"
+          }
+        },
+        "dg_4": {
+          "type": "slide",
+          "settings": {
+            "caption": "Tabletop Stoneware",
+            "subcaption": "Matte Glaze Finish",
+            "link": "shopify://collections/all"
+          }
+        },
+        "dg_5": {
+          "type": "slide",
+          "settings": {
+            "caption": "Travel Hydration",
+            "subcaption": "Double-Wall Steel",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "dg_1",
+        "dg_2",
+        "dg_3",
+        "dg_4",
+        "dg_5"
+      ],
+      "settings": {
+        "heading": "Lookbook Reel — Drag to Explore",
+        "subheading": "Grab or swipe horizontally through featured editorial scenes and material close-ups.",
+        "aspect_ratio": "4 / 5",
+        "columns_desktop": 4,
+        "columns_mobile": "1.5",
+        "gap": 16,
+        "caption_style": "overlay",
+        "show_arrows": true,
+        "headline_animation": "words",
+        "use_custom_spacing": false,
+        "padding_top": 48,
+        "padding_bottom": 52
       }
     },
     "bt_benefits": {
@@ -64,7 +266,7 @@
           "type": "benefit",
           "settings": {
             "icon": "shield",
-            "title": "Quality Guaranteed",
+            "title": "12-Month Guarantee",
             "text": "Every product passes multi-point material inspection."
           }
         },
@@ -72,16 +274,16 @@
           "type": "benefit",
           "settings": {
             "icon": "award",
-            "title": "30-Day Easy Returns",
-            "text": "Hassle-free exchanges across colors and sizes."
+            "title": "30-Day Easy Exchanges",
+            "text": "Hassle-free returns across colors, finishes, and sizes."
           }
         },
         "b_4": {
           "type": "benefit",
           "settings": {
             "icon": "sparkles",
-            "title": "Multi-Variant Ready",
-            "text": "Curated options designed for flexible everyday gifting."
+            "title": "Built to Pair",
+            "text": "Cohesive multi-variant styles ready for everyday gifting."
           }
         }
       },
@@ -103,94 +305,28 @@
         "padding_bottom": 36
       }
     },
-    "bt_category_carousel": {
-      "type": "bt-category-carousel",
-      "blocks": {
-        "cat_1": {
-          "type": "category",
-          "settings": {
-            "title": "All Essentials",
-            "collection": "all"
-          }
-        },
-        "cat_2": {
-          "type": "category",
-          "settings": {
-            "title": "New Arrivals",
-            "collection": "all"
-          }
-        },
-        "cat_3": {
-          "type": "category",
-          "settings": {
-            "title": "Best Sellers",
-            "collection": "all"
-          }
-        },
-        "cat_4": {
-          "type": "category",
-          "settings": {
-            "title": "Gift Sets",
-            "collection": "all"
-          }
-        }
-      },
-      "block_order": [
-        "cat_1",
-        "cat_2",
-        "cat_3",
-        "cat_4"
-      ],
-      "settings": {
-        "heading": "Browse by Category",
-        "subheading": "Clean collections built to adapt to any catalog",
-        "image_shape": "square",
-        "show_count": true,
-        "items_desktop": 4,
-        "items_tablet": 3,
-        "items_mobile": "2",
-        "show_arrows": true,
-        "autoplay": false,
-        "use_custom_spacing": false,
-        "padding_top": 48,
-        "padding_bottom": 48
-      }
-    },
-    "bt_featured_products": {
-      "type": "bt-featured-products",
-      "settings": {
-        "title": "Featured Products",
-        "collection": "all",
-        "limit": 8,
-        "card_style": "bordered",
-        "show_type": true,
-        "show_view_all": true,
-        "view_all_label": "View full catalog",
-        "columns_desktop": 4,
-        "columns_mobile": "2",
-        "use_custom_spacing": false,
-        "padding_top": 52,
-        "padding_bottom": 52
-      }
-    },
     "bt_promo_banner": {
       "type": "bt-promo-banner",
       "settings": {
         "full_width": false,
-        "min_height": 380,
-        "eyebrow": "Seasonal Feature",
-        "heading": "Built for Thoughtful Everyday Stores",
-        "text": "Pair clean bordered product cards with high-contrast typography and seamless variant selection.",
-        "button_label": "Explore Featured",
+        "min_height": 420,
+        "eyebrow": "Limited Seasonal Event",
+        "heading": "Save 20% on Curated Bundles",
+        "text": "Combine multi-variant favorites with live bundle savings before this seasonal window closes.",
+        "button_label": "Shop Featured Offer",
         "button_link": "shopify://collections/all",
-        "text_alignment": "left",
-        "enable_countdown": false,
+        "text_alignment": "center",
+        "enable_countdown": true,
+        "countdown_end": "2027-12-31T23:59:59",
+        "countdown_expired_text": "Seasonal edit refreshed weekly",
         "text_color": "#ffffff",
         "overlay_color": "#111111",
-        "overlay_opacity": 40,
+        "overlay_opacity": 45,
+        "hover_zoom": true,
+        "headline_animation": "words",
         "use_custom_spacing": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     },
     "bt_testimonials": {
@@ -209,7 +345,7 @@
           "type": "testimonial",
           "settings": {
             "rating": 5,
-            "quote": "Everything matches the product photos and feels sturdy out of the box.",
+            "quote": "Everything matches the product photos and feels sturdy right out of the box.",
             "author": "Elena S.",
             "author_meta": "Repeat Buyer"
           }
@@ -282,9 +418,11 @@
   },
   "order": [
     "bt_hero_slider",
+    "bt_marquee",
+    "bt_banner_grid",
+    "bt_tabbed_products",
+    "bt_drag_gallery",
     "bt_benefits",
-    "bt_category_carousel",
-    "bt_featured_products",
     "bt_promo_banner",
     "bt_testimonials",
     "bt_faq"
